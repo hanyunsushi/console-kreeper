@@ -1,26 +1,30 @@
 <template>
   <n-config-provider :theme-overrides="themeOverrides" :locale="zhCN" :date-locale="dateZhCN">
-    <KreeperShell
-      brand-name="Kreeper Console"
-      brand-icon="/console-mark.svg"
-      :username="username"
-      :current-title="page.title"
-      :active-key="route.path"
-      :is-admin="true"
-      :projects="shellProjects"
-      :project-key="project.key"
-      :options="project.options"
-      :search-items="searchItems"
-      :user-menu="userMenu"
-      :admin-quick-menu="adminQuickMenu"
-      :topbar-actions="page.actions"
-      @navigate="navigate"
-      @project-select="selectProject"
-      @account-select="handleAccountSelect"
-      @topbar-action="handleTopbarAction"
-    >
-      <router-view />
-    </KreeperShell>
+    <n-message-provider>
+      <n-dialog-provider>
+        <KreeperShell
+          brand-name="Kreeper Console"
+          brand-icon="/console-mark.svg"
+          :username="username"
+          :current-title="page.title"
+          :active-key="route.path"
+          :is-admin="true"
+          :projects="shellProjects"
+          :project-key="project.key"
+          :options="project.options"
+          :search-items="searchItems"
+          :user-menu="userMenu"
+          :admin-quick-menu="adminQuickMenu"
+          :topbar-actions="page.actions"
+          @navigate="navigate"
+          @project-select="selectProject"
+          @account-select="handleAccountSelect"
+          @topbar-action="handleTopbarAction"
+        >
+          <router-view />
+        </KreeperShell>
+      </n-dialog-provider>
+    </n-message-provider>
     <PageScrollbar />
   </n-config-provider>
 </template>

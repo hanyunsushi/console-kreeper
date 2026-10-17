@@ -1,5 +1,7 @@
 node_modules/
 dist/
 .frontend-index/
+.playwright-cli/
+.codegraph/
 .DS_Store
 *.tsbuildinfo
