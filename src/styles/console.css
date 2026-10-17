@@ -1,0 +1,112 @@
+/* 外壳 / 宿主页面：项目级路由容器与接入占位区，不改变 KreeperShell 顶栏合同。 */
+.console-placeholder {
+  min-height: 420px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--card);
+}
+
+.console-placeholder-kicker {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.console-placeholder-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.console-placeholder h1 {
+  margin: 0;
+  font-family: var(--ff-heading);
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+.console-placeholder p {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.console-placeholder-status {
+  border-radius: 6px;
+  padding: 3px 10px;
+  background: color-mix(in srgb, var(--accent) 12%, white);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.console-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.console-placeholder-card {
+  display: grid;
+  gap: 8px;
+  min-height: 92px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.console-placeholder-card-label {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.console-placeholder-card code,
+.console-placeholder-card strong {
+  color: var(--text);
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.console-placeholder-card strong { font-family: var(--ff-body); line-height: 1.45; }
+
+.console-topbar-action {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--topbar-background);
+  color: var(--text-2);
+  font: 500 13px/20px var(--ff-body);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.console-topbar-action:hover,
+.console-topbar-action:focus-visible { background: var(--card-hover); color: var(--text); }
+.console-topbar-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.console-topbar-action:disabled { cursor: not-allowed; opacity: .5; }
+.console-topbar-action-primary { border-color: var(--accent); background: var(--accent); color: white; }
+.console-topbar-action-primary:hover,
+.console-topbar-action-primary:focus-visible { background: var(--accent-button-hover); color: white; }
+.console-topbar-action-loading { display: block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: console-spin .7s linear infinite; }
+@keyframes console-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .console-placeholder { min-height: 360px; padding: 18px; }
+  .console-placeholder-heading-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .console-placeholder-grid { grid-template-columns: 1fr; margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-topbar-action-loading { animation: none; }
+}
