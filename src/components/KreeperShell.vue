@@ -1,20 +1,20 @@
 <template>
   <!-- 侧边栏：桌面/移动共享几何；主区顶栏另按顶栏规范。 -->
-  <div class="app-shell" :class="{ mobile: isMobile }">
+  <div class="app-shell" :class="{ mobile: isMobile, 'has-brand-footer': brandVersion !== undefined }">
     <!-- 桌面侧边栏 -->
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
       <div class="sidebar-motion-surface"><div class="sidebar-motion-rail-content">
       <!-- 顶栏 / 品牌标识：桌面品牌区与右侧顶栏共享玻璃材质和滚动/菜单状态。 -->
-      <div class="sidebar-brand" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="navigate('/')">
+      <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event)">
         <!-- Logo -->
         <div class="sidebar-logo"><BrandMark :src="brandIcon" :size="40" /></div>
         <div class="brand-copy">
           <span class="brand-text">{{ brandName }}</span>
           <span class="brand-caption">服务控制台</span>
         </div>
-      </div>
-      <nav id="desktop-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? currentProject?.label + '项目导航' : undefined">
+      </a>
+      <nav id="desktop-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
         <!-- 填写框 -->
         <div class="sidebar-filter">
           <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
@@ -52,15 +52,15 @@
       <n-drawer-content :native-scrollbar="true" body-content-style="padding:0;">
         <div class="sidebar-surface mobile-sidebar">
           <!-- 顶栏 / 品牌标识：手机与竖屏共用64px玻璃表面和底线。 -->
-          <div class="sidebar-brand" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="goAndClose('/')">
+          <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event, true)">
             <!-- Logo -->
             <div class="sidebar-logo"><BrandMark :src="brandIcon" :size="40" /></div>
             <div class="brand-copy">
               <span class="brand-text">{{ brandName }}</span>
               <span class="brand-caption">服务控制台</span>
             </div>
-          </div>
-          <nav id="mobile-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? currentProject?.label + '项目导航' : undefined">
+          </a>
+          <nav id="mobile-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
             <!-- 填写框 -->
             <div class="sidebar-filter">
               <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
@@ -95,7 +95,7 @@
     <!-- 主区 -->
     <div class="app-main">
       <!-- 顶栏：64px玻璃表面；桌面品牌底线贯通，菜单与搜索各自分类。 -->
-      <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }">
+      <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
         <div class="header-left">
           <!-- 悬浮菜单按钮：沿用移动端侧栏按钮的路径、尺寸与透明状态。 -->
           <button v-if="isMobile" class="icon-btn app-header-menu-toggle" @click="drawerShow = true" aria-label="菜单">
@@ -107,10 +107,11 @@
           <span class="header-title">{{ currentTitle }}</span>
         </div>
         <!-- 填写框 -->
-        <div v-if="!isMobile" class="header-search">
+        <div v-if="headerSearch && !isMobile" class="header-search">
           <n-icon class="header-search-icon" :size="17"><SearchOutline /></n-icon>
           <n-auto-complete
-            v-model:value="searchQuery"
+            :value="searchQuery"
+            @update:value="searchQuery = $event ?? ''"
             :options="searchOptions"
             :show-empty="!!searchQuery.trim()"
             placeholder="搜索功能"
@@ -120,8 +121,9 @@
           ><template #empty><span role="status">无结果</span></template></n-auto-complete>
           <kbd>Ctrl K</kbd>
         </div>
-        <div class="header-right">
-          <!-- 顶栏 / 页面动作：外壳固定视觉合同，当前子应用只提供动作描述和状态。 -->
+        <!-- 顶栏 / 加载反馈：准备期保留整组几何并禁止交互，就绪后一次显示全部项目动作。 -->
+        <div class="header-right" :aria-busy="!topbarReady || undefined" :inert="!topbarReady || undefined">
+          <!-- 顶栏 / 普通按钮 / 强调按钮 / 加载反馈：子应用提供描述；默认小点阵不改变原按钮宽度。 -->
           <button
             v-for="action in topbarActions"
             :key="action.key"
@@ -134,10 +136,13 @@
             :title="action.label"
             @click="emit('topbarAction', action.key)"
           >
-            <span v-if="!action.loading">{{ action.label }}</span>
-            <span v-else class="console-topbar-action-loading" aria-hidden="true" />
+            <n-icon v-if="action.icon" :size="18"><component :is="action.icon === 'language' ? LanguageOutline : BookOutline" /></n-icon>
+            <span class="console-topbar-action-label" :class="{ 'is-loading': action.loading }">{{ action.label }}</span>
+            <span v-if="action.loading" class="console-topbar-action-loading dot-matrix-loader" aria-hidden="true" />
           </button>
-          <template v-if="isAdmin">
+          <!-- 顶栏：原应用控件保持自己的Vue上下文，整组沿用Host就绪门控。 -->
+          <div :key="applicationKey" id="console-application-topbar" class="console-application-topbar" />
+          <template v-if="!applicationHeader && isAdmin && adminQuickMenu.length">
             <TopbarHoverMenu :open="openMenu === 'admin'" :options="adminQuickMenu" @open="setMenuOpen('admin', true)" @close="setMenuOpen('admin', false)" @select="handleAdminSelect">
               <template #trigger>
               <!-- 悬浮下拉菜单：管理入口与账户入口共享顶栏控件几何。 -->
@@ -146,7 +151,7 @@
             </TopbarHoverMenu>
           </template>
           <!-- 悬浮下拉菜单：控制台账户入口采用共享的触发器悬浮几何。 -->
-          <TopbarHoverMenu :open="openMenu === 'account'" :options="userMenu" @open="setMenuOpen('account', true)" @close="setMenuOpen('account', false)" @select="handleUserSelect">
+          <TopbarHoverMenu v-if="!applicationHeader && userMenu.length" :open="openMenu === 'account'" :options="userMenu" @open="setMenuOpen('account', true)" @close="setMenuOpen('account', false)" @select="handleUserSelect">
             <template #trigger>
             <n-button quaternary size="small" aria-label="账户菜单" title="账户菜单" class="account-button dashboard-dropdown-trigger topbar-language-reference-trigger topbar-account-trigger topbar-hover-trigger" :aria-expanded="openMenu === 'account'" aria-haspopup="menu">
               <svg class="topbar-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.9 19c.75-3.35 2.8-5.1 6.1-5.1s5.35 1.75 6.1 5.1"/></svg>
@@ -157,9 +162,17 @@
           </TopbarHoverMenu>
         </div>
       </header>
-      <main class="layout-content">
+      <!-- 展示信息模块：整页内容使用可用宽高与原有留白；统一顶栏和侧栏常驻。 -->
+      <main class="layout-content" :class="{ 'layout-content--page': contentLayout === 'page' }">
         <div ref="routeShell" class="route-page-shell"><slot /></div>
       </main>
+      <!-- 品牌标识 / 数字展示：可选主区右下文档流页脚，不遮挡业务；版本只由调用方提供。 -->
+      <footer v-if="brandVersion !== undefined" class="shell-brand-footer" aria-label="品牌与版本">
+        <a :href="brandHome" class="shell-brand-home" @click="handleBrandClick($event)">{{ brandName }}</a>
+        <span v-if="brandVersionLabel">{{ brandVersionLabel }}</span>
+        <span v-if="brandVersion" class="shell-brand-version">{{ brandVersion }}</span>
+        <span v-else>版本未提供</span>
+      </footer>
     </div>
   </div>
 </template>
@@ -168,7 +181,7 @@
 import { h, computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { NDrawer, NDrawerContent, NButton, NIcon, NAutoComplete } from 'naive-ui'
 import type { MenuOption } from 'naive-ui'
-import { SearchOutline, ChevronBackOutline, ChevronForwardOutline } from '@vicons/ionicons5'
+import { SearchOutline, ChevronBackOutline, ChevronForwardOutline, LanguageOutline, BookOutline } from '@vicons/ionicons5'
 import BrandMark from './BrandMark.vue'
 import TopbarHoverMenu from './TopbarHoverMenu.vue'
 import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
@@ -180,22 +193,28 @@ import type { TopbarAction } from '../contracts/microfrontend'
 export interface KreeperShellProject { key: string; label: string; caption?: string; icon?: MenuOption['icon']; options?: MenuOption[]; expandedKeys?: Array<string|number> }
 const props = withDefaults(defineProps<{
  brandName: string; brandIcon: string; username: string; currentTitle: string; activeKey: string;
+ brandHome?: string; brandVersion?: string; brandVersionLabel?: string;
  isAdmin?: boolean; options: MenuOption[]; expandedKeys?: string[];
  projects?: KreeperShellProject[]; projectKey?: string;
+ contentLayout?: 'page' | 'content';
+ topbarReady?: boolean;
+ applicationHeader?: boolean;
+ applicationKey?: string;
+ headerSearch?: boolean;
  searchItems?: { label: string; value: string }[]; adminQuickMenu?: TopbarHoverMenuOption[]; userMenu?: TopbarHoverMenuOption[]; topbarActions?: TopbarAction[];
-}>(), { projects:()=>[], projectKey:'', isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
+}>(), { brandHome:'/', projects:()=>[], projectKey:'', contentLayout:'content', headerSearch:true, topbarReady:true, isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
 const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(false), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
 const routeShell=ref<HTMLElement|null>(null)
 defineExpose({ routeShell })
 const hasProjectRoutes=computed(()=>props.projects.length > 1)
-const currentProject=computed(()=>hasProjectRoutes.value ? props.projects.find(project=>project.key===props.projectKey) ?? props.projects[0] : undefined)
+const currentProject=computed(()=>hasProjectRoutes.value ? props.projects.find(project=>project.key===props.projectKey) : undefined)
 const activeProjectKey=computed(()=>currentProject.value?.key ?? '')
 const projectItemKey=(key:string)=>'project:'+key
 const isProjectItemKey=(key:string|number)=>props.projects.some(project=>key===projectItemKey(project.key))
 const defaultExpandedKeys=computed(()=>hasProjectRoutes.value
- ? [projectItemKey(activeProjectKey.value),...props.projects.flatMap(project=>(project.expandedKeys??[]).map(key=>projectItemKey(project.key)+'/'+String(key)))]
+ ? [...(activeProjectKey.value?[projectItemKey(activeProjectKey.value)]:[]),...props.projects.flatMap(project=>(project.expandedKeys??[]).map(key=>projectItemKey(project.key)+'/'+String(key)))]
  : props.expandedKeys)
 const sidebarExpandedKeys=ref<Array<string|number>>([...defaultExpandedKeys.value])
 const { isScrolled }=useTopbarScrollState()
@@ -234,6 +253,12 @@ const searchOptions=computed(()=>{
 })
 
 function navigate(path:string){emit('navigate',path)}
+// 品牌标识：普通点击沿用navigate事件，修饰键/新标签页保留原生链接；手机导航后收回Drawer。
+function handleBrandClick(event:MouseEvent, closeDrawer=false){
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ event.preventDefault();if(closeDrawer)drawerShow.value=false;navigate(props.brandHome)
+}
+
 // 多项目路由导航：只发出切换请求，不把项目key当页内导航；当前项目不重复触发。
 function selectProject(key:string){
  if(key===activeProjectKey.value)return
@@ -242,6 +267,11 @@ function selectProject(key:string){
 watch(activeProjectKey,()=>{
  searchQuery.value='';closeMenu()
  if(!hasProjectRoutes.value)sidebarExpandedKeys.value=sidebarCollapsed.value?[]:[...props.expandedKeys]
+})
+// 侧边栏：只补入新发布的原站默认展开项，不覆盖用户已关闭的现有分组。
+watch(defaultExpandedKeys,(next,previous)=>{
+ if(!hasProjectRoutes.value||sidebarCollapsed.value)return
+ sidebarExpandedKeys.value=[...new Set([...sidebarExpandedKeys.value,...next.filter(key=>!previous.includes(key))])]
 })
 watch(hasProjectRoutes,()=>{sidebarQuery.value='';sidebarExpandedKeys.value=sidebarCollapsed.value?[]:[...defaultExpandedKeys.value]})
 function handleMenuSelect(key:string){navigate(key)}
@@ -261,13 +291,27 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
  sidebarExpandedKeys.value=keys
 }
 function checkMobile(){isMobile.value=window.matchMedia('(max-width: 768px)').matches;if(!isMobile.value)drawerShow.value=false}
-function focusSearch(event:KeyboardEvent){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
+function focusSearch(event:KeyboardEvent){if(props.headerSearch&&(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
 function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const active=document.activeElement as HTMLElement|null;if(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable))return;event.preventDefault();document.querySelector<HTMLInputElement>('.sidebar-filter input')?.focus()}
 onMounted(()=>{checkMobile();window.addEventListener('resize',checkMobile);window.addEventListener('keydown',focusSearch);window.addEventListener('keydown',focusSidebarFilter)})
 onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
 </script>
 <style src="../styles/sidebar-motion.css"></style>
 <style scoped>
+/* 品牌标识：品牌链接保留原40px Logo、64px玻璃几何与键盘焦点。 */
+.sidebar-brand { color: var(--text); text-decoration: none; }
+.sidebar-brand:hover { color: var(--text); }
+.sidebar-brand:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* 品牌标识：可选页脚参与纵向分配，短页落在视口底部；未传版本时不改变独立页面。 */
+.app-shell.has-brand-footer .layout-content { min-height: 0; }
+.shell-brand-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 10px; min-width: 0; padding: 12px 28px 16px; color: var(--text-3); font: 400 12px/16px var(--ff-body); overflow-wrap: anywhere; }
+.shell-brand-home { color: var(--text-2); font-family: var(--ff-heading); text-decoration: none; }
+.shell-brand-home:hover { color: var(--accent); }
+.shell-brand-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* 数字展示：真实版本使用已提供的等宽角色，项目名称与缺失说明保持正文。 */
+.shell-brand-version { font-family: var(--ff-mono); min-width: 0; }
+@media (max-width: 768px) { .shell-brand-footer { padding: 12px; } }
+
 /* 侧边栏 */
 .app-shell { display: flex; min-height: 100vh; background: var(--bg); }
 .sidebar-surface {
@@ -416,6 +460,10 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
   border-radius: var(--r); background: var(--bg-subtle); color: var(--text-3); font: 10px/16px var(--ff);
 }
 .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+/* 顶栏：空挂载点不占间距；真实控件只占自己的内容宽度。 */
+.console-application-topbar { display: contents; }
+/* 顶栏 / 加载反馈：隐藏整组内容而非移除占位，避免逐个按钮挤动搜索与标题。 */
+.header-right[aria-busy="true"] { visibility: hidden; pointer-events: none; }
 .account-button { color: var(--text-2) !important; }
 .account-button:hover { color: var(--text) !important; }
 /* 账户头像图标：保留独立的方形底，不参与触发器背景切换。 */
@@ -442,12 +490,23 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .app-header-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; background: transparent; box-shadow: none; }
 .app-header-menu-toggle-icon { display: block; width: 22px; height: 22px; flex: 0 0 22px; }
 
-.layout-content { flex: 1; padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.layout-content { flex: 1; min-height: calc(100dvh - 64px); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .route-page-shell { animation: none; }
 
 /* 移动端 */
 .app-shell.mobile .layout-header { display: flex; justify-content: space-between; width: 100%; max-width: 100%; padding: 0 12px; }
 .app-shell.mobile .layout-content { padding: 14px 12px; }
+
+/* 展示信息模块：登录/首页等自带页面布局，宿主只提供正文视口，不叠加控制台内距或限宽。 */
+.layout-content.layout-content--page {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  container: console-page / inline-size;
+  --console-page-height: calc(100dvh - 64px);
+}
+.app-shell.mobile .layout-content.layout-content--page { padding: 0; }
 
 /* 分组标签样式 */
 :deep(.menu-group-label) {
@@ -576,4 +635,9 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 :global(.mobile-sidebar-drawer-root .n-drawer-body-content-wrapper),
 :global(.mobile-sidebar-drawer-root .sidebar-surface),
 :global(.mobile-sidebar-drawer .n-drawer-body-content-wrapper) { border-radius: 0 !important; }
+</style>
+
+<style scoped>
+/* 顶栏：应用没有搜索功能时不生成搜索控件、快捷键或中间占位。 */
+.layout-header.without-search { grid-template-columns: minmax(0,1fr) auto; }
 </style>

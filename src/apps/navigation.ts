@@ -1,0 +1,51 @@
+import type { ConsoleNavigationItem, ProjectKey } from '../contracts/microfrontend'
+import type { MenuOption } from 'naive-ui'
+import { hostPathFromChild } from './routes.ts'
+
+// 多项目路由导航：仅接收应用内路径；权限和功能开关的结果由子应用发布。
+export function navigationForHost(project: ProjectKey, items: ConsoleNavigationItem[], authenticated = true): ConsoleNavigationItem[] {
+  return items.flatMap(item => {
+    const children = item.children ? navigationForHost(project, item.children, authenticated) : undefined
+    const path = (authenticated || item.public === true) && item.path?.startsWith('/') && !item.path.startsWith('//') && !/[\\\u0000-\u001f]/.test(item.path)
+      ? hostPathFromChild(project, item.path) : undefined
+    if (!path && !children?.length) return []
+    return [{ key: `${project}:${item.key}`, label: item.label, path, group: item.group, public: item.public, children,
+      ...(item.sidebar !== undefined ? { sidebar: item.sidebar } : {}),
+      ...(item.expanded !== undefined ? { expanded: item.expanded } : {}),
+      ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
+    }]
+  })
+}
+
+// 多项目路由导航：注销时立即撤下受保护入口，保留子应用明确发布的公开入口。
+export function publicNavigation(items: ConsoleNavigationItem[]): ConsoleNavigationItem[] {
+  return items.flatMap(item => {
+    const children = item.children ? publicNavigation(item.children) : undefined
+    const path = item.public === true ? item.path : undefined
+    return path || children?.length ? [{ ...item, path, children }] : []
+  })
+}
+
+// 多项目路由导航：匿名只显示首页，登录后复用应用发布的权限树；首页不重复。
+export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: string, authenticated: boolean): MenuOption[] {
+  const convert = (entries: ConsoleNavigationItem[]): MenuOption[] => entries.flatMap(item => {
+    if (item.sidebar === false) return []
+    const children = item.children ? convert(item.children) : undefined
+    if (item.path === homePath || (!item.path && !children?.length)) return []
+    return [{ key: item.path ?? item.key, label: item.label,
+      ...(item.expanded !== undefined ? { sidebarExpanded: item.expanded } : {}),
+      ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
+      ...(item.group ? { type: 'group' as const } : {}),
+      ...(children?.length ? { children } : {}),
+    }]
+  })
+  return [{ key: homePath, label: '首页' }, ...(authenticated ? convert(items) : [])]
+}
+
+export function navigationTitle(items: ConsoleNavigationItem[], path: string): string | undefined {
+  for (const item of items) {
+    if (item.path === path.split(/[?#]/, 1)[0]) return item.label
+    const title = item.children && navigationTitle(item.children, path)
+    if (title) return title
+  }
+}

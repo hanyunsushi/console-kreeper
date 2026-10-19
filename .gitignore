@@ -4,4 +4,12 @@ dist/
 .playwright-cli/
 .codegraph/
 .DS_Store
+._*
+.env
+.env.*
+!.env.example
+*.local
 *.tsbuildinfo
+
+output/playwright/
+output/releases/

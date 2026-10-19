@@ -4,24 +4,32 @@
       <n-dialog-provider>
         <KreeperShell
           brand-name="Kreeper Console"
-          brand-icon="/console-mark.svg"
+          :brand-icon="brandIcon"
+          brand-home="/"
+          :brand-version="footerVersion.version ?? ''"
+          :brand-version-label="project?.label"
           :username="username"
           :current-title="page.title"
           :active-key="route.path"
-          :is-admin="true"
+          :is-admin="session?.isAdmin ?? false"
           :projects="shellProjects"
-          :project-key="project.key"
-          :options="project.options"
+          :project-key="project?.key ?? ''"
+          :application-key="project?.key ?? ''"
+          :options="activeOptions"
           :search-items="searchItems"
+          :header-search="project?.key === 'kreeproxy'"
           :user-menu="userMenu"
           :admin-quick-menu="adminQuickMenu"
-          :topbar-actions="page.actions"
+          :topbar-actions="remoteActions"
+          :topbar-ready="topbarReady && remoteHeader.ready !== false"
+          :application-header="remoteHeader.mounted"
+          :content-layout="contentLayout"
           @navigate="navigate"
           @project-select="selectProject"
           @account-select="handleAccountSelect"
           @topbar-action="handleTopbarAction"
         >
-          <router-view />
+          <router-view @presentation="setPresentation" @ready="setReady" @navigation="setNavigation" />
         </KreeperShell>
       </n-dialog-provider>
     </n-message-provider>
@@ -30,55 +38,138 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h } from 'vue'
+import { computed, h, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { NConfigProvider, NIcon, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
 import type { GlobalThemeOverrides, MenuOption } from 'naive-ui'
 import { useRoute, useRouter } from 'vue-router'
-import { LogOutOutline, HomeOutline } from '@vicons/ionicons5'
+import { HomeOutline } from '@vicons/ionicons5'
 import KreeperShell from '@/components/KreeperShell.vue'
 import PageScrollbar from '@/components/PageScrollbar.vue'
-import { pageFor, pageKeyFromRoute, projectFor, projects } from '@/apps/projects'
+import { childPathFromRoute, pageFor, pageKeyFromRoute, projectFor, projects } from '@/apps/projects'
+import { brandVersion } from '@/apps/version'
+
+import type { ConsoleSession, ConsoleNavigationItem, ConsolePresentation, ProjectKey } from '@/contracts/microfrontend'
+import { navigationForHost, navigationTitle, publicNavigation, sidebarMenuOptions } from '@/apps/navigation'
 
 const route = useRoute()
+const brandIcon = `${import.meta.env.BASE_URL}kreeper-logo.png`
 const router = useRouter()
-const username = 'Console Preview'
+const sessions = ref<Partial<Record<ProjectKey, ConsoleSession>>>({})
+const navigation = ref<Partial<Record<ProjectKey, ConsoleNavigationItem[]>>>({})
+const session = computed(() => project.value ? sessions.value[project.value.key] : undefined)
+const username = computed(() => session.value?.username || '')
+const remoteActions = ref<import('@/contracts/microfrontend').TopbarAction[]>([])
+const topbarReady = ref(false)
+const contentLayout = ref<'page' | 'content'>('content')
+const remoteHeader = ref<NonNullable<ConsolePresentation['header']>>({ mounted: false, title: '' })
+const remoteVersion = ref<string>()
 
-const project = computed(() => projectFor(String(route.params.project)))
-const page = computed(() => pageFor(project.value, pageKeyFromRoute(String(route.params.pathMatch || 'dashboard'))))
+// 多项目路由导航：根首页没有选中项目，不能回退到第一个业务应用。
+const project = computed(() => projects.find(item => item.key === route.params.project))
+const page = computed(() => {
+  if (!project.value) return { title: 'Console 首页' }
+  const fallback = pageFor(project.value, pageKeyFromRoute(project.value.key, route.path))
+  return { ...fallback, title: remoteHeader.value.title || navigationTitle(navigation.value[project.value.key] ?? [], route.path) || fallback.title }
+})
+const footerVersion = computed(() => brandVersion(project.value?.label, remoteVersion.value,
+  import.meta.env.VITE_CONSOLE_RELEASE_ID || window.__CONSOLE_RELEASE_ID__))
+function menuOptions(key: ProjectKey): MenuOption[] {
+  // 多项目路由导航：登录后恢复该项目真实权限菜单；认证与账户操作继续属于顶栏。
+  const homePath = projectFor(key).defaultPath
+  const decorate = (items: MenuOption[]): MenuOption[] => items.map(item => ({
+    ...item,
+    ...(item.key === homePath && !item.icon ? { icon: menuIcon(HomeOutline) } : {}),
+    ...(item.children ? { children: decorate(item.children) } : {}),
+  }))
+  return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated === true))
+}
+const activeOptions = computed(() => project.value ? menuOptions(project.value.key) : [])
+function expandedMenuKeys(items: MenuOption[]): string[] {
+  return items.flatMap(item => [...(item.sidebarExpanded ? [String(item.key)] : []), ...expandedMenuKeys(item.children ?? [])])
+}
 const shellProjects = computed(() => projects.map(item => ({
   key: item.key,
   label: item.label,
   caption: item.caption,
   icon: item.icon,
-  options: item.options,
-  expandedKeys: item.options.map(option => String(option.key)),
+  options: menuOptions(item.key),
+  expandedKeys: expandedMenuKeys(menuOptions(item.key)),
 })))
 
-const searchItems = computed(() => projects.flatMap(item => item.options.flatMap(option =>
-  (option.children ?? []).map(child => ({ label: `${item.label} / ${String(child.label)}`, value: String(child.key) }))
-)))
+const searchItems = computed(() => {
+  const flatten = (items: ConsoleNavigationItem[]): {label: string; value: string}[] => items.flatMap(item => [
+    ...(item.path ? [{ label: item.label, value: item.path }] : []),
+    ...(item.children ? flatten(item.children) : []),
+  ])
+  return project.value ? flatten(navigation.value[project.value.key] ?? []) : []
+})
 
 const menuIcon = (component: unknown) => () => h(NIcon, null, { default: () => h(component as never) })
-const userMenu = [{ label: '退出登录', key: 'logout', icon: menuIcon(LogOutOutline) }]
-const adminQuickMenu = [{ label: '控制台首页', key: '/kreeproxy/dashboard', icon: menuIcon(HomeOutline) }]
+// 顶栏：真实应用直接挂载自己的控件；Host不另造账户或管理菜单。
+const userMenu: never[] = []
+const adminQuickMenu: never[] = []
+
+function setSession(key: ProjectKey, value: ConsoleSession) {
+  sessions.value[key] = value
+  if (!value.authenticated) navigation.value[key] = publicNavigation(navigation.value[key] ?? [])
+}
+function setNavigation(key: ProjectKey, items: ConsoleNavigationItem[]) {
+  if (key !== project.value?.key) return
+  // 多项目路由导航：匿名可见公开页面；注销后尾随的受保护菜单仍被过滤。
+  navigation.value[key] = navigationForHost(key, items, sessions.value[key]?.authenticated === true)
+}
+// 顶栏：配置、身份和页面动作准备完成后，以同一次更新提交整个项目外观。
+function setPresentation(key: ProjectKey, value: ConsolePresentation) {
+  if (key !== project.value?.key) return
+  setSession(key, value.session)
+  remoteActions.value = value.actions
+  contentLayout.value = value.layout
+  remoteHeader.value = value.header ?? { mounted: false, title: '' }
+  remoteVersion.value = value.version
+}
+function setReady(value: boolean, key: ProjectKey) {
+  if (key === project.value?.key) topbarReady.value = value
+}
+watch(() => project.value?.key, key => {
+  topbarReady.value = !key
+  remoteActions.value = []
+  remoteHeader.value = { mounted: false, title: '' }
+  remoteVersion.value = undefined
+  contentLayout.value = 'content'
+}, { flush: 'sync', immediate: true })
+watch(() => page.value.title, title => { document.title = `${title} · Kreeper Console` }, { immediate: true })
 
 function navigate(path: string) {
   if (path.startsWith('/')) void router.push(path)
 }
 
-function selectProject(key: string) {
-  const next = projectFor(key)
-  void router.push(`/${next.key}/dashboard`)
+function selectProject(_key: string) {
+  // 多项目路由导航：项目头只控制披露；选择真实页面才改变 URL。
 }
+
+// 顶栏：原应用退出入口与Host队列共享同一事件，立即收回对应项目快照。
+function clearLoggedOutProject(event: Event) {
+  const detail = (event as CustomEvent<{ project?: ProjectKey; key?: string }>).detail
+  if (detail?.key === 'logout' && projects.some(item => item.key === detail.project)) {
+    setSession(detail.project!, { authenticated: false, isAdmin: false, username: '' })
+  }
+}
+onMounted(() => window.addEventListener('console-session-action', clearLoggedOutProject))
+onBeforeUnmount(() => window.removeEventListener('console-session-action', clearLoggedOutProject))
 
 function handleAccountSelect(key: string) {
   if (key === 'logout') {
-    void router.push('/kreeproxy/dashboard')
+    const activeProject = project.value?.key
+    if (!activeProject) return
+    // 顶栏 / 多项目路由导航：立即清掉宿主快照，快速切走也不保留已退出的管理员菜单。
+    setSession(activeProject, { authenticated: false, isAdmin: false, username: '' })
+    window.dispatchEvent(new CustomEvent('console-session-action', { detail: { project: activeProject, key } }))
   }
 }
 
 function handleTopbarAction(key: string) {
-  window.dispatchEvent(new CustomEvent('console-topbar-action', { detail: { project: project.value.key, key } }))
+  if (!project.value) return
+  window.dispatchEvent(new CustomEvent('console-topbar-action', { detail: { project: project.value.key, key, path: childPathFromRoute(project.value.key, route.fullPath) } }))
 }
 
 const themeOverrides: GlobalThemeOverrides = {

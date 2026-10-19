@@ -1,0 +1,94 @@
+import { execFile, spawn } from 'node:child_process'
+import { promisify } from 'node:util'
+import { createWriteStream } from 'node:fs'
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile, lstat, copyFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+import { fileURLToPath } from 'node:url'
+import { validateReleaseId, sha256, sealRelease, verifyRelease, installRelease, activateRelease, rollbackRelease, releaseStatus } from './release/lib.mjs'
+
+const execute = promisify(execFile)
+const host = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
+const { values, positionals } = parseArgs({ allowPositionals: true, options: {
+  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' },
+} })
+
+async function sourceState(root, frontendOnly = false) {
+  const { stdout: head } = await execute('git', ['rev-parse', 'HEAD'], { cwd: root })
+  const { stdout: status } = await execute('git', ['status', '--porcelain'], { cwd: root })
+  const { stdout: list } = await execute('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, maxBuffer: 8 * 1024 * 1024 })
+  const files = [...new Set(list.split('\0').filter(Boolean))].filter(file => frontendOnly
+    ? /^frontend\/(src\/|public\/|scripts\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|tailwind\.config\.js$|tsconfig[^/]*\.json$)/.test(file)
+    : /^(src\/|public\/|scripts\/|deploy\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|postcss\.config\.mjs$|tsconfig[^/]*\.json$)/.test(file)).sort()
+  const contents = []
+  for (const file of files) {
+    try { contents.push(`${file}\0${sha256(await readFile(path.join(root, file)))}`) }
+    catch (error) { if (error.code !== 'ENOENT') throw error }
+  }
+  return { head: head.trim(), dirty: Boolean(status.trim()), sourceSha256: sha256(contents.join('\n')) }
+}
+async function buildProject(name, root, script, env, logFile) {
+  await mkdir(path.dirname(logFile), { recursive: true })
+  const log = createWriteStream(logFile, { flags: 'wx' })
+  const command = name === 'kreeproxy' ? 'npm' : 'pnpm'
+  const code = await new Promise((resolve, reject) => {
+    const child = spawn(command, ['run', script], { cwd: root, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] })
+    child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false })
+    child.once('error', reject); child.once('close', resolve)
+  }).finally(() => log.end())
+  if (code !== 0) throw new Error(`${name} build failed; see ${logFile}`)
+  console.log(`${name} build verified`)
+}
+async function build() {
+  const id = validateReleaseId(values.id || `console-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`)
+  const output = path.resolve(values.output || path.join(host, 'output/releases'))
+  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')) }
+  await mkdir(output, { recursive: true })
+  for (const file of [path.join(output, id), path.join(output, `${id}.tar.gz`), path.join(output, `${id}.tar.gz.sha256`)]) {
+    try { await lstat(file) } catch (error) { if (error.code === 'ENOENT') continue; throw error }
+    throw new Error(`Release output already exists: ${file}`)
+  }
+  // Reserve the id before compiling; existing releases and build logs are never overwritten.
+  const reservation = path.join(output, `.${id}.reserved`)
+  await writeFile(reservation, '', { flag: 'wx' })
+  const staging = await mkdtemp(path.join(output, `.build-${id}-`))
+  try {
+    const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, await sourceState(root, key !== 'host')])))
+    const jobs = Object.entries(roots).map(([key, root]) => buildProject(key, key === 'host' ? root : path.join(root, 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
+      VITE_CONSOLE_RELEASE_ID: id,
+      ...(key === 'host' ? {
+        CONSOLE_HOST_ASSET_BASE: `/releases/${id}/host/`, CONSOLE_HOST_OUT_DIR: path.join(staging, 'host'),
+      } : {
+        CONSOLE_MFE_ASSET_BASE: `/releases/${id}/apps/${key}/microfrontend/`, CONSOLE_MFE_OUT_DIR: path.join(staging, 'apps', key, 'microfrontend'),
+      }),
+    }, path.join(output, 'logs', `${id}-${key}.log`)))
+    const built = await Promise.allSettled(jobs)
+    for (const result of built) if (result.status === 'rejected') throw result.reason
+    for (const [key, root] of Object.entries(roots)) {
+      if ((await sourceState(root, key !== 'host')).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
+    }
+    const manifest = await sealRelease(staging, id, before)
+    const destination = path.join(output, id)
+    await rename(staging, destination)
+    const archive = path.join(output, `${id}.tar.gz`)
+    const packaging = await mkdtemp(path.join(output, `.package-${id}-`))
+    try {
+      await mkdir(path.join(packaging, 'tools'))
+      for (const file of ['deploy.mjs', 'lib.mjs']) await copyFile(path.join(host, 'scripts/release', file), path.join(packaging, 'tools', file))
+      await execute('tar', ['-czf', archive, '-C', output, id, '-C', packaging, 'tools'], { env: { ...process.env, COPYFILE_DISABLE: '1' } })
+    } finally { await rm(packaging, { recursive: true, force: true }) }
+    await writeFile(`${archive}.sha256`, `${sha256(await readFile(archive))}  ${path.basename(archive)}\n`, { flag: 'wx' })
+    console.log(JSON.stringify({ releaseId: id, files: Object.keys(manifest.files).length, directory: destination, archive }, null, 2))
+  } finally { await rm(staging, { recursive: true, force: true }) }
+}
+try {
+  const [command, first, second] = positionals
+  if (command === 'build') await build()
+  else if (command === 'verify' && first) { const m = await verifyRelease(path.resolve(first)); console.log(JSON.stringify({ releaseId: m.releaseId, files: Object.keys(m.files).length, verified: true })) }
+  else if (command === 'install' && first && second) { const m = await installRelease(path.resolve(first), path.resolve(second)); console.log(JSON.stringify({ installed: m.releaseId, activated: false })) }
+  else if (command === 'activate' && first && second) console.log(JSON.stringify(await activateRelease(path.resolve(first), second)))
+  else if (command === 'rollback' && first) console.log(JSON.stringify(await rollbackRelease(path.resolve(first))))
+  else if (command === 'status' && first) console.log(JSON.stringify(await releaseStatus(path.resolve(first))))
+  else throw new Error('Usage: release.mjs build [--id ID] | verify DIRECTORY | install BUNDLE DEPLOY_ROOT | activate DEPLOY_ROOT ID | rollback DEPLOY_ROOT | status DEPLOY_ROOT')
+} catch (error) { console.error(error.message); process.exitCode = 1 }

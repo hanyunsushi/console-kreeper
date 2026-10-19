@@ -5,6 +5,7 @@ export type ProjectKey = 'kreeproxy' | 'kreepai'
 export interface TopbarAction {
   key: string
   label: string
+  icon?: 'language' | 'book'
   variant?: 'standard' | 'primary'
   disabled?: boolean
   loading?: boolean
@@ -13,27 +14,45 @@ export interface TopbarAction {
 export interface ConsolePage {
   title: string
   description: string
-  actions?: TopbarAction[]
-  status?: string
 }
 
 export interface ConsoleProject {
   key: ProjectKey
   label: string
   caption: string
+  defaultPath: string
   icon?: MenuOption['icon']
   options: MenuOption[]
   pages: Record<string, ConsolePage>
 }
 
-export interface MicroAppMountContext {
-  initialPath: string
-  onNavigate: (path: string) => void
-  onTopbarAction: (key: string) => void
+export interface ConsoleSession {
+  authenticated: boolean
+  isAdmin: boolean
+  username: string
+}
+export interface ConsolePresentation {
+  actions: TopbarAction[]
+  session: ConsoleSession
+  layout: 'page' | 'content'
+  header?: { mounted: boolean; title: string; ready?: boolean }
+  /** Actual application version published by this mount; omitted by older children. */
+  version?: string
 }
 
-export interface MicroApp {
-  key: ProjectKey
-  mount: (container: HTMLElement, context: MicroAppMountContext) => void | (() => void)
-  unmount?: () => void
+export interface ConsoleVersionPublication {
+  /** Publish the application's own version; an empty string clears it. */
+  onVersion?: (version: string) => void
+}
+export interface ConsoleNavigationItem {
+  key: string
+  label: string
+  path?: string
+  group?: boolean
+  public?: boolean
+  sidebar?: boolean
+  expanded?: boolean
+  icon?: MenuOption['icon']
+  disabled?: boolean
+  children?: ConsoleNavigationItem[]
 }

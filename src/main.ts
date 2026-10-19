@@ -6,4 +6,4 @@ import './styles/console.css'
 
 const app = createApp(App)
 app.use(router)
-app.mount('#app')
+void router.isReady().then(() => app.mount('#app'))

@@ -1,0 +1,24 @@
+import type { ProjectKey } from '../contracts/microfrontend.ts'
+
+export interface RemoteConfig { entry: string; stylesheet: string }
+const names = {
+  kreeproxy: { entry: 'kreeproxy-microfrontend.js', stylesheet: 'qingzhou-frontend.css' },
+  kreepai: { entry: 'kreepai-microfrontend.js', stylesheet: 'style.css' },
+}
+
+export function resolveRemoteConfig(key: ProjectKey, configured: Partial<RemoteConfig>, env: Record<string, string | undefined>, loadedRelease?: string): RemoteConfig {
+  const release = env.VITE_CONSOLE_RELEASE_ID
+  const files = names[key]
+  if (release) {
+    const base = `/releases/${release}/apps/${key}/microfrontend/`
+    if (loadedRelease !== release || configured.entry !== base + files.entry || configured.stylesheet !== base + files.stylesheet) {
+      throw new Error('控制台版本资源未就绪，请刷新页面或稍后重试。')
+    }
+    return { entry: configured.entry, stylesheet: configured.stylesheet }
+  }
+  const prefix = key === 'kreeproxy' ? 'VITE_KREEPROXY_REMOTE_' : 'VITE_KREEPAI_REMOTE_'
+  return {
+    entry: configured.entry || env[prefix + 'ENTRY'] || `/apps/${key}/microfrontend/${files.entry}`,
+    stylesheet: configured.stylesheet || env[prefix + 'CSS'] || `/apps/${key}/microfrontend/${files.stylesheet}`,
+  }
+}

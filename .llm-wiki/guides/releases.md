@@ -1,0 +1,104 @@
+---
+title: Immutable Console Releases
+updated: 2026-10-18
+sources:
+  - scripts/release.mjs
+  - scripts/release/lib.mjs
+  - scripts/release/deploy.mjs
+  - scripts/release/host-plugin.mjs
+  - src/apps/remote-config.ts
+  - src/router/index.ts
+  - deploy/nginx.conf.example
+---
+
+# Release boundary
+
+One Console release contains independently compiled Host, Kreeproxy and Kreepai browser artifacts. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
+
+The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
+
+## Build and provenance
+
+From the Host repository, with dependencies installed in all three repositories:
+
+```sh
+pnpm run release:build --id console-20261018-k
+pnpm run release:verify output/releases/console-20261018-k
+```
+
+Use a new id for each attempt; existing ids, artifacts and logs are not overwritten. Optional `--kreeproxy`, `--kreepai` and `--output` select repository/output directories. Each child receives `CONSOLE_MFE_ASSET_BASE` and `CONSOLE_MFE_OUT_DIR`; normal standalone/default MFE outputs are not replaced by release builds. Host equivalents are `CONSOLE_HOST_ASSET_BASE` and `CONSOLE_HOST_OUT_DIR`.
+
+`manifest.json` records each repository HEAD, whole-repository dirty state and a SHA-256 fingerprint of relevant frontend/build sources, plus size and SHA-256 for every artifact. Source fingerprints are checked before/after compilation. A dirty build is identified as dirty; its Git HEAD alone cannot reproduce the uncommitted source. The fingerprint identifies the working source snapshot but does not archive that source or replace dependency/toolchain retention.
+
+The archive includes `<id>/`, portable `tools/deploy.mjs`/`tools/lib.mjs`, and a separate `.tar.gz.sha256`. macOS AppleDouble metadata is excluded. These tools use only Node's standard library and run without repository dependencies; the build/test workflow requires the newer Node version described in [Setup](setup.md). Verify the archive checksum before extraction, then verify its internal manifest.
+
+## Layout and activation
+
+```text
+/srv/kreeper-console/
+  releases/<id>/
+    host/
+    apps/kreeproxy/microfrontend/
+    apps/kreepai/microfrontend/
+    runtime-config.js
+    version.json
+    manifest.json
+  current -> releases/<id>
+  previous -> releases/<previous-id>
+```
+
+Example after copying the archive and its checksum to an operator-selected staging directory:
+
+```sh
+sha256sum -c console-20261018-k.tar.gz.sha256
+tar -xzf console-20261018-k.tar.gz
+node tools/deploy.mjs verify console-20261018-k
+node tools/deploy.mjs install console-20261018-k /srv/kreeper-console
+node tools/deploy.mjs status /srv/kreeper-console
+node tools/deploy.mjs activate /srv/kreeper-console console-20261018-k
+curl -f http://127.0.0.1:18086/__console__/version.json
+```
+
+`install` only imports and verifies files. `activate` verifies again, saves the current id in `previous`, then atomically renames the `current` symlink. Run one deployment command at a time. The operator needs write access to the deployment root, and the serving process needs traverse/read access; installed artifact directories/files are normalized to 755/644. Existing real `current` directories, unexpected file types, symlinks inside bundles, extra/missing files, credential/database paths and checksum mismatches are rejected. Already installed identical releases are accepted; a different bundle cannot reuse an id.
+
+Rollback uses the same verified activation path:
+
+```sh
+node tools/deploy.mjs rollback /srv/kreeper-console
+node tools/deploy.mjs status /srv/kreeper-console
+curl -f http://127.0.0.1:18086/__console__/version.json
+```
+
+The repository CLI supports the same operations via `node scripts/release.mjs`. Pointer checks are necessary alongside the HTTP endpoint; do not infer serving state from the local symlink alone.
+
+## Old tabs, caching and retention
+
+Host HTML synchronously loads the version-specific external runtime configuration before modules. Both remote entry/CSS URLs and all compiled assets point to `/releases/<id>/...`; `remote-config.ts` rejects mismatched/missing release configuration instead of falling back to an unrelated version. Updating `current` affects new navigations; existing tabs keep their original release when they later load the other application.
+
+The Nginx template serves HTML and `/__console__/version.json` with `no-store`, versioned resources with one-year `immutable`, and missing versioned files with 404 rather than SPA HTML. Preserve old release directories for active tabs and rollback. There is no automatic deletion/pruning policy; deleting a directory can break a still-open tab even if `current` points elsewhere. Keep the previous version and agree on tab lifetime before future retention automation. Do not let an upstream cache override HTML's no-store policy.
+
+Local acceptance uses a Linux Docker volume shared by the serving container and a Node helper. Docker Desktop's macOS bind mount failed to expose a replaced symlink even though new directories were visible; this is not accepted as a successful cutover. Linux-volume acceptance checks the actual HTTP version and existing/new browser tabs without restarting Nginx between activations. This test volume is disposable, never a business data volume.
+
+## Single-domain gateway
+
+`deploy/nginx.conf.example` is the HTTP-context gateway template. It expects `/srv/kreeper-console`, listens on `127.0.0.1:18086`, and uses QingZhou `127.0.0.1:8081` and Sub2API `127.0.0.1:18080`. Its production copy is mounted as `/etc/nginx/conf.d/default.conf` in a separately named Nginx container with Linux host networking and a read-only deployment-root mount. The entire deployment root must be mounted, so symlink changes and old releases remain available. Validate with `nginx -t` before starting the origin; do not overwrite an unrelated Nginx configuration or existing backend containers. Runtime identities, image digests and installed paths belong to Project Authority.
+
+For a server without Node, run the portable tool in a short-lived Node container, mounting only operator staging and the deployment root; it does not need database, Docker-socket or backend mounts. Keep deployment commands serialized and retain the exact runtime/image selection in the deployment record.
+
+TLS terminates at a trusted ingress/Tunnel. Only that ingress may reach the loopback origin and supply `X-Forwarded-Proto`; the template forwards the actual external scheme so the backend can issue Secure cookies. Do not publish this origin on all interfaces or trust arbitrary public forwarding headers. QingZhou cookie paths and original callback redirects follow the [route contract](../architecture/route-and-shell-contract.md). Local forwarded-header tests do not prove real public TLS, external IdP registration or production login.
+
+`console.kreeper.cc` needs its own hostname/DNS/Tunnel route to this origin. The existing `proxy.kreeper.cc` and `ai.kreeper.cc` services can keep their original endpoints and backend processes; no new backend domain or data migration is required. The actual production target, DNS state, release acceptance and authorization belong to [Project Authority](../../agent.md).
+
+## Cloudflare configuration ownership
+
+The OCI Tunnel receives its authoritative ingress configuration from Cloudflare. Its remote configuration can replace the local YAML immediately after a connector starts, even when systemd explicitly uses that file. A successful local `ingress validate` or restart does not prove the effective public route.
+
+Read and save the remote `accounts/<account>/cfd_tunnel/<tunnel>/configurations` response before changing it. Re-read its version/config immediately before writing, preserve all existing ingress and global options, and insert only the new hostname before the catch-all. Send the complete updated `config` with PUT, then verify the returned version, connector delivery, public HTTP version endpoint and original sites. Remote changes can be delivered without restarting the connector. Keep API credentials out of scripts, documents and logs; use the operator's existing authenticated credential store.
+
+For rollback, restore an application pointer first when only browser artifacts are affected. Reverting the initial hostname rollout requires separately removing its DNS record and restoring the saved remote/local Tunnel configurations after checking for concurrent operator changes; do not blindly overwrite a newer remote configuration. The private backup and deployment receipt paths are maintained in Project Authority. This publication adds a standard proxied Tunnel CNAME for Console; existing SaaS/optimized DNS routes are retained.
+
+## See Also
+
+- [Wiki Index](../_index.md)
+- [Setup](setup.md)
+- [Route and Shell Contract](../architecture/route-and-shell-contract.md)

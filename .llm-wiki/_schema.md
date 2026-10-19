@@ -1,7 +1,7 @@
 ---
 title: Wiki Schema
-updated: 2026-10-18
-last_synced_commit: 3bfcf63
+updated: 2026-10-19
+last_synced_commit: e9a945d8ae9b877e6612d15f86d9cacbc85c4ebd
 commit_policy: committed
 authority_entry: ../agent.md
 ---
@@ -31,7 +31,7 @@ authority_entry: ../agent.md
 # Directory Overview
 
 - `src/components/`: first design system shell and copied licensed visual assets.
-- `src/apps/`: project manifests and temporary host-side placeholder views.
+- `src/apps/`: project manifests, route translation and ESM lifecycle loading.
 - `src/contracts/`: microfrontend and contextual topbar contracts.
 - `src/router/`: host-owned browser routes.
 - `src/styles/`: first design system and host-only styles.

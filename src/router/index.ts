@@ -1,11 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { authEntryPath } from '@/apps/auth-entry'
+
+const entry = authEntryPath(window.location)
+if (entry) window.history.replaceState(window.history.state, '', entry)
 
 export const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // The Console owns root routes; Vite's base only versions static assets.
+  history: createWebHistory('/'),
   routes: [
-    { path: '/', redirect: '/kreeproxy/dashboard' },
+    { path: '/', name: 'console-home', component: () => import('@/views/ConsoleHomeView.vue') },
     { path: '/:project(kreeproxy|kreepai)/:pathMatch(.*)*', name: 'micro-app', component: () => import('@/views/MicroAppView.vue') },
-    { path: '/:pathMatch(.*)*', redirect: '/kreeproxy/dashboard' },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
 

@@ -1,85 +1,23 @@
-/* 外壳 / 宿主页面：项目级路由容器与接入占位区，不改变 KreeperShell 顶栏合同。 */
-.console-placeholder {
-  min-height: 420px;
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  background: var(--card);
-}
-
-.console-placeholder-kicker {
-  color: var(--text-3);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
-.console-placeholder-heading-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.console-placeholder h1 {
-  margin: 0;
-  font-family: var(--ff-heading);
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.12;
-  font-weight: 600;
-}
-
-.console-placeholder p {
-  max-width: 720px;
-  margin: 14px 0 0;
+/* 展示信息模块 / 加载反馈：远端状态与挂载边界，业务页面样式由子应用维护。 */
+.console-remote-state {
+  display: grid;
+  gap: 10px;
+  min-height: 240px;
+  align-content: center;
+  justify-items: start;
   color: var(--text-2);
-  font-size: 15px;
-  line-height: 1.7;
 }
 
-.console-placeholder-status {
-  border-radius: 6px;
-  padding: 3px 10px;
-  background: color-mix(in srgb, var(--accent) 12%, white);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.console-placeholder-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.console-placeholder-card {
-  display: grid;
-  gap: 8px;
-  min-height: 92px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-}
-
-.console-placeholder-card-label {
-  color: var(--text-3);
-  font-size: 12px;
-}
-
-.console-placeholder-card code,
-.console-placeholder-card strong {
-  color: var(--text);
-  font-family: var(--ff-mono);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.console-placeholder-card strong { font-family: var(--ff-body); line-height: 1.45; }
+.console-remote-state h2 { margin: 0; color: var(--text); font-size: 20px; }
+.console-remote-state p { margin: 0; max-width: 720px; line-height: 1.6; overflow-wrap: anywhere; }
+.console-remote-mount { min-width: 0; min-height: 240px; }
 
 .console-topbar-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   min-height: 32px;
   padding: 0 10px;
   border: 1px solid var(--border);
@@ -98,8 +36,24 @@
 .console-topbar-action-primary { border-color: var(--accent); background: var(--accent); color: white; }
 .console-topbar-action-primary:hover,
 .console-topbar-action-primary:focus-visible { background: var(--accent-button-hover); color: white; }
-.console-topbar-action-loading { display: block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: console-spin .7s linear infinite; }
-@keyframes console-spin { to { transform: rotate(360deg); } }
+/* 加载反馈：保留标签占位，复用设计系统默认16px点阵。 */
+.console-topbar-action-label.is-loading { visibility: hidden; }
+.console-topbar-action[aria-busy="true"] > .n-icon { visibility: hidden; }
+.console-topbar-action-loading { --loader-size: 16px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* 普通按钮 / 强调按钮：触摸指针遵守44px命中高度，顶栏仍为64px。 */
+@media (pointer: coarse) {
+  .console-topbar-action { min-height: 44px; }
+}
+
+/* 顶栏：沿用有功能SVG收为图标、纯文字保留入口的响应式合同。 */
+@media (orientation: portrait), (max-width: 768px) {
+  .console-topbar-action:has(svg) { width: 32px; min-width: 32px; height: 32px; min-height: 32px; padding: 0; gap: 0; }
+  .console-topbar-action:has(svg) .console-topbar-action-label { display: none; }
+}
+@media (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-width: 768px) {
+  .console-topbar-action:has(svg) { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+}
 
 @media (max-width: 768px) {
   .console-placeholder { min-height: 360px; padding: 18px; }
@@ -107,6 +61,5 @@
   .console-placeholder-grid { grid-template-columns: 1fr; margin-top: 22px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .console-topbar-action-loading { animation: none; }
-}
+/* 外壳 / 提示信息：嵌入弹窗延续原页面滚动锁，关闭和卸载由业务组件释放。 */
+body.modal-open { overflow: hidden; }

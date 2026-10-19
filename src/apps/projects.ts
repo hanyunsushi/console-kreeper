@@ -2,15 +2,7 @@ import { h } from 'vue'
 import { NIcon } from 'naive-ui'
 import {
   AnalyticsOutline,
-  CartOutline,
   CloudOutline,
-  HardwareChipOutline,
-  KeyOutline,
-  PeopleOutline,
-  PulseOutline,
-  ServerOutline,
-  SettingsOutline,
-  WalletOutline,
 } from '@vicons/ionicons5'
 import type { ConsolePage, ConsoleProject } from '@/contracts/microfrontend'
 
@@ -19,62 +11,32 @@ function icon(component: unknown) {
 }
 
 const kreeproxyPages: Record<string, ConsolePage> = {
-  dashboard: { title: 'Kreeproxy 总览', description: '青舟的现有控制台页面将从这里接入，视觉保持 Kreeproxy 当前实现。', status: '接入适配待挂载' },
-  nodes: { title: '节点管理', description: '管理 Kreeproxy 节点、链路和运行状态。', actions: [{ key: 'refresh', label: '刷新' }, { key: 'create-node', label: '新增节点', variant: 'primary' }] },
-  users: { title: '用户管理', description: '管理 Kreeproxy 用户、分组和访问权限。', actions: [{ key: 'refresh', label: '刷新' }, { key: 'create-user', label: '新增用户', variant: 'primary' }] },
-  settings: { title: '系统设置', description: 'Kreeproxy 的系统配置和运维设置。' },
+  admin: { title: 'Kreeproxy 总览', description: '青舟现有控制台页面。Kreeproxy 在统一外壳中保留自己的视觉。' },
+  'admin/nodes': { title: '节点管理', description: '管理 Kreeproxy 节点、链路和运行状态。' },
+  'admin/users': { title: '用户管理', description: '管理 Kreeproxy 用户、分组和访问权限。' },
+  'admin/servers': { title: '服务器', description: '管理 Kreeproxy 服务器和节点部署。' },
+  'admin/settings': { title: '系统设置', description: 'Kreeproxy 的系统配置和运维设置。' },
 }
 
 const kreepaiPages: Record<string, ConsolePage> = {
-  dashboard: { title: 'Kreepai 总览', description: 'Sub2API 的页面接入区。后续只迁移 Kreepai 内容页视觉，业务逻辑保持独立。', status: '接入适配待挂载' },
-  accounts: { title: '账号管理', description: '管理 Kreepai 账号、分组和额度。', actions: [{ key: 'refresh', label: '刷新' }, { key: 'create-account', label: '新增账号', variant: 'primary' }] },
-  channels: { title: '渠道管理', description: '管理 Kreepai 渠道、模型和请求路由。', actions: [{ key: 'refresh', label: '刷新' }, { key: 'create-channel', label: '新增渠道', variant: 'primary' }] },
-  subscriptions: { title: '外部订阅', description: '管理 Kreepai 外部订阅供应商和余额状态。', actions: [{ key: 'refresh', label: '刷新' }, { key: 'create-subscription', label: '新增订阅', variant: 'primary' }] },
-  settings: { title: '系统设置', description: 'Kreepai 的系统配置、认证和运营设置。' },
+  'admin/dashboard': { title: 'Kreepai 总览', description: 'Sub2API 的页面接入区。页面将保留业务逻辑，内容视觉逐步迁移到第一设计系统。' },
+  'admin/usage': { title: '用量分析', description: '查看 Kreepai 用量趋势、请求明细和模型统计。' },
+  'admin/accounts': { title: '账号管理', description: '管理 Kreepai 账号、分组和额度。' },
+  'admin/channels': { title: '渠道管理', description: '管理 Kreepai 渠道、模型和请求路由。' },
+  'admin/settings/external-subscriptions': { title: '外部订阅', description: '管理 Kreepai 外部订阅供应商和余额状态。' },
+  'admin/settings': { title: '系统设置', description: 'Kreepai 的系统配置、认证和运营设置。' },
+  'admin/orders/plans': { title: '套餐与计费', description: '管理 Kreepai 支付套餐与计费配置。' },
 }
+
 
 export const projects: ConsoleProject[] = [
   {
-    key: 'kreeproxy',
-    label: 'Kreeproxy',
-    caption: '青舟控制台',
-    icon: icon(CloudOutline),
-    pages: kreeproxyPages,
-    options: [
-      { type: 'group', key: 'operations', label: '运营', sidebarLabel: '运营', children: [
-        { key: '/kreeproxy/dashboard', label: '总览', icon: icon(AnalyticsOutline) },
-        { key: '/kreeproxy/users', label: '用户管理', icon: icon(PeopleOutline) },
-      ] },
-      { type: 'group', key: 'infrastructure', label: '基础设施', sidebarLabel: '基础设施', children: [
-        { key: '/kreeproxy/nodes', label: '节点管理', icon: icon(ServerOutline) },
-        { key: '/kreeproxy/servers', label: '服务器', icon: icon(HardwareChipOutline) },
-      ] },
-      { type: 'group', key: 'system', label: '系统', sidebarLabel: '系统', children: [
-        { key: '/kreeproxy/settings', label: '系统设置', icon: icon(SettingsOutline) },
-      ] },
-    ],
+    key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon(CloudOutline), pages: kreeproxyPages,
+    options: [],
   },
   {
-    key: 'kreepai',
-    label: 'Kreepai',
-    caption: 'AI API Gateway',
-    icon: icon(AnalyticsOutline),
-    pages: kreepaiPages,
-    options: [
-      { type: 'group', key: 'overview', label: '概览', sidebarLabel: '概览', children: [
-        { key: '/kreepai/dashboard', label: '总览', icon: icon(AnalyticsOutline) },
-        { key: '/kreepai/usage', label: '用量分析', icon: icon(PulseOutline) },
-      ] },
-      { type: 'group', key: 'operations', label: '运营', sidebarLabel: '运营', children: [
-        { key: '/kreepai/accounts', label: '账号管理', icon: icon(PeopleOutline) },
-        { key: '/kreepai/channels', label: '渠道管理', icon: icon(KeyOutline) },
-        { key: '/kreepai/subscriptions', label: '外部订阅', icon: icon(WalletOutline) },
-      ] },
-      { type: 'group', key: 'system', label: '系统', sidebarLabel: '系统', children: [
-        { key: '/kreepai/settings', label: '系统设置', icon: icon(SettingsOutline) },
-        { key: '/kreepai/billing', label: '计费设置', icon: icon(CartOutline) },
-      ] },
-    ],
+    key: 'kreepai', label: 'Kreepai', caption: 'AI API Gateway', defaultPath: '/kreepai/home', icon: icon(AnalyticsOutline), pages: kreepaiPages,
+    options: [],
   },
 ]
 
@@ -82,15 +44,16 @@ export function projectFor(key: string) {
   return projects.find(project => project.key === key) ?? projects[0]
 }
 
-export function pageFor(project: ConsoleProject, path: string) {
-  const normalized = path.replace(/^\//, '') || 'dashboard'
-  return project.pages[normalized] ?? {
-    title: '页面接入中',
-    description: `当前路由 /${normalized} 已进入 ${project.label}，等待真实子应用挂载。`,
-    status: '未注册页面',
-  }
-}
+export { childPathFromRoute, pageKeyFromRoute, hostPathFromChild } from './routes'
 
-export function pageKeyFromRoute(path: string) {
-  return path.replace(/^\//, '').split('/')[0] || 'dashboard'
+export function pageFor(project: ConsoleProject, key: string) {
+  const publicTitles: Record<string, string> = {
+    '': '服务器监控', home: '首页', 'key-usage': 'Key 用量查询', 'model-plaza': '模型广场',
+    login: '登录', register: '注册', 'forgot-password': '找回密码',
+    'oauth2/callback': '认证回调', 'auth/callback': '认证回调', setup: '初始化',
+  }
+  return project.pages[key] ?? {
+    title: publicTitles[key] ? `${project.label} ${publicTitles[key]}` : `${project.label} 控制台`,
+    description: `当前页面由 ${project.label} 的独立路由和权限管理。`,
+  }
 }
