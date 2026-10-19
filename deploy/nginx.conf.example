@@ -1,0 +1,72 @@
+# Example only: Linux loopback origin behind the trusted TLS ingress/Tunnel.
+# Install immutable bundles below /srv/kreeper-console/releases/<id>/.
+# release.mjs activate/rollback atomically selects /srv/kreeper-console/current.
+upstream console_kreeproxy_backend { server 127.0.0.1:8081; }
+upstream console_kreepai_backend { server 127.0.0.1:18080; }
+map $uri $console_access_loggable {
+    default 1;
+    ~/(auth|oauth2)/.*callback$ 0;
+}
+map $http_x_forwarded_proto $console_client_scheme {
+    default $scheme;
+    https https;
+    http http;
+}
+server {
+    listen 127.0.0.1:18086;
+    server_name console.kreeper.cc;
+    root /srv/kreeper-console/current/host;
+    absolute_redirect off;
+    # Callback query strings can contain authorization codes/state.
+    access_log /var/log/nginx/access.log combined if=$console_access_loggable;
+
+    location ^~ /releases/ {
+        root /srv/kreeper-console;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+    location = /__console__/version.json {
+        alias /srv/kreeper-console/current/version.json;
+        add_header Cache-Control "no-store" always;
+    }
+    location ^~ /api/kreeproxy/ {
+        proxy_pass http://console_kreeproxy_backend/;
+        # QingZhou scopes qz_token itself. Preserve __Host- proof cookies at /.
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    # QingZhou's Console redirect_uri keeps its validated fixed callback path.
+    # Preserve code/state and forward to its independent backend namespace.
+    location = /api/auth/oauth2/callback {
+        add_header Cache-Control "no-store" always;
+        add_header Referrer-Policy "no-referrer" always;
+        return 307 /api/kreeproxy/api/auth/oauth2/callback$is_args$args;
+    }
+    location ^~ /api/kreepai/ {
+        proxy_pass http://console_kreepai_backend/;
+        proxy_cookie_path /api/v1/ /api/kreepai/api/v1/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location = /setup/status {
+        proxy_pass http://console_kreepai_backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+    }
+    # Optional: only needed when Console also exposes the AI inference gateway.
+    location ^~ /v1/ {
+        proxy_pass http://console_kreepai_backend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_read_timeout 3600s;
+        proxy_buffering off;
+    }
+    location / {
+        add_header Cache-Control "no-store" always;
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -15,5 +15,6 @@ updated: 2026-10-18
 - [Project Manifests](modules/project-manifests.md) - Kreeproxy and Kreepai navigation/page descriptors.
 
 # Guides
+- [Console OIDC Setup](guides/console-oidc.md) - Authentik registration and backend/gateway compatibility.
 
 - [Setup and Verification](guides/setup.md) - Local commands and current validation scope.
