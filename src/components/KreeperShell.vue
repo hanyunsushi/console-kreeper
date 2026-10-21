@@ -1,19 +1,23 @@
 <template>
   <!-- 侧边栏：桌面/移动共享几何；主区顶栏另按顶栏规范。 -->
-  <div class="app-shell" :class="{ mobile: isMobile, 'has-brand-footer': brandVersion !== undefined }">
+  <div class="app-shell" :class="{ mobile: isMobile, 'has-brand-version': brandVersion !== undefined }">
     <!-- 桌面侧边栏 -->
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
       <div class="sidebar-motion-surface"><div class="sidebar-motion-rail-content">
       <!-- 顶栏 / 品牌标识：桌面品牌区与右侧顶栏共享玻璃材质和滚动/菜单状态。 -->
+      <div class="sidebar-brand-region">
       <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event)">
         <!-- Logo -->
         <div class="sidebar-logo"><BrandMark :src="brandIcon" :size="40" /></div>
         <div class="brand-copy">
           <span class="brand-text">{{ brandName }}</span>
           <span class="brand-caption">服务控制台</span>
+
         </div>
       </a>
+      <div v-if="brandVersion !== undefined" class="sidebar-brand-version"><slot name="brand-version"><span aria-label="项目版本">{{ brandVersion || '—' }}</span></slot></div>
+      </div>
       <nav id="desktop-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
         <!-- 填写框 -->
         <div class="sidebar-filter">
@@ -52,14 +56,18 @@
       <n-drawer-content :native-scrollbar="true" body-content-style="padding:0;">
         <div class="sidebar-surface mobile-sidebar">
           <!-- 顶栏 / 品牌标识：手机与竖屏共用64px玻璃表面和底线。 -->
-          <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event, true)">
+          <div class="sidebar-brand-region">
+      <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event, true)">
             <!-- Logo -->
             <div class="sidebar-logo"><BrandMark :src="brandIcon" :size="40" /></div>
             <div class="brand-copy">
               <span class="brand-text">{{ brandName }}</span>
               <span class="brand-caption">服务控制台</span>
+
             </div>
           </a>
+      <div v-if="brandVersion !== undefined" class="sidebar-brand-version"><slot name="brand-version"><span aria-label="项目版本">{{ brandVersion || '—' }}</span></slot></div>
+      </div>
           <nav id="mobile-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
             <!-- 填写框 -->
             <div class="sidebar-filter">
@@ -163,16 +171,11 @@
         </div>
       </header>
       <!-- 展示信息模块：整页内容使用可用宽高与原有留白；统一顶栏和侧栏常驻。 -->
-      <main class="layout-content" :class="{ 'layout-content--page': contentLayout === 'page' }">
+      <main class="layout-content" :class="{ 'layout-content--page': contentLayout === 'page', 'layout-content--application': contentLayout === 'application' }">
         <div ref="routeShell" class="route-page-shell"><slot /></div>
       </main>
       <!-- 品牌标识 / 数字展示：可选主区右下文档流页脚，不遮挡业务；版本只由调用方提供。 -->
-      <footer v-if="brandVersion !== undefined" class="shell-brand-footer" aria-label="品牌与版本">
-        <a :href="brandHome" class="shell-brand-home" @click="handleBrandClick($event)">{{ brandName }}</a>
-        <span v-if="brandVersionLabel">{{ brandVersionLabel }}</span>
-        <span v-if="brandVersion" class="shell-brand-version">{{ brandVersion }}</span>
-        <span v-else>版本未提供</span>
-      </footer>
+
     </div>
   </div>
 </template>
@@ -190,13 +193,13 @@ import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
 import { useTopbarScrollState } from '../utils/topbar-glass'
 import type { TopbarAction } from '../contracts/microfrontend'
 // 多项目路由导航：宿主提供项目集合及当前项目，路由/权限继续由宿主处理；单项目不渲染此层。
-export interface KreeperShellProject { key: string; label: string; caption?: string; icon?: MenuOption['icon']; options?: MenuOption[]; expandedKeys?: Array<string|number> }
+export interface KreeperShellProject { key: string; label: string; caption?: string; loading?: boolean; icon?: MenuOption['icon']; options?: MenuOption[]; expandedKeys?: Array<string|number> }
 const props = withDefaults(defineProps<{
  brandName: string; brandIcon: string; username: string; currentTitle: string; activeKey: string;
  brandHome?: string; brandVersion?: string; brandVersionLabel?: string;
- isAdmin?: boolean; options: MenuOption[]; expandedKeys?: string[];
+ isAdmin?: boolean; options: MenuOption[]; expandedKeys?: string[]; homeOption?: MenuOption;
  projects?: KreeperShellProject[]; projectKey?: string;
- contentLayout?: 'page' | 'content';
+ contentLayout?: 'page' | 'content' | 'application';
  topbarReady?: boolean;
  applicationHeader?: boolean;
  applicationKey?: string;
@@ -233,7 +236,7 @@ function decorateOptions(options:MenuOption[], owner?:string):MenuOption[]{
  return options.map(option=>{
   const text=String(option.sidebarLabel || (typeof option.label==='string'?option.label:option.key || ''))
   return {...option,
-   ...(owner?{key:projectItemKey(owner)+'/'+String(option.key),sidebarRouteKey:option.key,sidebarProjectOwner:owner}:{}),
+   ...(owner?{key:projectItemKey(owner)+'/'+String(option.key),sidebarRouteKey:option.sidebarRouteKey??option.key,sidebarProjectOwner:owner}:{}),
    ...(option.children?{children:decorateOptions(option.children,owner)}:{}),
    ...(option.type==='group'?{label:()=>h('span',{class:'menu-group-label',title:text},[h('i',{class:'menu-group-dot','aria-hidden':'true'}),h('span',{class:'menu-group-text'},text)]),sidebarLabel:text}:{})}
  })
@@ -242,10 +245,11 @@ function decorateOptions(options:MenuOption[], owner?:string):MenuOption[]{
 const menuOptions=computed(()=>{
  const options=hasProjectRoutes.value?props.projects.map(project=>({
   key:projectItemKey(project.key),label:project.label,sidebarLabel:project.label,sidebarProject:true,
-  sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,icon:project.icon,
+  sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,sidebarProjectLoading:project.loading,icon:project.icon,
   children:decorateOptions(project.options??(project.key===activeProjectKey.value?props.options:[]),project.key)
  })):decorateOptions(props.options)
- return filterMenuOptions(options,sidebarQuery.value.trim().toLowerCase())
+ // 侧边栏：宿主首页是搜索框下首个普通路由，独立于各项目业务首页和权限树。
+ return filterMenuOptions([...(props.homeOption?[props.homeOption]:[]),...options],sidebarQuery.value.trim().toLowerCase())
 })
 const searchOptions=computed(()=>{
  const query=searchQuery.value.trim().toLowerCase()
@@ -302,15 +306,10 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .sidebar-brand { color: var(--text); text-decoration: none; }
 .sidebar-brand:hover { color: var(--text); }
 .sidebar-brand:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-/* 品牌标识：可选页脚参与纵向分配，短页落在视口底部；未传版本时不改变独立页面。 */
-.app-shell.has-brand-footer .layout-content { min-height: 0; }
-.shell-brand-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 10px; min-width: 0; padding: 12px 28px 16px; color: var(--text-3); font: 400 12px/16px var(--ff-body); overflow-wrap: anywhere; }
-.shell-brand-home { color: var(--text-2); font-family: var(--ff-heading); text-decoration: none; }
-.shell-brand-home:hover { color: var(--accent); }
-.shell-brand-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-/* 数字展示：真实版本使用已提供的等宽角色，项目名称与缺失说明保持正文。 */
-.shell-brand-version { font-family: var(--ff-mono); min-width: 0; }
-@media (max-width: 768px) { .shell-brand-footer { padding: 12px; } }
+/* 品牌标识 / 数字展示：当前应用真实版本位于品牌区右下角，不占正文页脚。 */
+.sidebar-brand-region { position: relative; flex:0 0 auto; }
+.sidebar-brand-version { position: absolute; right: 10px; bottom: 3px; max-width: 140px; color: var(--text-3); font: 400 10px/12px var(--ff-body); z-index:2; }
+.app-sider.is-collapsed .sidebar-brand-version { display: none; }
 
 /* 侧边栏 */
 .app-shell { display: flex; min-height: 100vh; background: var(--bg); }
@@ -507,6 +506,9 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
   --console-page-height: calc(100dvh - 64px);
 }
 .app-shell.mobile .layout-content.layout-content--page { padding: 0; }
+/* 展示信息模块：应用自有正文负责留白，青舟默认内距/宽度上限不强加给其他项目。 */
+.layout-content.layout-content--application { padding: 0; max-width: none; margin: 0; }
+.app-shell.mobile .layout-content.layout-content--application { padding: 0; }
 
 /* 分组标签样式 */
 :deep(.menu-group-label) {
@@ -640,4 +642,8 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 <style scoped>
 /* 顶栏：应用没有搜索功能时不生成搜索控件、快捷键或中间占位。 */
 .layout-header.without-search { grid-template-columns: minmax(0,1fr) auto; }
+</style>
+
+<style scoped>
+@media (pointer:coarse) { .sidebar-brand-version { bottom:0; right:4px; } }
 </style>

@@ -4,6 +4,8 @@ export interface RemoteConfig { entry: string; stylesheet: string }
 const names = {
   kreeproxy: { entry: 'kreeproxy-microfrontend.js', stylesheet: 'qingzhou-frontend.css' },
   kreepai: { entry: 'kreepai-microfrontend.js', stylesheet: 'style.css' },
+  marketing: { entry: 'marketing-microfrontend.js', stylesheet: 'marketing.css' },
+  authentik: { entry: 'authentik-microfrontend.js', stylesheet: 'authentik.css' },
 }
 
 export function resolveRemoteConfig(key: ProjectKey, configured: Partial<RemoteConfig>, env: Record<string, string | undefined>, loadedRelease?: string): RemoteConfig {
@@ -16,7 +18,7 @@ export function resolveRemoteConfig(key: ProjectKey, configured: Partial<RemoteC
     }
     return { entry: configured.entry, stylesheet: configured.stylesheet }
   }
-  const prefix = key === 'kreeproxy' ? 'VITE_KREEPROXY_REMOTE_' : 'VITE_KREEPAI_REMOTE_'
+  const prefix = { kreeproxy: 'VITE_KREEPROXY_REMOTE_', kreepai: 'VITE_KREEPAI_REMOTE_', marketing: 'VITE_MARKETING_REMOTE_', authentik: 'VITE_AUTHENTIK_REMOTE_' }[key]
   return {
     entry: configured.entry || env[prefix + 'ENTRY'] || `/apps/${key}/microfrontend/${files.entry}`,
     stylesheet: configured.stylesheet || env[prefix + 'CSS'] || `/apps/${key}/microfrontend/${files.stylesheet}`,

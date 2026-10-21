@@ -3,6 +3,8 @@
 # release.mjs activate/rollback atomically selects /srv/kreeper-console/current.
 upstream console_kreeproxy_backend { server 127.0.0.1:8081; }
 upstream console_kreepai_backend { server 127.0.0.1:18080; }
+upstream console_marketing_backend { server 127.0.0.1:18087; }
+upstream console_authentik_backend { server 127.0.0.1:19000; }
 map $uri $console_access_loggable {
     default 1;
     ~/(auth|oauth2)/.*callback$ 0;
@@ -51,6 +53,22 @@ server {
         proxy_set_header X-Forwarded-Proto $console_client_scheme;
         proxy_set_header X-Forwarded-Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location ^~ /api/marketing/ {
+        proxy_pass http://console_marketing_backend/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        add_header Cache-Control "no-store" always;
+    }
+    # authentik API accepts the current user's native OAuth API scope.
+    location ^~ /api/authentik/ {
+        proxy_pass http://console_authentik_backend/;
+        proxy_set_header Host oidc.kreeper.cc;
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        add_header Cache-Control "no-store" always;
     }
     location = /setup/status {
         proxy_pass http://console_kreepai_backend;

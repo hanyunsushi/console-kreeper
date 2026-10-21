@@ -9,7 +9,7 @@ export const router = createRouter({
   history: createWebHistory('/'),
   routes: [
     { path: '/', name: 'console-home', component: () => import('@/views/ConsoleHomeView.vue') },
-    { path: '/:project(kreeproxy|kreepai)/:pathMatch(.*)*', name: 'micro-app', component: () => import('@/views/MicroAppView.vue') },
+    { path: '/:project(kreeproxy|kreepai|marketing|authentik)/:pathMatch(.*)*', name: 'micro-app', component: () => import('@/views/MicroAppView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

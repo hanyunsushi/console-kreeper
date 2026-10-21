@@ -16,6 +16,11 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4310,
     proxy: {
+      '/apps/authentik': { target: process.env.CONSOLE_AUTHENTIK_REMOTE_ORIGIN || 'http://127.0.0.1:4317', changeOrigin: true, rewrite: path => path.replace(/^\/apps\/authentik/, '') },
+      // 微前端接入：公开客户端的用户令牌由原API校验，Cookie不跨应用转发。
+      '/api/authentik': { target: process.env.CONSOLE_AUTHENTIK_API_ORIGIN || 'http://127.0.0.1:9000', changeOrigin: true, headers: { cookie: '' }, rewrite: path => path.replace(/^\/api\/authentik/, '') },
+      '/apps/marketing': { target: process.env.CONSOLE_MARKETING_REMOTE_ORIGIN || 'http://127.0.0.1:4314', changeOrigin: true, rewrite: path => path.replace(/^\/apps\/marketing/, '') },
+      '/api/marketing': { target: process.env.CONSOLE_MARKETING_API_ORIGIN || 'http://127.0.0.1:18087', changeOrigin: false, rewrite: path => path.replace(/^\/api\/marketing/, '') },
       '/apps/kreeproxy': {
         target: process.env.CONSOLE_KREEPROXY_REMOTE_ORIGIN || 'http://127.0.0.1:4312',
         changeOrigin: true,

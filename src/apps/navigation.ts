@@ -32,7 +32,8 @@ export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: str
     if (item.sidebar === false) return []
     const children = item.children ? convert(item.children) : undefined
     if (item.path === homePath || (!item.path && !children?.length)) return []
-    return [{ key: item.path ?? item.key, label: item.label,
+    return [{ key: item.key, label: item.label,
+      ...(item.path ? { sidebarRouteKey: item.path } : {}),
       ...(item.expanded !== undefined ? { sidebarExpanded: item.expanded } : {}),
       ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
       ...(item.group ? { type: 'group' as const } : {}),

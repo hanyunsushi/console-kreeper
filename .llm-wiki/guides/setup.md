@@ -1,6 +1,6 @@
 ---
 title: Setup and Verification
-updated: 2026-10-18
+updated: 2026-10-21
 ---
 
 # Setup
@@ -46,6 +46,20 @@ pnpm run preview:backends
 This starts Host 4321 and snapshot static servers 4322/4323. It does not start an API fixture, inject a demo identity, enable the bootstrap plugin or initialize a database. Origins are required and must be loopback HTTP(S) origins without credentials or paths. Both applications use their own real login; local writes affect whichever development backends the operator selected. Stop/restart to refresh the artifact snapshot. Ctrl+C stops this launcher, not independently managed backend processes.
 
 The plain `pnpm run dev` command still uses `vite.config.ts` proxies and requires independently served artifacts/backends. Remote origins use `CONSOLE_KREEPROXY_REMOTE_ORIGIN` / `CONSOLE_KREEPAI_REMOTE_ORIGIN`. Do not assume a backend is running merely because the Host builds. For deployment, see [Immutable Console Releases](releases.md) and the [proxy contract](../architecture/route-and-shell-contract.md).
+
+## Standalone design showcase
+
+The full first-design-system showcase runs independently of the Host. Its canonical `assets/examples/Controls.vue` and`assets/examples/showcase.css` own the user-requested highlight-arc inner-shadow example; the [showcase contract](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md) records the local exception. It does not change the shared button stylesheet or deployed applications.
+
+```sh
+node /Users/hinaw/.codex/skills/kreeper-first-design-system/scripts/preview-showcase.mjs \
+  /Users/hinaw/qing-zhou-fork/frontend \
+  --out /tmp/console-design-showcase-20261020-arc --port 5191
+```
+
+Open `http://127.0.0.1:5191/#controls` and select “按钮与表单”. The 320px-wide blue highlight sample shrinks to available width. The Progressive Blur Modal baseline uses a white inset shadow, with the user-requested 400ms ease duration (originally 200ms). The blue-surface adaptation keeps 32px blur and 32% white. Under “下拉与悬浮”, the three nonblue triggers (弹出选择, Popover, Tooltip) animate a neutral gray inset shadow from zero to 32px blur with the same structure and duration. Other light targets keep the original white-shadow values.
+
+The 72px-high source reference under the wide button has a transparent wrapper and readable dark text; its song-row geometry and white hover shadow remain. Blue emphasis/highlight arcs, primary copy and Apple-blue split zones keep the accepted blue parameters. Physical borders, keyboard focus, copy seams and independent left/right menus remain. Ordinary mouse focus does not pin hover after leave. The [showcase contract](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md#同版悬浮背景动画的示范应用) owns exact paint values and contour adaptation. Original source evidence is in output/source-exact-hover; current gray-trigger and transparent-reference browser checks, screenshots, build and audit are in output/gray-dropdown-hover. Default arcs, shared business styles and production remain unchanged. Reduced-motion and 44px touch rules were checked in source.
 
 ## Evidence boundary
 

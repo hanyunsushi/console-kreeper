@@ -55,9 +55,9 @@ test('sidebar restores the real signed-in menu tree while anonymous sessions ret
   const published = navigationForHost('kreeproxy', source, true)
   const before = structuredClone(published)
   const signedIn = sidebarMenuOptions(published, home, true)
-  assert.deepEqual(signedIn.map(item => item.key), [home, '/kreeproxy/dashboard', 'kreeproxy:admin'])
+  assert.deepEqual(signedIn.map(item => item.key), [home, 'kreeproxy:dashboard', 'kreeproxy:admin'])
   assert.equal(signedIn[2].type, 'group')
-  assert.equal(signedIn[2].children[0].children[0].key, '/kreeproxy/admin/users')
+  assert.equal(signedIn[2].children[0].children[0].sidebarRouteKey, '/kreeproxy/admin/users')
   assert.deepEqual(sidebarMenuOptions(published, home, false), [{ key: home, label: '首页' }])
   assert.deepEqual(sidebarMenuOptions([], home, true), [{ key: home, label: '首页' }])
   assert.deepEqual(published, before)
@@ -70,7 +70,7 @@ test('sidebar never manufactures admin pages for a regular user or another proje
     { key: 'keys', label: 'API 密钥', path: '/keys' },
   ])
   const signedIn = sidebarMenuOptions(menu, '/kreepai/home', true)
-  assert.deepEqual(signedIn.map(item => item.key), ['/kreepai/home', '/kreepai/dashboard', '/kreepai/keys'])
+  assert.deepEqual(signedIn.map(item => item.key), ['/kreepai/home', 'kreepai:dashboard', 'kreepai:keys'])
   assert.deepEqual(sidebarMenuOptions(menu, '/kreepai/home', false), [{ key: '/kreepai/home', label: '首页' }])
   assert.ok(!JSON.stringify(signedIn).includes('/admin'))
 })
@@ -88,5 +88,15 @@ test('original menu icons, disabled state and initial expansion survive the Host
   assert.equal(menu[1].sidebarExpanded, true)
   assert.equal(menu[1].children[0].icon, icon)
   assert.equal(menu[1].children[0].disabled, true)
-  assert.equal(menu[1].children[0].key, '/kreepai/keys')
+  assert.equal(menu[1].children[0].sidebarRouteKey, '/kreepai/keys')
+})
+
+
+test('distinct application entries retain unique identity when they share a license destination', () => {
+  const menu = sidebarMenuOptions(navigationForHost('authentik', [
+    {key:'requests',label:'Requests',path:'/if/admin/enterprise/licenses'},
+    {key:'licenses',label:'Licenses',path:'/if/admin/enterprise/licenses'},
+  ]), '/authentik/', true)
+  assert.equal(new Set(menu.map(item=>item.key)).size, 3)
+  assert.equal(menu[1].sidebarRouteKey, '/authentik/if/admin/enterprise/licenses')
 })

@@ -1,7 +1,7 @@
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
 import { createWriteStream } from 'node:fs'
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile, lstat, copyFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile, lstat, copyFile, cp, readlink } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
@@ -11,19 +11,23 @@ import { validateReleaseId, sha256, sealRelease, verifyRelease, installRelease, 
 const execute = promisify(execFile)
 const host = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' },
+  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' }, authentik: { type: 'string' }, 'reuse-from': { type: 'string' },
 } })
 
-async function sourceState(root, frontendOnly = false) {
+async function sourceState(root, subtree = false) {
   const { stdout: head } = await execute('git', ['rev-parse', 'HEAD'], { cwd: root })
   const { stdout: status } = await execute('git', ['status', '--porcelain'], { cwd: root })
   const { stdout: list } = await execute('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, maxBuffer: 8 * 1024 * 1024 })
-  const files = [...new Set(list.split('\0').filter(Boolean))].filter(file => frontendOnly
+  const files = [...new Set(list.split('\0').filter(Boolean))].filter(file => subtree === 'web' ? /^(web\/(src\/|public\/|scripts\/|bundler\/|packages\/|paths\/|package[^/]*\.json$|pnpm-lock\.yaml$|tsconfig[^/]*\.json$)|packages\/|pnpm-lock\.yaml$|package\.json$)/.test(file) : subtree
     ? /^frontend\/(src\/|public\/|scripts\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|tailwind\.config\.js$|tsconfig[^/]*\.json$)/.test(file)
     : /^(src\/|public\/|scripts\/|deploy\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|postcss\.config\.mjs$|tsconfig[^/]*\.json$)/.test(file)).sort()
   const contents = []
   for (const file of files) {
-    try { contents.push(`${file}\0${sha256(await readFile(path.join(root, file)))}`) }
+    try {
+      const absolute = path.join(root, file), info = await lstat(absolute)
+      const content = info.isSymbolicLink() ? `symlink:${await readlink(absolute)}` : info.isFile() ? await readFile(absolute) : null
+      if (content !== null) contents.push(`${file}\0${sha256(content)}`)
+    }
     catch (error) { if (error.code !== 'ENOENT') throw error }
   }
   return { head: head.trim(), dirty: Boolean(status.trim()), sourceSha256: sha256(contents.join('\n')) }
@@ -43,7 +47,7 @@ async function buildProject(name, root, script, env, logFile) {
 async function build() {
   const id = validateReleaseId(values.id || `console-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`)
   const output = path.resolve(values.output || path.join(host, 'output/releases'))
-  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')) }
+  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')), marketing: path.resolve(values.marketing || path.join(homedir(), 'marketing-dashboard')), authentik: path.resolve(values.authentik || path.join(homedir(), 'authentik')) }
   await mkdir(output, { recursive: true })
   for (const file of [path.join(output, id), path.join(output, `${id}.tar.gz`), path.join(output, `${id}.tar.gz.sha256`)]) {
     try { await lstat(file) } catch (error) { if (error.code === 'ENOENT') continue; throw error }
@@ -54,8 +58,12 @@ async function build() {
   await writeFile(reservation, '', { flag: 'wx' })
   const staging = await mkdtemp(path.join(output, `.build-${id}-`))
   try {
-    const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, await sourceState(root, key !== 'host')])))
-    const jobs = Object.entries(roots).map(([key, root]) => buildProject(key, key === 'host' ? root : path.join(root, 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
+    const reuse = values['reuse-from'] ? await verifyRelease(path.resolve(values['reuse-from'])) : null
+    const reused = new Set(reuse ? ['kreeproxy', 'kreepai', 'marketing'].filter(key => reuse.remotes[key]) : [])
+    const subtree = key => key === 'authentik' ? 'web' : !['host', 'marketing'].includes(key)
+    const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, reused.has(key) ? { ...reuse.sources[key], retainedFromRelease: reuse.releaseId } : await sourceState(root, subtree(key))])))
+    for (const key of reused) await cp(path.join(path.resolve(values['reuse-from']), 'apps', key), path.join(staging, 'apps', key), { recursive: true })
+    const jobs = Object.entries(roots).filter(([key]) => !reused.has(key)).map(([key, root]) => buildProject(key, ['host', 'marketing'].includes(key) ? root : path.join(root, key === 'authentik' ? 'web' : 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
       VITE_CONSOLE_RELEASE_ID: id,
       ...(key === 'host' ? {
         CONSOLE_HOST_ASSET_BASE: `/releases/${id}/host/`, CONSOLE_HOST_OUT_DIR: path.join(staging, 'host'),
@@ -66,7 +74,8 @@ async function build() {
     const built = await Promise.allSettled(jobs)
     for (const result of built) if (result.status === 'rejected') throw result.reason
     for (const [key, root] of Object.entries(roots)) {
-      if ((await sourceState(root, key !== 'host')).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
+      if (reused.has(key)) continue
+      if ((await sourceState(root, subtree(key))).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
     }
     const manifest = await sealRelease(staging, id, before)
     const destination = path.join(output, id)
@@ -76,7 +85,7 @@ async function build() {
     try {
       await mkdir(path.join(packaging, 'tools'))
       for (const file of ['deploy.mjs', 'lib.mjs']) await copyFile(path.join(host, 'scripts/release', file), path.join(packaging, 'tools', file))
-      await execute('tar', ['-czf', archive, '-C', output, id, '-C', packaging, 'tools'], { env: { ...process.env, COPYFILE_DISABLE: '1' } })
+      await execute('tar', ['--no-xattrs', '-czf', archive, '-C', output, id, '-C', packaging, 'tools'], { env: { ...process.env, COPYFILE_DISABLE: '1' } })
     } finally { await rm(packaging, { recursive: true, force: true }) }
     await writeFile(`${archive}.sha256`, `${sha256(await readFile(archive))}  ${path.basename(archive)}\n`, { flag: 'wx' })
     console.log(JSON.stringify({ releaseId: id, files: Object.keys(manifest.files).length, directory: destination, archive }, null, 2))

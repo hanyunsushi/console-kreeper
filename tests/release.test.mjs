@@ -11,7 +11,7 @@ async function fixture(t, id) {
   t.after(() => rm(base, { recursive: true, force: true }))
   const bundle = path.join(base, 'bundle'), deploy = path.join(base, 'deployment')
   const files = {
-    'host/index.html': `<script src="/releases/${id}/runtime-config.js"></script><script type="module" src="/releases/${id}/host/assets/main.js"></script>`,
+    'host/index.html': `<link rel="icon" href="/releases/${id}/host/console-mark.svg"><script src="/releases/${id}/runtime-config.js"></script><script type="module" src="/releases/${id}/host/assets/main.js"></script>`,
     'host/assets/main.js': 'console.log("host")', 'host/console-mark.svg': '<svg/>',
     'apps/kreeproxy/microfrontend/kreeproxy-microfrontend.js': 'export function mount(){}',
     'apps/kreeproxy/microfrontend/qingzhou-frontend.css': '@scope (.console-kreeproxy-surface) {}',
@@ -26,6 +26,19 @@ async function fixture(t, id) {
 test('release bootstrap is a blocking external script ahead of Host modules, absent from ordinary builds', () => {
   assert.deepEqual(releaseHostPlugin(undefined).transformIndexHtml(), [])
   assert.deepEqual(releaseHostPlugin('a').transformIndexHtml(), [{ tag: 'script', attrs: { src: '/releases/a/runtime-config.js' }, injectTo: 'head-prepend' }])
+})
+test('branding assets follow the HTML declaration and stay inside their immutable release', async t => {
+  const { bundle } = await fixture(t, 'brand')
+  const index = path.join(bundle, 'host/index.html')
+  const original = await readFile(index, 'utf8')
+  await writeFile(index, original.replace('console-mark.svg', 'favicon.png'))
+  await writeFile(path.join(bundle, 'host/favicon.png'), 'brand-image')
+  await rm(path.join(bundle, 'host/console-mark.svg'))
+  await rm(path.join(bundle, 'manifest.json'))
+  await sealRelease(bundle, 'brand')
+  await writeFile(index, (await readFile(index, 'utf8')).replace('/releases/brand/host/favicon.png', '/releases/other/host/favicon.png'))
+  await rm(path.join(bundle, 'manifest.json'))
+  await assert.rejects(sealRelease(bundle, 'brand'), /icon or manifest must exist/)
 })
 test('install, activation and rollback preserve old files and never replace the active version before explicit activation', async t => {
   const a = await fixture(t, 'a'), b = await fixture(t, 'b')
@@ -66,4 +79,19 @@ test('unrelated data and credentials cannot enter a sealed release', async t => 
   const a = await fixture(t, 'a')
   await writeFile(path.join(a.bundle, 'host/.env'), 'not-a-real-secret')
   await assert.rejects(verifyRelease(a.bundle), /Unexpected release file/)
+})
+
+
+test('authentik artifacts are required only for releases declaring that source', async t => {
+  const {bundle} = await fixture(t, 'authentik')
+  await rm(path.join(bundle, 'manifest.json'))
+  await assert.rejects(sealRelease(bundle, 'authentik', {authentik:{head:'test'}}), /Required release artifact/)
+  await rm(path.join(bundle, 'manifest.json'))
+  const remote = path.join(bundle, 'apps/authentik/microfrontend')
+  await mkdir(remote, {recursive:true})
+  await writeFile(path.join(remote, 'authentik-microfrontend.js'), 'export function mount(){}')
+  await writeFile(path.join(remote, 'authentik.css'), '@scope (.console-authentik-surface){}')
+  const manifest = await sealRelease(bundle, 'authentik', {authentik:{head:'test'}})
+  assert.match(manifest.remotes.authentik.entry, /authentik-microfrontend.js$/)
+  await verifyRelease(bundle)
 })
