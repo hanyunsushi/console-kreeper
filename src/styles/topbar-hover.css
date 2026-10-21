@@ -1,0 +1,43 @@
+/* 顶栏 / 悬浮下拉按钮：灰色内光与设计系统触发器同款，文字和边框不随hover加深。 */
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger) {
+  position: relative;
+  --neutral-hover-rest: inset 0 0 rgb(0 7 7 / .12);
+  --neutral-hover-fill: inset 0 0 32px rgb(0 7 7 / .12);
+}
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(.console-topbar-action-primary),
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(.console-topbar-action-primary):is(:hover, :focus, :active) {
+  background: var(--topbar-background) !important;
+  color: var(--text-2) !important;
+}
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger)::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--neutral-hover-rest);
+  transition: box-shadow .4s ease;
+}
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(:disabled):not(.n-button--disabled):hover::after {
+  box-shadow: var(--neutral-hover-fill);
+}
+:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger) > :is(.n-button__content, .console-topbar-action-label, .n-icon) {
+  position: relative;
+  z-index: 3;
+}
+/* 强调按钮：固定Apple蓝底与白字，hover仅改变32%白色内光，进出均400ms。 */
+:root .console-topbar-action.console-topbar-action-primary,
+:root .console-topbar-action.console-topbar-action-primary:is(:hover, :focus, :active) {
+  border-color: var(--accent);
+  background: var(--accent) !important;
+  color: #fff !important;
+  --neutral-hover-rest: inset 0 0 #ffffff26;
+  --neutral-hover-fill: inset 0 0 32px rgb(255 255 255 / .32);
+}
+:root .console-topbar-action.console-topbar-action-primary:not(:disabled):is(:active, :focus-visible)::after {
+  box-shadow: var(--neutral-hover-fill);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger)::after { transition: none; }
+}

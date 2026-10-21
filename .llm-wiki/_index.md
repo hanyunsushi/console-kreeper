@@ -1,6 +1,6 @@
 ---
 title: Kreeper Console Wiki
-updated: 2026-10-18
+updated: 2026-10-22
 ---
 
 [Project Authority](../agent.md)
@@ -13,6 +13,7 @@ updated: 2026-10-18
 # Modules
 
 - [Project Manifests](modules/project-manifests.md) - Kreeproxy, Kreepai and marketing navigation/page descriptors.
+- [Host Topbar Hover](modules/topbar-hover.md) - Shared inner-light animation, text and publication boundaries.
 
 # Guides
 
