@@ -1,8 +1,9 @@
 import { h } from 'vue'
+import { TrendingUpOutline } from '@vicons/ionicons5'
 import NavigationIcon from '@/components/NavigationIcon.vue'
 import type { ConsolePage, ConsoleProject } from '@/contracts/microfrontend'
 
-function icon(name: 'shield' | 'ai' | 'marketing') {
+function icon(name: 'shield' | 'ai' | 'marketing' | 'authentik') {
   return () => h(NavigationIcon, { name })
 }
 
@@ -27,6 +28,16 @@ const kreepaiPages: Record<string, ConsolePage> = {
 
 export const projects: ConsoleProject[] = [
   {
+    key: 'openstock', label: 'OpenStock', caption: '股票与个人资产', defaultPath: '/openstock/dashboard',
+    // 多项目路由导航：只注册入口，业务菜单由 OpenStock 真实会话发布。
+    icon: () => h(TrendingUpOutline), pages: {
+      dashboard: { title: '市场', description: 'OpenStock 行情与市场研究。' },
+      watchlist: { title: '自选股', description: '个人关注列表、新闻与提醒。' },
+      portfolio: { title: '我的资产', description: '个人 Binance 只读现货资产。' },
+      profile: { title: '个人设置', description: '个人资料与 Binance 绑定。' },
+    }, options: [],
+  },
+  {
     key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon('shield'), pages: kreeproxyPages,
     options: [],
   },
@@ -44,11 +55,11 @@ export const projects: ConsoleProject[] = [
     }, options: [],
   },
   {
-    key: 'authentik', label: 'authentik', caption: '身份与访问管理', defaultPath: '/authentik/', icon: icon('shield'),
+    key: 'authentik', label: 'Authentik', caption: '身份与访问管理', defaultPath: '/authentik/', icon: icon('authentik'),
     pages: {
-      '': { title: 'authentik', description: '身份、应用与访问权限。' },
-      'if/admin/administration/overview': { title: '总览', description: 'authentik 管理界面。' },
-      'if/user/library': { title: '应用程序', description: 'authentik 用户门户。' },
+      '': { title: 'Authentik', description: '身份、应用与访问权限。' },
+      'if/admin/administration/overview': { title: '总览', description: 'Authentik 管理界面。' },
+      'if/user/library': { title: '应用程序', description: 'Authentik 用户门户。' },
     }, options: [],
   },
 ]

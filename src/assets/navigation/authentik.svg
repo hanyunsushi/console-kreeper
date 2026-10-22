@@ -1,0 +1,4 @@
+<!-- Geometry derived from @goauthentik/brand-assets@2.0.0 SVG/icon.svg; paint follows the shared sidebar state. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="currentColor" aria-hidden="true">
+  <path transform="translate(1 117.03)" d="M829.67 0h-425.28c-93.1 0-169.27 76.17-169.27 169.27v425.28c0 93.1 76.17 169.27 169.27 169.27h50.18V598.14h324.96v165.68h50.14c93.1 0 169.27-76.17 169.27-169.27V169.27C998.94 76.17 922.77 0 829.67 0ZM755.98 463.53H235.4V349.04h268.96V190.07h43.68v94.7h25.61v-94.7h30.88v69.64h25.61v-69.64h30.88v116.35h25.61V190.07h43.68v158.97h25.69v114.49Z"/>
+</svg>

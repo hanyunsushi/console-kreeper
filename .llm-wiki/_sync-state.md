@@ -1,18 +1,20 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-10-21
+updated: 2026-10-22
 ---
 
 # Scope
 
-Nonblue dropdown-demo triggers animate gray with the existing inset-shadow structure and 400ms ease. Blue targets retain 32px blur/32% white. The source-reference wrapper is transparent with readable dark text.
+The Console showed “控制台版本资源未就绪” on remote application routes. Its Host JavaScript had been compiled under an older release and was intentionally retained in release B, while B's blocking runtime configuration correctly pointed all remote applications at B. The source check incorrectly required the Host compile ID to equal the runtime release ID.
 
 # Doc Impact Map
 
-showcase.css owns the three gray-trigger overrides and shared idle-shadow variable. Controls.vue owns the transparent source-reference wrapper. showcase.md owns exact values and three reviewed package hashes are refreshed. Setup and Project Authority summarize local preview and verification. Shared business assets and handlers are unchanged.
+`src/apps/remote-config.ts` owns selection and validation of immutable child URLs. `.llm-wiki/guides/releases.md` owns the release compatibility contract and deployment mechanics. `agent.md` owns the current production pointer, rollback target, source boundaries and activation evidence.
 
-# Verification boundary
+# Verification Boundary
 
-The 22 target roots comprise eleven blue targets (including disabled), three gray triggers and eight other source-value targets. Real hover confirms all three gray targets reach 32px neutral inset shadow; leave restores zero blur, including Popover with mouse focus retained. Keyboard focus remains 2px. Blue split hover retains 32px/32%/400ms. Source-reference background is transparent, text is dark and row height stays 72px. At 1440/390/360px there is no document overflow; wide buttons are 320/306/276px by 32px, copy top/bottom deltas are zero and seam is -1px. Reduced-motion/coarse-pointer behavior remains source-checked.
+The check now uses the loaded runtime release as the authority for each remote entry/CSS path, while still rejecting absent runtime state, mismatched paths and external URLs. The remote-config focused tests, all 43 Console tests, typecheck and production build passed. Build output retained existing Framer Motion `use client` and large-chunk warnings.
 
-Types, 50 contracts, isolated build and canonical audit pass. Evidence: output/gray-dropdown-hover. Local 5191 is updated; no business/production change, commit, push or memory update. Existing visual categories, fonts and AWS rules remain; this is a user-requested showcase exception. Wiki links, two-click reachability, authority symlink and affected diff are checked separately.
+Production current is `console-20261022-runtime-config-fix-a`; previous is `console-20261022-design-sync-b`. The immutable package was fully verified and atomically activated. Public version and ten child entry/CSS resources returned HTTP 200. A fresh authenticated Chrome tab loaded Kreepai home/navigation without the error. Twelve containers and QingZhou, sing-box and Cloudflare Tunnel services were unchanged. This was a static Host artifact repair, with no login submission, business write, database change or service restart. Release hashes and deployment receipt are maintained by Project Authority and the [release guide](guides/releases.md).
+
+The source worktree remains dirty with pre-existing unrelated changes; no commit was created. Production source provenance reflects the immutable release package, not the complete current worktree.

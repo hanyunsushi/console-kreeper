@@ -5,9 +5,11 @@ upstream console_kreeproxy_backend { server 127.0.0.1:8081; }
 upstream console_kreepai_backend { server 127.0.0.1:18080; }
 upstream console_marketing_backend { server 127.0.0.1:18087; }
 upstream console_authentik_backend { server 127.0.0.1:19000; }
+upstream console_openstock_backend { server 127.0.0.1:3010; }
 map $uri $console_access_loggable {
     default 1;
     ~/(auth|oauth2)/.*callback$ 0;
+    ~^/api/openstock/auth/callback/ 0;
 }
 map $http_x_forwarded_proto $console_client_scheme {
     default $scheme;
@@ -69,6 +71,15 @@ server {
         proxy_set_header X-Forwarded-Proto $console_client_scheme;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         add_header Cache-Control "no-store" always;
+    }
+    # OpenStock retains an independent host-only session and fixed Console OIDC callback.
+    location ^~ /api/openstock/ {
+        proxy_pass http://console_openstock_backend/api/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $console_client_scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        add_header Cache-Control "no-store" always;
+        add_header Referrer-Policy "no-referrer" always;
     }
     location = /setup/status {
         proxy_pass http://console_kreepai_backend;

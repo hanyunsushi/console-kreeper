@@ -150,3 +150,6 @@ SOFTWARE.
 ## HeroUI ordinary radio styling
 
 The ordinary radio control/indicator CSS is adapted from [HeroUI](https://github.com/heroui-inc/heroui), `@heroui/styles` 3.2.6 (Copyright 2025 NextUI Inc., Apache-2.0). Original component CSS is preserved under `upstream/heroui`; the [Apache license](licenses/HeroUI-Apache-2.0.txt) is included. Slots and states map to Naive native input DOM, colors/fonts map to QingZhou, and host orientation remains intact. Source animations use 200ms indicator scale/background and 100ms pressed control scale; this adds no HeroUI runtime dependency.
+
+
+Console 首页的 `src/utils/shift5.ts` 复用第一设计系统当前 Shift5 源码及原时序；仅增加显式 `data-shift5-block` / `data-shift5-title` 的正文/标题选择，字体/加载门控继续复用本项目既有 page-loading。现有青舟派生代码许可不变。

@@ -11,5 +11,7 @@ dist/
 *.local
 *.tsbuildinfo
 
-output/playwright/
-output/releases/
+output/
+
+__pycache__/
+*.pyc

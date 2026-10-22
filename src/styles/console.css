@@ -1,3 +1,12 @@
+/* 品牌标识：保留Fraunces/资源圆体/Inter原字形与刻度，私有字族不受子应用注册顺序影响。 */
+@font-face { font-family: 'Console Brand Heading'; src: url('/fonts/console-brand/heading.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Console Brand Caption'; src: url('/fonts/console-brand/caption.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: block; }
+@font-face { font-family: 'Console Brand UI'; src: url('/fonts/console-brand/ui.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: block; }
+.sidebar-brand-region .brand-copy .brand-text { font-family: 'Console Brand Heading', var(--ff-heading); }
+.sidebar-brand-region .brand-copy .brand-caption { font-family: 'Console Brand Caption', var(--ff-body); }
+.sidebar-brand-region :is(.sidebar-brand-version, .project-version-trigger) { font-family: 'Console Brand UI', var(--ff-body); }
+html.console-brand-fonts-pending .sidebar-brand-region :is(.brand-copy, .sidebar-brand-version) { visibility: hidden; }
+
 /* 展示信息模块 / 加载反馈：远端状态与挂载边界，业务页面样式由子应用维护。 */
 .console-remote-state {
   display: grid;
@@ -63,3 +72,6 @@
 
 /* 外壳 / 提示信息：嵌入弹窗延续原页面滚动锁，关闭和卸载由业务组件释放。 */
 body.modal-open { overflow: hidden; }
+/* 侧边栏：刷新恢复的原应用SVG沿用原图标槽和currentColor，不重画业务图标。 */
+.console-navigation-snapshot-icon { display: inline-flex; width: 16px; height: 16px; }
+.console-navigation-snapshot-icon > svg { width: 100%; height: 100%; }

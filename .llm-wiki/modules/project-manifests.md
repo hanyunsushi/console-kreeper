@@ -1,6 +1,6 @@
 ---
 title: Project Manifests
-updated: 2026-10-20
+updated: 2026-10-22
 ---
 
 # Project Manifests
@@ -27,7 +27,9 @@ Kreepai's App mounts one original headless AppSidebar only in embedded mode; App
 
 `apps/navigation-snapshot.ts` explicitly selects descriptor fields and sanitizes static SVG paths before per-tab sessionStorage persistence. It rejects external/foreign-project routes, invalid/deep/oversized data and executable SVG features; unavailable storage falls back to original in-memory publication. Real anonymous/logout publication overwrites the protected display snapshot. Cached identity is used only for menu presentation, never for topbar identity, application guards or API access.
 
-`src/components/NavigationIcon.vue` loads the original user-supplied SVG paths and the marketing original Lucide SVG inline from `src/assets/navigation/`. Project manifests use shield/AI in the existing 18px icon slot, and Host-owned project homepage leaves use home in the existing 16px slot. Original viewBoxes are retained; `currentColor` keeps active/hover/theme colors. Source provenance is recorded beside the assets. Other original business menu icons remain child-owned.
+`src/components/NavigationIcon.vue` loads the user-supplied SVG Repo paths, the marketing Lucide SVG, and the authentik project mark derived from official `@goauthentik/brand-assets@2.0.0` inline from `src/assets/navigation/`. Project manifests use shield/AI/Authentik in the existing 18px icon slot, and Host-owned project homepage leaves use home in the existing 16px slot. The Authentik logo path geometry is retained while its paint follows `currentColor`; other user artwork is not authentik upstream artwork. Source provenance is recorded beside the assets.
+
+The authentik child separately publishes `ConsoleNavigationItem.iconSvg` for its current native business-menu path graphic. Admin SVGs come from this fork's `menuIconForPath/menuIconPath` renderer, not upstream per-route SVG assets; category reuse explains repeated shapes. The Host passes the descriptor through routing, parses an SVG allowlist before rendering and snapshots only the sanitized static SVG. Navigation, expansion and role filtering remain child-owned.
 
 ## Version status ownership
 
@@ -49,4 +51,10 @@ Marketing publishes `isAdmin` from its backend verified role rather than a const
 
 ## authentik
 
-`authentik` is a real ESM remote using the shield project icon and identity/access-management caption. The child publishes original Admin and User menu entries and real session roles. Public state has only Home and a topbar login action. The application version is the real upstream authentik version (`2026.11.0-rc1` for this baseline), separate from the Console release ID. [Authentication/lifecycle contract](/Users/hinaw/authentik/.llm-wiki/modules/console-microfrontend.md).
+`authentik` is a real ESM remote using the official Authentik project icon and identity/access-management caption; its visible product label is `Authentik`, while project key, routes and protocol identifiers remain lowercase. The child publishes original Admin and User menu entries and real session roles, including the SVG currently rendered by the child sidebar. Public state has only Home and a topbar login action. The application version is the real upstream authentik version (`2026.11.0-rc1` for this baseline), separate from the Console release ID. [Authentication/lifecycle contract](/Users/hinaw/authentik/.llm-wiki/modules/console-microfrontend.md).
+
+## OpenStock
+
+`openstock` owns `/openstock/` with `/dashboard` as default. Its original React business views are shared with the Next standalone entry; Vite adapts Next navigation/link/image and action calls without a second simplified UI. The child publishes backend-confirmed navigation/session and its original search, account, language and sign-out controls to the Host topbar. Anonymous sidebar state has only Home; backend APIs still enforce authentication.
+
+Default assets are `/apps/openstock/microfrontend/openstock-microfrontend.js` and `openstock.css`, pinned beneath the sealed release root in production. `/api/openstock/` maps to Next `/api/`; its host-only session and fixed Console callback are separate from the standalone session and other projects. The child owns locale, scoped CSS, Radix portal teardown and account encryption. [OpenStock protocol](/Users/hinaw/openstock/.llm-wiki/modules/console-microfrontend.md) is the module owner, while deployment/acceptance belongs to each project's authority.

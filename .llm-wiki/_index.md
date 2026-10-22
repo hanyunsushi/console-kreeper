@@ -20,3 +20,5 @@ updated: 2026-10-22
 - [Setup and Verification](guides/setup.md) - Local commands and current validation scope.
 - [Console OIDC Setup](guides/console-oidc.md) - Authentik registration and backend/gateway compatibility.
 - [Immutable Console Releases](guides/releases.md) - Artifact provenance, installation, atomic activation, rollback and gateway boundaries.
+
+- [发布、备份与保留合同](guides/operations-retention.md)

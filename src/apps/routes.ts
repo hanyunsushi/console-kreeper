@@ -1,6 +1,8 @@
 export const projectDefaultPaths: Record<string, string> = {
   kreeproxy: '/',
   kreepai: '/home',
+  marketing: '/',
+  openstock: '/dashboard',
 }
 
 export function childPathFromRoute(project: string, fullPath: string) {

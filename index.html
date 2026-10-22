@@ -4,7 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/svg+xml" href="/console-mark.svg" />
+    <!-- 品牌标识：标签页与独立 Web App 共用侧栏的真实 Logo，由发布目录隔离图标缓存。 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site-manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Kreeper Console" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- 品牌标识：首屏先取私有字族的精简资源，避免回退字形和子应用同名字体干扰。 -->
+    <link rel="preload" href="/fonts/console-brand/heading.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/console-brand/caption.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/console-brand/ui.woff2" as="font" type="font/woff2" crossorigin />
     <title>Kreeper Console</title>
   </head>
   <body>

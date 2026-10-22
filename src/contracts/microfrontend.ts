@@ -1,6 +1,6 @@
 import type { MenuOption } from 'naive-ui'
 
-export type ProjectKey = 'kreeproxy' | 'kreepai' | 'marketing' | 'authentik'
+export type ProjectKey = 'kreeproxy' | 'kreepai' | 'marketing' | 'authentik' | 'openstock'
 
 export interface TopbarAction {
   key: string
@@ -56,6 +56,8 @@ export interface ConsoleNavigationItem {
   public?: boolean
   sidebar?: boolean
   expanded?: boolean
+  /** Static SVG published by a trusted child app; the Host owns its slot and color. */
+  iconSvg?: string
   icon?: MenuOption['icon']
   disabled?: boolean
   children?: ConsoleNavigationItem[]

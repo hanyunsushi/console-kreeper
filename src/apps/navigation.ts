@@ -1,6 +1,7 @@
 import type { ConsoleNavigationItem, ProjectKey } from '../contracts/microfrontend'
 import type { MenuOption } from 'naive-ui'
 import { hostPathFromChild } from './routes.ts'
+import { navigationSvgIcon } from './navigation-icon.ts'
 
 // 多项目路由导航：仅接收应用内路径；权限和功能开关的结果由子应用发布。
 export function navigationForHost(project: ProjectKey, items: ConsoleNavigationItem[], authenticated = true): ConsoleNavigationItem[] {
@@ -13,6 +14,7 @@ export function navigationForHost(project: ProjectKey, items: ConsoleNavigationI
       ...(item.sidebar !== undefined ? { sidebar: item.sidebar } : {}),
       ...(item.expanded !== undefined ? { expanded: item.expanded } : {}),
       ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
+      ...(item.iconSvg ? { iconSvg: item.iconSvg } : {}),
     }]
   })
 }
@@ -32,10 +34,11 @@ export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: str
     if (item.sidebar === false) return []
     const children = item.children ? convert(item.children) : undefined
     if (item.path === homePath || (!item.path && !children?.length)) return []
+    const icon = item.icon ?? navigationSvgIcon(item.iconSvg)
     return [{ key: item.key, label: item.label,
       ...(item.path ? { sidebarRouteKey: item.path } : {}),
       ...(item.expanded !== undefined ? { sidebarExpanded: item.expanded } : {}),
-      ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
+      ...(icon ? { icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
       ...(item.group ? { type: 'group' as const } : {}),
       ...(children?.length ? { children } : {}),
     }]

@@ -16,6 +16,7 @@
           :project-key="project?.key ?? ''"
           :application-key="project?.key ?? ''"
           :options="activeOptions"
+          :home-option="consoleHomeOption"
           :search-items="searchItems"
           :header-search="project?.key === 'kreeproxy'"
           :user-menu="userMenu"
@@ -23,12 +24,13 @@
           :topbar-actions="remoteActions"
           :topbar-ready="topbarReady && remoteHeader.ready !== false"
           :application-header="remoteHeader.mounted"
-          :content-layout="contentLayout"
+          :content-layout="contentLayout === 'page' ? 'page' : project?.key === 'kreepai' || project?.key === 'marketing' ? 'application' : 'content'"
           @navigate="navigate"
           @project-select="selectProject"
           @account-select="handleAccountSelect"
           @topbar-action="handleTopbarAction"
         >
+          <template #brand-version><ProjectVersion :version="footerVersion.version ?? ''" :label="footerVersion.label" :status="remoteVersionStatus" :update-available="updateAvailable" :can-check="session?.isAdmin === true" @check="checkProjectVersion" /></template>
           <router-view @presentation="setPresentation" @ready="setReady" @navigation="setNavigation" />
         </KreeperShell>
       </n-dialog-provider>
@@ -39,23 +41,30 @@
 
 <script setup lang="ts">
 import { computed, h, ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { NConfigProvider, NIcon, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
+import { NConfigProvider, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
 import type { GlobalThemeOverrides, MenuOption } from 'naive-ui'
 import { useRoute, useRouter } from 'vue-router'
-import { HomeOutline } from '@vicons/ionicons5'
+import NavigationIcon from '@/components/NavigationIcon.vue'
 import KreeperShell from '@/components/KreeperShell.vue'
 import PageScrollbar from '@/components/PageScrollbar.vue'
 import { childPathFromRoute, pageFor, pageKeyFromRoute, projectFor, projects } from '@/apps/projects'
-import { brandVersion } from '@/apps/version'
+import ProjectVersion from '@/components/ProjectVersion.vue'
+import appMetadata from '../package.json'
+import { brandVersion, mergeProjectVersion, restoreProjectVersion, saveProjectVersion, type ProjectVersionSnapshot } from '@/apps/version'
 
 import type { ConsoleSession, ConsoleNavigationItem, ConsolePresentation, ProjectKey } from '@/contracts/microfrontend'
 import { navigationForHost, navigationTitle, publicNavigation, sidebarMenuOptions } from '@/apps/navigation'
+import { navigationStorage, restoreNavigationSnapshot, saveNavigationSnapshot } from '@/apps/navigation-snapshot'
 
 const route = useRoute()
 const brandIcon = `${import.meta.env.BASE_URL}kreeper-logo.png`
 const router = useRouter()
+const consoleHomeOption: MenuOption = { key: '/', label: '控制台首页', icon: () => h(NavigationIcon, { name: 'home' }) }
 const sessions = ref<Partial<Record<ProjectKey, ConsoleSession>>>({})
-const navigation = ref<Partial<Record<ProjectKey, ConsoleNavigationItem[]>>>({})
+const sidebarStorage = navigationStorage()
+// 侧边栏：刷新同步恢复原应用上次确认的菜单；真正身份仍由本次子应用独立核验。
+const restoredNavigation = Object.fromEntries(projects.map(item => [item.key, restoreNavigationSnapshot(sidebarStorage, item.key)]))
+const navigation = ref<Partial<Record<ProjectKey, ConsoleNavigationItem[]>>>(Object.fromEntries(projects.map(item => [item.key, restoredNavigation[item.key]?.items ?? []])))
 const session = computed(() => project.value ? sessions.value[project.value.key] : undefined)
 const username = computed(() => session.value?.username || '')
 const remoteActions = ref<import('@/contracts/microfrontend').TopbarAction[]>([])
@@ -63,6 +72,10 @@ const topbarReady = ref(false)
 const contentLayout = ref<'page' | 'content'>('content')
 const remoteHeader = ref<NonNullable<ConsolePresentation['header']>>({ mounted: false, title: '' })
 const remoteVersion = ref<string>()
+const remoteVersionStatus = ref<import('@/contracts/microfrontend').ConsoleVersionStatus>()
+const projectVersions = ref<Partial<Record<ProjectKey, ProjectVersionSnapshot>>>(Object.fromEntries(projects.map(item => [item.key, restoreProjectVersion(sidebarStorage, item.key)])))
+const updateAvailable = computed(() => project.value ? projectVersions.value[project.value.key]?.available === true : false)
+function checkProjectVersion() { if (project.value) window.dispatchEvent(new CustomEvent('console-version-check', { detail: { project: project.value.key } })) }
 
 // 多项目路由导航：根首页没有选中项目，不能回退到第一个业务应用。
 const project = computed(() => projects.find(item => item.key === route.params.project))
@@ -72,16 +85,16 @@ const page = computed(() => {
   return { ...fallback, title: remoteHeader.value.title || navigationTitle(navigation.value[project.value.key] ?? [], route.path) || fallback.title }
 })
 const footerVersion = computed(() => brandVersion(project.value?.label, remoteVersion.value,
-  import.meta.env.VITE_CONSOLE_RELEASE_ID || window.__CONSOLE_RELEASE_ID__))
+  `v${appMetadata.version}`))
 function menuOptions(key: ProjectKey): MenuOption[] {
   // 多项目路由导航：登录后恢复该项目真实权限菜单；认证与账户操作继续属于顶栏。
   const homePath = projectFor(key).defaultPath
   const decorate = (items: MenuOption[]): MenuOption[] => items.map(item => ({
     ...item,
-    ...(item.key === homePath && !item.icon ? { icon: menuIcon(HomeOutline) } : {}),
+    ...(item.key === homePath ? { icon: () => h(NavigationIcon, { name: 'home' }) } : {}),
     ...(item.children ? { children: decorate(item.children) } : {}),
   }))
-  return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated === true))
+  return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated ?? false))
 }
 const activeOptions = computed(() => project.value ? menuOptions(project.value.key) : [])
 function expandedMenuKeys(items: MenuOption[]): string[] {
@@ -104,19 +117,23 @@ const searchItems = computed(() => {
   return project.value ? flatten(navigation.value[project.value.key] ?? []) : []
 })
 
-const menuIcon = (component: unknown) => () => h(NIcon, null, { default: () => h(component as never) })
 // 顶栏：真实应用直接挂载自己的控件；Host不另造账户或管理菜单。
 const userMenu: never[] = []
 const adminQuickMenu: never[] = []
 
 function setSession(key: ProjectKey, value: ConsoleSession) {
-  sessions.value[key] = value
-  if (!value.authenticated) navigation.value[key] = publicNavigation(navigation.value[key] ?? [])
+  const previous = sessions.value[key]
+  if (previous?.authenticated !== value.authenticated || previous?.isAdmin !== value.isAdmin || previous?.username !== value.username) sessions.value[key] = value
+  if (!value.authenticated) {
+    navigation.value[key] = publicNavigation(navigation.value[key] ?? [])
+    saveNavigationSnapshot(sidebarStorage, key, { authenticated: false, items: navigation.value[key] ?? [] })
+  }
 }
 function setNavigation(key: ProjectKey, items: ConsoleNavigationItem[]) {
   if (key !== project.value?.key) return
   // 多项目路由导航：匿名可见公开页面；注销后尾随的受保护菜单仍被过滤。
   navigation.value[key] = navigationForHost(key, items, sessions.value[key]?.authenticated === true)
+  saveNavigationSnapshot(sidebarStorage, key, { authenticated: sessions.value[key]?.authenticated === true, items: navigation.value[key] ?? [] })
 }
 // 顶栏：配置、身份和页面动作准备完成后，以同一次更新提交整个项目外观。
 function setPresentation(key: ProjectKey, value: ConsolePresentation) {
@@ -125,7 +142,11 @@ function setPresentation(key: ProjectKey, value: ConsolePresentation) {
   remoteActions.value = value.actions
   contentLayout.value = value.layout
   remoteHeader.value = value.header ?? { mounted: false, title: '' }
-  remoteVersion.value = value.version
+  const version = mergeProjectVersion(projectVersions.value[key], value.version, value.versionStatus)
+  projectVersions.value[key] = version
+  saveProjectVersion(sidebarStorage, key, version)
+  remoteVersion.value = version.version
+  remoteVersionStatus.value = version.status
 }
 function setReady(value: boolean, key: ProjectKey) {
   if (key === project.value?.key) topbarReady.value = value
@@ -134,7 +155,8 @@ watch(() => project.value?.key, key => {
   topbarReady.value = !key
   remoteActions.value = []
   remoteHeader.value = { mounted: false, title: '' }
-  remoteVersion.value = undefined
+  remoteVersion.value = key ? projectVersions.value[key]?.version : undefined
+  remoteVersionStatus.value = key ? projectVersions.value[key]?.status : undefined
   contentLayout.value = 'content'
 }, { flush: 'sync', immediate: true })
 watch(() => page.value.title, title => { document.title = `${title} · Kreeper Console` }, { immediate: true })

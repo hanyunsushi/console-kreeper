@@ -95,3 +95,17 @@ test('authentik artifacts are required only for releases declaring that source',
   assert.match(manifest.remotes.authentik.entry, /authentik-microfrontend.js$/)
   await verifyRelease(bundle)
 })
+
+test('OpenStock joins new releases while all older release contracts remain valid', async t => {
+  const {bundle}=await fixture(t,'openstock')
+  await rm(path.join(bundle,'manifest.json'))
+  await assert.rejects(sealRelease(bundle,'openstock',{openstock:{head:'test'}}),/Required release artifact/)
+  await rm(path.join(bundle,'manifest.json'))
+  const remote=path.join(bundle,'apps/openstock/microfrontend')
+  await mkdir(remote,{recursive:true})
+  await writeFile(path.join(remote,'openstock-microfrontend.js'),'export function mount(){}')
+  await writeFile(path.join(remote,'openstock.css'),'@scope (.console-openstock-surface){}')
+  const manifest=await sealRelease(bundle,'openstock',{openstock:{head:'test'}})
+  assert.match(manifest.remotes.openstock.entry,/openstock-microfrontend.js$/)
+  await verifyRelease(bundle)
+})

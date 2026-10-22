@@ -16,6 +16,8 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4310,
     proxy: {
+      '/apps/openstock': { target: process.env.CONSOLE_OPENSTOCK_REMOTE_ORIGIN || 'http://127.0.0.1:5176', changeOrigin:true, rewrite:path=>path.replace(/^\/apps\/openstock/,'') },
+      '/api/openstock': { target: process.env.CONSOLE_OPENSTOCK_API_ORIGIN || 'http://127.0.0.1:3000', changeOrigin:false, rewrite:path=>path.replace(/^\/api\/openstock/,'/api') },
       '/apps/authentik': { target: process.env.CONSOLE_AUTHENTIK_REMOTE_ORIGIN || 'http://127.0.0.1:4317', changeOrigin: true, rewrite: path => path.replace(/^\/apps\/authentik/, '') },
       // 微前端接入：公开客户端的用户令牌由原API校验，Cookie不跨应用转发。
       '/api/authentik': { target: process.env.CONSOLE_AUTHENTIK_API_ORIGIN || 'http://127.0.0.1:9000', changeOrigin: true, headers: { cookie: '' }, rewrite: path => path.replace(/^\/api\/authentik/, '') },

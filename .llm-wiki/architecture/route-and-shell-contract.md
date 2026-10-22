@@ -1,6 +1,6 @@
 ---
 title: Route and Shell Contract
-updated: 2026-10-20
+updated: 2026-10-22
 ---
 
 # Routes and lifecycle
@@ -173,5 +173,7 @@ A child dashboard can finish mounting while its business snapshot request has fa
 ## authentik integration
 
 The `/authentik/` namespace mounts the original Lit Admin/User routes, with their native permission-filtered menu, account controls, API/notification drawers and command palette. OAuth login and enrollment remain top-level IdP flows. The child publishes actual session roles; the Host does not grant API rights. Paths below `/authentik/if/admin/` and `/authentik/if/user/` remain owned by the authentik router, while the Host owns browser history.
+
+The visible project name is `Authentik`; the lowercase project key, URL, API and OAuth identifiers are unchanged. Child `iconSvg` values preserve its currently rendered business-menu graphics through path prefixing and menu construction. The source is fork-local path mapping, not upstream's own SVG library; repeated category icons are intentional source reuse. The Host sanitizes paths/attributes before rendering and storing snapshots. The separate project mark derives from official authentik brand-assets v2.0.0 with original path geometry and Host `currentColor` paint.
 
 Navigation descriptors keep stable identity separate from destination: multiple native enterprise entries may lead to the same license page. `sidebarMenuOptions` uses the published unique key and `sidebarRouteKey` for navigation; Shell decoration preserves that route key. This prevents duplicate React keys without changing business targets. See [authentik module](/Users/hinaw/authentik/.llm-wiki/modules/console-microfrontend.md).

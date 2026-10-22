@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-10-21
+updated: 2026-10-22
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -13,7 +13,7 @@ sources:
 
 # Release boundary
 
-One Console release contains independently compiled Host, Kreeproxy, Kreepai and marketing browser artifacts. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
+One Console release contains the Host and its declared Kreeproxy, Kreepai, marketing, authentik and OpenStock browser artifacts. Older manifests without optional newer applications remain valid; a declared source requires its complete ESM/CSS pair. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
 
 The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`, `/marketing/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
 
@@ -26,7 +26,7 @@ pnpm run release:build --id console-20261018-k
 pnpm run release:verify output/releases/console-20261018-k
 ```
 
-Use a new id for each attempt; existing ids, artifacts and logs are not overwritten. Optional `--kreeproxy`, `--kreepai`, `--marketing` and `--output` select repository/output directories. Each child receives `CONSOLE_MFE_ASSET_BASE` and `CONSOLE_MFE_OUT_DIR`; normal standalone/default MFE outputs are not replaced by release builds. Host equivalents are `CONSOLE_HOST_ASSET_BASE` and `CONSOLE_HOST_OUT_DIR`.
+Use a new id for each attempt; existing ids, artifacts and logs are not overwritten. Optional `--kreeproxy`, `--kreepai`, `--marketing`, `--authentik`, `--openstock` and `--output` select repository/output directories. `--reuse-from VERIFIED_RELEASE_DIRECTORY` copies the four existing remote application trees byte-for-byte and records `retainedFromRelease`; only Host and OpenStock are built for that expansion. Each child receives `CONSOLE_MFE_ASSET_BASE` and `CONSOLE_MFE_OUT_DIR`; normal standalone/default MFE outputs are not replaced by release builds. Host equivalents are `CONSOLE_HOST_ASSET_BASE` and `CONSOLE_HOST_OUT_DIR`.
 
 `manifest.json` records each repository HEAD, whole-repository dirty state and a SHA-256 fingerprint of relevant frontend/build sources, plus size and SHA-256 for every artifact. Source fingerprints are checked before/after compilation. A dirty build is identified as dirty; its Git HEAD alone cannot reproduce the uncommitted source. The fingerprint identifies the working source snapshot but does not archive that source or replace dependency/toolchain retention.
 
@@ -74,9 +74,9 @@ The repository CLI supports the same operations via `node scripts/release.mjs`. 
 
 ## Old tabs, caching and retention
 
-Host HTML synchronously loads the version-specific external runtime configuration before modules. Both remote entry/CSS URLs and all compiled assets point to `/releases/<id>/...`; `remote-config.ts` rejects mismatched/missing release configuration instead of falling back to an unrelated version. Updating `current` affects new navigations; existing tabs keep their original release when they later load the other application.
+Host HTML synchronously loads the version-specific external runtime configuration before modules. That runtime configuration is authoritative for remote entry/CSS URLs, which must match its `/releases/<id>/...` path exactly. A derived release may retain Host JavaScript compiled under an earlier release ID; the embedded build ID is not required to equal the runtime ID. `remote-config.ts` still rejects a missing runtime configuration, missing loaded release ID, mismatched remote paths, external URLs and development fallbacks instead of silently mixing artifacts. Updating `current` affects new navigations; existing tabs keep their original release when they later load the other application.
 
-The Nginx template serves HTML and `/__console__/version.json` with `no-store`, versioned resources with one-year `immutable`, and missing versioned files with 404 rather than SPA HTML. Preserve old release directories for active tabs and rollback. There is no automatic deletion/pruning policy; deleting a directory can break a still-open tab even if `current` points elsewhere. Keep the previous version and agree on tab lifetime before future retention automation. Do not let an upstream cache override HTML's no-store policy.
+The Nginx template serves HTML and `/__console__/version.json` with `no-store`, versioned resources with one-year `immutable`, and missing versioned files with 404 rather than SPA HTML. Keep the active release and up to three usable rollback releases under the operations-retention contract. Scan their compiled resource dependencies before exact cleanup; retained dependencies must be self-contained or preserved. Tabs older than that supported window must refresh. Do not retain unlimited full releases for abandoned tabs. Do not let an upstream cache override HTML's no-store policy.
 
 Local acceptance uses a Linux Docker volume shared by the serving container and a Node helper. Docker Desktop's macOS bind mount failed to expose a replaced symlink even though new directories were visible; this is not accepted as a successful cutover. Linux-volume acceptance checks the actual HTTP version and existing/new browser tabs without restarting Nginx between activations. This test volume is disposable, never a business data volume.
 
@@ -129,11 +129,25 @@ The gateway additionally routes `/api/marketing/` to loopback18087 with prefix s
 
 Native deployments and rollback belong to [AI authority](/Users/hinaw/sub2api-src/agent.md#反馈源码统一与永久关闭引导2026-10-20当前已部署) and [QingZhou authority](/Users/hinaw/qing-zhou-fork/agent.md#共享反馈表面与设置即时切换2026-10-20当前已部署). Public route/asset and protected-service evidence are separate from synthetic UI fixtures. No backend, product-version rewrite, config, auth or business-data migration.
 
+## Design-system feedback release 2026-10-22
+
+Current Console release is `console-20261022-design-sync-b`; previous/rollback is `console-20261022-openstock-a`. The release was derived from the live OpenStock release after checking the active pointer, preserving OpenStock, Authentik, marketing and Host JavaScript. It contains 1,194 files: 967 reused, 227 replaced and 217 obsolete files removed. Full archive SHA-256 is `6c7301bd704b57d4649ae1488e8e4f675fa9b084295c5d4b99d9f38fdc5e9bf1`; delta SHA-256 is `2538a0fd4aa5a46643ab860413beb2b18862c61a6b357713c50b9f3088e3e5ab`. The Host adds only the reviewed `topbar-hover.css` rules after the active Host stylesheet; Kreeproxy and Kreepai MFE artifacts were rebuilt against this release's immutable asset base. Console activation did not restart containers or systemd services; the 12-container identity/image/start/restart/mount inventory remained unchanged.
+
+Kreeproxy source is `8e57178f58ca79756e5df22ff4e47106117d1e96`; Kreepai source is `2091a0f0eb6ae8ff0d87b5c0c5125de4fa70c42a`. Console source follow-up `8b5e6c2` makes the same CSS load order explicit for future builds and is pushed; unrelated dirty Host business changes were excluded. Public version and both MFE entry/CSS pairs returned HTTP 200. This is HTTP/resource evidence, not a claim of public authenticated visual acceptance. QingZhou and standalone Sub2API runtime receipts and native rollback boundaries remain in their project authorities.
+
+
+## Host/runtime release mismatch fix 2026-10-22
+
+The current Console release is `console-20261022-runtime-config-fix-a`; `console-20261022-design-sync-b` is the immediate rollback target. The previous release's compiled Host chunk had an embedded build ID from an older release, while its synchronously loaded runtime config correctly pointed remote applications at B. Treating those IDs as equal incorrectly blocked every remote mount. Runtime config now owns the selected remote release; Host JavaScript can be reused, while every remote entry and stylesheet must still match the loaded runtime release.
+
+Derived from B after verifying its active pointer and manifest. All five remote applications are byte-identical to B; 1,189 of 1,193 manifest artifacts are reused and four Host/runtime metadata artifacts are changed. Manifest SHA-256 is `e3dc29c3377d2a42888e17211e85f9163df1d6855e6ba556387898f83772f3c7`, full archive SHA-256 is `c2df1ffabf6ab97446f30eaa4f82aa5950506467f895c2c63c3f6fe405647191`, and delta SHA-256 is `d29b25c9ee2cae3410ccf5995b8a04f56752bbce025c84856cbff0890aa95e4b`. OCI stage and activation receipt are under `/home/ubuntu/kreeper-console-runtime-fix-20261022T052937Z/`.
+
+The immutable release was fully verified and atomically activated. Public version and ten remote entry/CSS resources returned HTTP 200; a fresh authenticated Chrome tab loaded the Kreepai home and navigation with no version-readiness error. All 12 containers and the QingZhou, sing-box and Cloudflare Tunnel service state remained unchanged; no production login, business write, application restart or database change was performed. Detailed deployment evidence is `output/design-sync-20261022/runtime-config-fix-activation.json`.
 
 ## authentik browser application
 
 The release includes a fourth optional remote when `sources.authentik` is declared: `authentik-microfrontend.js` and `authentik.css`. Older manifests remain valid. The repository root is selected by `--authentik`; its build runs in `web/` and fingerprints the web/workspace sources, including symlink targets as link metadata. No authentik server image or database is packaged.
 
-`--reuse-from VERIFIED_RELEASE_DIRECTORY` retains Kreeproxy, Kreepai and marketing artifacts byte for byte, with `retainedFromRelease` provenance. Their existing compiled immutable URLs continue to reference the retained original release; both original assets and the previous release must remain available. Host and authentik are compiled together with the new release ID. The retained directory is fully verified before copying.
+`--reuse-from VERIFIED_RELEASE_DIRECTORY` retains declared Kreeproxy, Kreepai, marketing and authentik artifacts byte for byte, with `retainedFromRelease` provenance. Their existing compiled immutable URLs continue to reference the retained original release; both original assets and the previous release must remain available. Host and OpenStock are compiled with the new release ID; a full build without `--reuse-from` rebuilds every application. The retained directory is fully verified before copying.
 
 The gateway's `/api/authentik/` proxy strips that prefix, forwards Bearer authorization to loopback19000 and removes Cookie, with Host `oidc.kreeper.cc` and no-store. OAuth discovery/token/logout continue directly against the canonical IdP, using the dedicated public PKCE client. Provider configuration and bootstrap commands belong to [authentik integration](/Users/hinaw/authentik/.llm-wiki/modules/console-microfrontend.md). Do not repoint the original applications' issuers or callbacks.

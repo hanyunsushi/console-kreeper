@@ -11,14 +11,14 @@ import { validateReleaseId, sha256, sealRelease, verifyRelease, installRelease, 
 const execute = promisify(execFile)
 const host = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' }, authentik: { type: 'string' }, 'reuse-from': { type: 'string' },
+  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' }, authentik: { type: 'string' }, openstock: {type:'string'}, 'reuse-from': { type: 'string' },
 } })
 
 async function sourceState(root, subtree = false) {
   const { stdout: head } = await execute('git', ['rev-parse', 'HEAD'], { cwd: root })
   const { stdout: status } = await execute('git', ['status', '--porcelain'], { cwd: root })
   const { stdout: list } = await execute('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, maxBuffer: 8 * 1024 * 1024 })
-  const files = [...new Set(list.split('\0').filter(Boolean))].filter(file => subtree === 'web' ? /^(web\/(src\/|public\/|scripts\/|bundler\/|packages\/|paths\/|package[^/]*\.json$|pnpm-lock\.yaml$|tsconfig[^/]*\.json$)|packages\/|pnpm-lock\.yaml$|package\.json$)/.test(file) : subtree
+  const files = [...new Set(list.split('\0').filter(Boolean))].filter(file => subtree === 'openstock' ? /^(app\/|microfrontend\/|components\/|hooks\/|lib\/|public\/|scripts\/|package[^/]*\.json$|vite\.config\.ts$|postcss\.config\.mjs$|tsconfig[^/]*\.json$)/.test(file) : subtree === 'web' ? /^(web\/(src\/|public\/|scripts\/|bundler\/|packages\/|paths\/|package[^/]*\.json$|pnpm-lock\.yaml$|tsconfig[^/]*\.json$)|packages\/|pnpm-lock\.yaml$|package\.json$)/.test(file) : subtree
     ? /^frontend\/(src\/|public\/|scripts\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|tailwind\.config\.js$|tsconfig[^/]*\.json$)/.test(file)
     : /^(src\/|public\/|scripts\/|deploy\/|index\.html$|package[^/]*\.json$|pnpm-lock\.yaml$|vite\.config\.ts$|postcss\.config\.mjs$|tsconfig[^/]*\.json$)/.test(file)).sort()
   const contents = []
@@ -35,7 +35,7 @@ async function sourceState(root, subtree = false) {
 async function buildProject(name, root, script, env, logFile) {
   await mkdir(path.dirname(logFile), { recursive: true })
   const log = createWriteStream(logFile, { flags: 'wx' })
-  const command = name === 'kreeproxy' ? 'npm' : 'pnpm'
+  const command = ['kreeproxy','openstock'].includes(name) ? 'npm' : 'pnpm'
   const code = await new Promise((resolve, reject) => {
     const child = spawn(command, ['run', script], { cwd: root, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] })
     child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false })
@@ -47,7 +47,7 @@ async function buildProject(name, root, script, env, logFile) {
 async function build() {
   const id = validateReleaseId(values.id || `console-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`)
   const output = path.resolve(values.output || path.join(host, 'output/releases'))
-  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')), marketing: path.resolve(values.marketing || path.join(homedir(), 'marketing-dashboard')), authentik: path.resolve(values.authentik || path.join(homedir(), 'authentik')) }
+  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')), marketing: path.resolve(values.marketing || path.join(homedir(), 'marketing-dashboard')), authentik: path.resolve(values.authentik || path.join(homedir(), 'authentik')), openstock:path.resolve(values.openstock || path.join(homedir(),'openstock')) }
   await mkdir(output, { recursive: true })
   for (const file of [path.join(output, id), path.join(output, `${id}.tar.gz`), path.join(output, `${id}.tar.gz.sha256`)]) {
     try { await lstat(file) } catch (error) { if (error.code === 'ENOENT') continue; throw error }
@@ -59,11 +59,11 @@ async function build() {
   const staging = await mkdtemp(path.join(output, `.build-${id}-`))
   try {
     const reuse = values['reuse-from'] ? await verifyRelease(path.resolve(values['reuse-from'])) : null
-    const reused = new Set(reuse ? ['kreeproxy', 'kreepai', 'marketing'].filter(key => reuse.remotes[key]) : [])
-    const subtree = key => key === 'authentik' ? 'web' : !['host', 'marketing'].includes(key)
+    const reused = new Set(reuse ? ['kreeproxy', 'kreepai', 'marketing', 'authentik'].filter(key => reuse.remotes[key]) : [])
+    const subtree = key => key === 'openstock' ? 'openstock' : key === 'authentik' ? 'web' : !['host', 'marketing'].includes(key)
     const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, reused.has(key) ? { ...reuse.sources[key], retainedFromRelease: reuse.releaseId } : await sourceState(root, subtree(key))])))
     for (const key of reused) await cp(path.join(path.resolve(values['reuse-from']), 'apps', key), path.join(staging, 'apps', key), { recursive: true })
-    const jobs = Object.entries(roots).filter(([key]) => !reused.has(key)).map(([key, root]) => buildProject(key, ['host', 'marketing'].includes(key) ? root : path.join(root, key === 'authentik' ? 'web' : 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
+    const jobs = Object.entries(roots).filter(([key]) => !reused.has(key)).map(([key, root]) => buildProject(key, ['host', 'marketing', 'openstock'].includes(key) ? root : path.join(root, key === 'authentik' ? 'web' : 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
       VITE_CONSOLE_RELEASE_ID: id,
       ...(key === 'host' ? {
         CONSOLE_HOST_ASSET_BASE: `/releases/${id}/host/`, CONSOLE_HOST_OUT_DIR: path.join(staging, 'host'),

@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { h, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DotMatrixLoader from '@/components/DotMatrixLoader.vue'
 import { beginPageLoad, finishPageLoad, cancelPageLoad, usePageLoadingPosition } from '@/utils/page-loading'
 import type { ConsoleProject, ProjectKey, TopbarAction, ConsoleSession, ConsoleNavigationItem, ConsolePresentation, ConsoleVersionPublication } from '@/contracts/microfrontend'
@@ -24,6 +24,7 @@ import { resolveRemoteConfig, type RemoteConfig } from './remote-config'
 interface RemoteHandle {
   unmount: () => void
   navigate: (path: string) => Promise<unknown>
+  checkVersion?: () => Promise<unknown>
   logout?: () => Promise<void>
   dispatchTopbarAction?: (key: string) => void
 }
@@ -35,6 +36,7 @@ interface RemoteModule {
     onNavigation?: (items: ConsoleNavigationItem[]) => void
     onPageLayout?: (layout: 'page' | 'content') => void
     initialPath: string
+    iconFromSvg?: (svg: string) => unknown
     onNavigate: (path: string) => void
     onTopbarActions: (actions: TopbarAction[]) => void
   }) => Promise<RemoteHandle>
@@ -106,8 +108,11 @@ function mountRemote() {
       let navigation: ConsoleNavigationItem[] = []
       const publish = () => { if (receiving && current === generation) emit('presentation', project, presentation) }
       const mounted = await remote.mount(mountNode.value, {
+        // 卡片SVG：可信同源应用发布自己的既有图标，Host只转换为Vue渲染槽。
+        iconFromSvg: svg => () => h('span', { class: 'console-navigation-snapshot-icon', innerHTML: svg }),
         topbarTarget: document.getElementById('console-application-topbar') ?? undefined,
         onHeader: header => { presentation = { ...presentation, header }; publish() },
+        onVersionStatus: versionStatus => { presentation = { ...presentation, versionStatus }; publish() },
         onVersion: version => { presentation = { ...presentation, version }; publish() },
         initialPath,
         onSession: session => { presentation = { ...presentation, session }; publish() },
@@ -151,6 +156,9 @@ function handleTopbarAction(event: Event) {
   const detail = (event as CustomEvent<{ project?: string; key?: string }>).detail
   if (detail?.project === props.project.key && detail.key) handle?.dispatchTopbarAction?.(detail.key)
 }
+function handleVersionCheck(event: Event) {
+  if ((event as CustomEvent<{project?:string}>).detail?.project === props.project.key) void handle?.checkVersion?.()
+}
 function handleSessionAction(event: Event) {
   const detail = (event as CustomEvent<{ project?: string; key?: string }>).detail
   if (detail?.project !== props.project.key || detail.key !== 'logout' || loggingOut) return
@@ -161,6 +169,7 @@ function handleSessionAction(event: Event) {
     .finally(() => { loggingOut = false })
 }
 onMounted(() => {
+  window.addEventListener('console-version-check', handleVersionCheck)
   window.addEventListener('console-topbar-action', handleTopbarAction)
   window.addEventListener('console-session-action', handleSessionAction)
   void mountRemote()
@@ -168,6 +177,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   generation += 1
   cancelPageLoad()
+  window.removeEventListener('console-version-check', handleVersionCheck)
   window.removeEventListener('console-topbar-action', handleTopbarAction)
   window.removeEventListener('console-session-action', handleSessionAction)
   void enqueueRemoteOperation(dispose)

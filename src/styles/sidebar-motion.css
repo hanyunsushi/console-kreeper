@@ -47,6 +47,8 @@
 .motion-sidebar-menu .sidebar-motion-content { position: relative; z-index: 10; }
 .motion-sidebar-menu .sidebar-motion-list { display: flex; flex-direction: column; gap: 2px; }
 .motion-sidebar-menu .sidebar-motion-list > .sidebar-motion-item { margin: 0 !important; }
+/* 多项目路由导航：宿主首页使项目分属独立列表时，列表之间仍保留2px透明间隔。 */
+.motion-sidebar-menu > div + div:has(> .sidebar-motion-list > .sidebar-project-section) { padding-top: 2px; }
 .motion-sidebar-menu .sidebar-hover-projection { height: 100%; width: 100%; }
 
 /* 多项目路由导航：项目行位于所属分组上一级，48px原尺寸、SVG图标与同款共享悬浮面。 */
@@ -59,6 +61,10 @@
 }
 .motion-sidebar-menu .sidebar-project-icon { position: relative; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; }
 .motion-sidebar-menu .sidebar-project-icon svg { display: block; width: 18px; height: 18px; }
+.motion-sidebar-menu .console-navigation-svg-icon,
+.motion-sidebar-menu .console-navigation-snapshot-icon { display: block; width: 1em; height: 1em; color: inherit; }
+.motion-sidebar-menu .console-navigation-svg-icon svg,
+.motion-sidebar-menu .console-navigation-snapshot-icon svg { display: block; width: 100%; height: 100%; }
 .motion-sidebar-menu .sidebar-project-route[aria-current="location"] .sidebar-project-icon { color: var(--accent); }
 /* 多项目路由导航：裁切边界留出字形笔画余量；字形越出排版框不等于SVG遮挡。 */
 .sidebar-menu .motion-sidebar-menu .sidebar-project-copy { display: grid; align-content: center; min-width: 0; width: 100%; max-width: 100%; max-height: 36px; overflow: clip; overflow-clip-margin: 4px; }
@@ -75,3 +81,6 @@
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-copy,
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-route .sidebar-motion-arrow { display: none !important; }
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-hover-container { height: 40px; }
+
+/* 加载反馈：项目原菜单未就绪时20px点阵占据普通行，不预告匿名入口或改变图标轨道。 */
+.motion-sidebar-menu .sidebar-project-loading { display: flex; align-items: center; justify-content: center; height: 32px; color: var(--accent); }

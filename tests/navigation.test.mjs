@@ -91,6 +91,17 @@ test('original menu icons, disabled state and initial expansion survive the Host
   assert.equal(menu[1].children[0].sidebarRouteKey, '/kreepai/keys')
 })
 
+test('serialized child SVG survives path prefixing and logout filtering', () => {
+  const iconSvg = '<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>'
+  const published = navigationForHost('authentik', [
+    { key: 'home', label: '首页', path: '/', public: true },
+    { key: 'applications', label: '应用程序', path: '/if/admin/core/applications', iconSvg },
+  ], true)
+  assert.equal(published[1].iconSvg, iconSvg)
+  assert.equal(publicNavigation(published)[0].iconSvg, undefined)
+  assert.equal(published[1].path, '/authentik/if/admin/core/applications')
+})
+
 
 test('distinct application entries retain unique identity when they share a license destination', () => {
   const menu = sidebarMenuOptions(navigationForHost('authentik', [
