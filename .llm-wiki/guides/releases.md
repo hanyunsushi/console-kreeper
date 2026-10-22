@@ -153,3 +153,12 @@ The release includes a fourth optional remote when `sources.authentik` is declar
 `--reuse-from VERIFIED_RELEASE_DIRECTORY` retains declared Kreeproxy, Kreepai, marketing and authentik artifacts byte for byte, with `retainedFromRelease` provenance. Their existing compiled immutable URLs continue to reference the retained original release; both original assets and the previous release must remain available. Host and OpenStock are compiled with the new release ID; a full build without `--reuse-from` rebuilds every application. The retained directory is fully verified before copying.
 
 The gateway's `/api/authentik/` proxy strips that prefix, forwards Bearer authorization to loopback19000 and removes Cookie, with Host `oidc.kreeper.cc` and no-store. OAuth discovery/token/logout continue directly against the canonical IdP, using the dedicated public PKCE client. Provider configuration and bootstrap commands belong to [authentik integration](/Users/hinaw/authentik/.llm-wiki/modules/console-microfrontend.md). Do not repoint the original applications' issuers or callbacks.
+
+
+## Authentik interface/design release 2026-10-23
+
+The current release is `console-20261023-authentik-design-c`, derived from the verified live `console-20261023-sidebar-motion-c`. Host JavaScript/CSS and the four other child artifact trees are byte-identical. Authentik was rebuilt from `eded90063`; 1,193 manifest entries passed validation before atomic activation. The child publishes only the selected Admin/User navigation tree, retaining real permission and feature checks. SVG placeholders resolve relative to their module URL for standalone and immutable MFE asset bases.
+
+The first candidate was refused when the live pointer changed; the final candidate preserves the intervening sidebar motion release. Transport metadata and superseded chunks were removed from the staged tree before manifest verification. Deployment checks cover static resources, original service health and container/mount identity; authenticated production switching remains a separate acceptance boundary. Current runtime/retention and recovery receipts belong to [Project Authority](../../agent.md).
+
+Sanitized native/Console acceptance values: [release receipt](/Users/hinaw/authentik/.llm-wiki/guides/design-release-20261023.json).
