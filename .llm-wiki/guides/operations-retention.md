@@ -1,6 +1,6 @@
 ---
 title: Console发布、备份与保留合同
-updated: 2026-10-22
+updated: 2026-10-23
 ---
 
 # 入口与优先级
@@ -48,6 +48,8 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 - [项目权威](../../agent.md)
 - [Wiki索引](../_index.md)
 
-# 本轮验收
+# 2026-10-22基线验收
 
 本轮源码检查点`56d1b81`；1192条产物清单验证通过，六个来源均为clean提交；所有应用独立构建，Host及五个MFE完整发布。静态激活不重启Nginx或业务后端。 当前完整发布加`runtime-config-fix-a`、`design-sync-b`、`openstock-a`三个完整回滚；两个旧资源ID只保留指向OpenStock回滚树的兼容软链，引用的旧应用资源逐字节一致，不再保存第四份完整旧发布。旧临时工作区以`6bfde44`归档推送后移除。 具体活动digest、恢复清单、私有副本及未验范围归[项目权威](../../agent.md)。共享OCI结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。
+
+2026-10-23侧栏修复发布的保留集合为当前版加三个已验证回滚。旧OpenStock完整树由兼容别名替代，857个被引用文件与保留树逐字节一致；只读seal与apply精确清理了该旧树和本次暂存包，正式数据和镜像未清理。具体活动版本及回执见[发布摘要](sidebar-motion-release-20261023.json)，实时库存以[权威](../../agent.md)和线上指针为准。

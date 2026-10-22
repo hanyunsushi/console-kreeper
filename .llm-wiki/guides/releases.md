@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-10-22
+updated: 2026-10-23
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,8 @@ sources:
 ---
 
 # Release boundary
+
+The verified 2026-10-23 release is `console-20261023-sidebar-motion-c`, with `console-20261022-closeout-a` as its immediate rollback. Host source `5292c64` restores the project hover background's shared Motion scope. Host and all five children were independently built from clean commits; child source fingerprints match the preceding live release. The package has 1,192 manifest entries. See the [sanitized release receipt](sidebar-motion-release-20261023.json) and [authority](../../agent.md) for active state, recovery, retention and browser evidence. Older dated acceptance sections below describe their corresponding historical releases.
 
 One Console release contains the Host and its declared Kreeproxy, Kreepai, marketing, authentik and OpenStock browser artifacts. Older manifests without optional newer applications remain valid; a declared source requires its complete ESM/CSS pair. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
 

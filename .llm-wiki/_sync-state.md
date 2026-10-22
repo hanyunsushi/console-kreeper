@@ -1,24 +1,22 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-10-22
+updated: 2026-10-23
 ---
 
 # Scope
 
-The Console showed “控制台版本资源未就绪” on remote application routes. Its Host JavaScript had been compiled under an older release and was intentionally retained in release B, while B's blocking runtime configuration correctly pointed all remote applications at B. The source check incorrectly required the Host compile ID to equal the runtime release ID.
+Host source `5292c64` restores continuous project hover motion after adding the Console home entry. Adjacent projects share one Motion list while the home entry, business groups and nested menus retain their own scopes. Product versions and original spring parameters remain unchanged.
 
 # Doc Impact Map
 
-`src/apps/remote-config.ts` owns selection and validation of immutable child URLs. `.llm-wiki/guides/releases.md` owns the release compatibility contract and deployment mechanics. `agent.md` owns the current production pointer, rollback target, source boundaries and activation evidence.
+`components/sidebar-motion-react.tsx` and `tests/sidebar-motion.test.mjs` map to [project list behavior](architecture/route-and-shell-contract.md#project-list-spacing). The [release guide](guides/releases.md) links the [sanitized activation receipt](guides/sidebar-motion-release-20261023.json). The [retention contract](guides/operations-retention.md) records reference-safe cleanup. `agent.md` owns active release, recovery paths, source boundaries, concurrent deployment facts and browser evidence.
 
 # Verification Boundary
 
-The check now uses the loaded runtime release as the authority for each remote entry/CSS path, while still rejecting absent runtime state, mismatched paths and external URLs. The remote-config focused tests, all 43 Console tests, typecheck and production build passed. Build output retained existing Framer Motion `use client` and large-chunk warnings.
+All 44 Host tests, typecheck, production build and frontend index passed. The regression rendered separate project lists before the repair and one project list afterward. Desktop and collapsed browser samples contain continuous intermediate hover positions. Local 390/360px drawers, filtering and keyboard disclosure preserved their geometry and behavior. Physical touch and the OS reduced-motion branch were not exercised.
 
-Production current is `console-20261022-runtime-config-fix-a`; previous is `console-20261022-design-sync-b`. The immutable package was fully verified and atomically activated. Public version and ten child entry/CSS resources returned HTTP 200. A fresh authenticated Chrome tab loaded Kreepai home/navigation without the error. Twelve containers and QingZhou, sing-box and Cloudflare Tunnel services were unchanged. This was a static Host artifact repair, with no login submission, business write, database change or service restart. Release hashes and deployment receipt are maintained by Project Authority and the [release guide](guides/releases.md).
+`console-20261023-sidebar-motion-c` was installed and atomically activated from six clean commits; five child source fingerprints match the preceding live manifest. It contains 1,192 manifest entries. Public acceptance checked 17 HTTP/cache responses and SHA-256 for ten remote entry/style resources; a fresh production browser loaded the new Host and observed continuous hover movement.
 
-The source worktree remains dirty with pre-existing unrelated changes; no commit was created. Production source provenance reflects the immutable release package, not the complete current worktree.
+Runtime comparison was refreshed after the concurrent Authentik native release became healthy. The Console static activation and exact cleanup preserved the resulting 12 container identities/mounts and three service identities. A verified pre-release Console recovery point and private off-host copy are available. Seal/apply cleanup retained current plus three verified rollbacks and preserved 857 referenced old asset paths through aliases. No production login, business write, database restoration or service restart belongs to this Console change.
 
-# 发布与恢复收尾
-
-运维合同及当前产物/恢复材料已同步。源码发布和文档后续提交分别记录；历史数据缺口不伪造恢复点。详细验证与真实运行身份归agent.md及operations-retention。
+Authority remains a valid symlink; Markdown links, receipt JSON and the two-way index/authority entry are checked before documentation commit. Release evidence refers to the application source commit; this documentation follow-up does not rebuild the application.

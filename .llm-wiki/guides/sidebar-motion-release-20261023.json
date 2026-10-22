@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "date": "2026-10-23",
+  "releaseId": "console-20261023-sidebar-motion-c",
+  "sourceCommit": "5292c64309f957f3954892e8a0f2d806f7b84fb3",
+  "previous": "console-20261022-closeout-a",
+  "archiveSha256": "1bc9ff7169885a861af84289a197a5541c480cc6cce32b0f3dd8300e648c5046",
+  "manifestFiles": 1192,
+  "allSourcesClean": true,
+  "childSourceFingerprintsPreserved": true,
+  "hostTests": 44,
+  "typecheck": "passed",
+  "build": "passed",
+  "publicHttpChecks": 17,
+  "remoteResourceDigestsVerified": 10,
+  "productionProjectHoverMotion": "continuous intermediate positions observed",
+  "staticActivationContainersUnchanged": 12,
+  "staticActivationServicesUnchanged": true,
+  "retainedRollbacks": [
+    "console-20261022-closeout-a",
+    "console-20261022-runtime-config-fix-a",
+    "console-20261022-design-sync-b"
+  ],
+  "compatibleAliasFilesVerified": 857,
+  "cleanupDryRunAndApply": "passed",
+  "preReleaseRecoveryPoint": "/home/ubuntu/oci-recovery/console/20261022T165336Z",
+  "nodeContainerImage": "sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+  "verificationBoundary": "Container invariants cover the static Console activation after concurrent Authentik deployment returned healthy. No production login, business writes, physical touch or OS reduced-motion acceptance was performed."
+}
