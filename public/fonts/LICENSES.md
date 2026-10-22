@@ -12,3 +12,7 @@
 四个中英字体角色不变；原Fraunces静态500文件保存于source-reference，复用包同路径提供已验证的同family真变量，其余五个文件沿用青舟字节；Courier Prime两个文件从固定Google Fonts提交取得并核对Git blob和SHA，许可独立保留；字重映射见typography.md。保留全部版权/许可，不把这些字体改名为自有字体。
 
 Courier Prime的两个原始字体文件同时随青舟前端与复用包提供，字节和OFL声明保持；125.53%字面适配只由CSS @font-face size-adjust执行，不修改、重命名字体，也不新增中英正文字体角色。
+
+## Console品牌首屏子集
+
+`console-brand/`由`../../scripts/build-brand-fonts.py`从本目录已授权的Fraunces、Resource Han Rounded CN和Inter生成WOFF2子集。私有内部字族名为Console Brand Heading/Caption/UI，保留原字形、变量轴、度量、版权及OFL信息。Latin子集为U+0020–007E，中文caption仅含“服务控制台”；原完整字体保留。对应OFL仍见`brand/Fraunces-GoogleFonts-OFL.txt`、`brand/ResourceHanRounded-OFL-License.txt`及`inter/OFL-1.1.txt`，原文及来源摘要见`console-brand/provenance.json`。

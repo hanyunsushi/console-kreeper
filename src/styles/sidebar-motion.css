@@ -47,6 +47,8 @@
 .motion-sidebar-menu .sidebar-motion-content { position: relative; z-index: 10; }
 .motion-sidebar-menu .sidebar-motion-list { display: flex; flex-direction: column; gap: 2px; }
 .motion-sidebar-menu .sidebar-motion-list > .sidebar-motion-item { margin: 0 !important; }
+/* 多项目路由导航：宿主首页使项目分属独立列表时，列表之间仍保留2px透明间隔。 */
+.motion-sidebar-menu > div + div:has(> .sidebar-motion-list > .sidebar-project-section) { padding-top: 2px; }
 .motion-sidebar-menu .sidebar-hover-projection { height: 100%; width: 100%; }
 
 /* 多项目路由导航：项目行位于所属分组上一级，48px原尺寸、SVG图标与同款共享悬浮面。 */
@@ -75,3 +77,6 @@
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-copy,
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-route .sidebar-motion-arrow { display: none !important; }
 .app-sider.is-collapsed .motion-sidebar-menu .sidebar-project-hover-container { height: 40px; }
+
+/* 加载反馈：项目原菜单未就绪时20px点阵占据普通行，不预告匿名入口或改变图标轨道。 */
+.motion-sidebar-menu .sidebar-project-loading { display: flex; align-items: center; justify-content: center; height: 32px; color: var(--accent); }

@@ -10,6 +10,6 @@ withDefaults(defineProps<{ src: string; size?: number }>(), { size: 36 })
   flex-shrink: 0;
   object-fit: contain;
   border-radius: 8px !important;
-  filter: drop-shadow(0 4px 7px rgba(24, 76, 108, .14));
+  filter: none;
 }
 </style>

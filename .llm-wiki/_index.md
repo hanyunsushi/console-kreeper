@@ -12,7 +12,7 @@ updated: 2026-10-18
 
 # Modules
 
-- [Project Manifests](modules/project-manifests.md) - Kreeproxy and Kreepai navigation/page descriptors.
+- [Project Manifests](modules/project-manifests.md) - Kreeproxy, Kreepai and marketing navigation/page descriptors.
 
 # Guides
 

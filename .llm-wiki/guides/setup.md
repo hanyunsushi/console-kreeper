@@ -1,6 +1,6 @@
 ---
 title: Setup and Verification
-updated: 2026-10-18
+updated: 2026-10-21
 ---
 
 # Setup
@@ -46,6 +46,20 @@ pnpm run preview:backends
 This starts Host 4321 and snapshot static servers 4322/4323. It does not start an API fixture, inject a demo identity, enable the bootstrap plugin or initialize a database. Origins are required and must be loopback HTTP(S) origins without credentials or paths. Both applications use their own real login; local writes affect whichever development backends the operator selected. Stop/restart to refresh the artifact snapshot. Ctrl+C stops this launcher, not independently managed backend processes.
 
 The plain `pnpm run dev` command still uses `vite.config.ts` proxies and requires independently served artifacts/backends. Remote origins use `CONSOLE_KREEPROXY_REMOTE_ORIGIN` / `CONSOLE_KREEPAI_REMOTE_ORIGIN`. Do not assume a backend is running merely because the Host builds. For deployment, see [Immutable Console Releases](releases.md) and the [proxy contract](../architecture/route-and-shell-contract.md).
+
+## Standalone design showcase
+
+The full first-design-system showcase runs independently of the Host. Its canonical `assets/examples/Controls.vue` and`assets/examples/showcase.css` own the user-requested highlight-arc inner-shadow example; the [showcase contract](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md) records the local exception. It does not change the shared button stylesheet or deployed applications.
+
+```sh
+node /Users/hinaw/.codex/skills/kreeper-first-design-system/scripts/preview-showcase.mjs \
+  /Users/hinaw/qing-zhou-fork/frontend \
+  --out /tmp/console-design-showcase-20261020-arc --port 5191
+```
+
+Open `http://127.0.0.1:5191/#controls` andselect “按钮与表单”. The320px-wide blue highlight sample shrinks to available width. Its hover uses the original Progressive Blur Modal declarations: `inset 0 0 #ffffff26` to `inset 0 0 64px #ffffff13` over200ms ease. There is no blur scaling,white-strength increase orneutral-color inversion. A dark72px-high reference underneath runs the original song-row declarations for direct inspection. Existing blue32px/44px geometry andthe source’s dark72px context produce different overall images;matching hover declarations do not establish pixel-identical layouts.
+
+The same source values cover emphasis,highlight arcs,overlay/feedback triggers,two copy variants andthe Apple-blue split dropdown. Existing physical borders,focus,copy seams andindependent left/right menus remain. Paint-layer contour adaptation andsource reference rules are owned by the [showcase contract](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md#同版悬浮背景动画的示范应用);original-bundle rules,browser comparisons andvalidation are in output/source-exact-hover. Ordinary mouse focus must not pin hover after leave. Default arcs,shared business styles andproduction remain unchanged. Reduced-motion and44px touch rules are source checks.
 
 ## Evidence boundary
 

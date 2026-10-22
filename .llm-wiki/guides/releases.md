@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-10-18
+updated: 2026-10-20
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -13,20 +13,20 @@ sources:
 
 # Release boundary
 
-One Console release contains independently compiled Host, Kreeproxy and Kreepai browser artifacts. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
+One Console release contains independently compiled Host, Kreeproxy, Kreepai and marketing browser artifacts. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
 
-The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
+The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`, `/marketing/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
 
 ## Build and provenance
 
-From the Host repository, with dependencies installed in all three repositories:
+From the Host repository, with dependencies installed in all four repositories:
 
 ```sh
 pnpm run release:build --id console-20261018-k
 pnpm run release:verify output/releases/console-20261018-k
 ```
 
-Use a new id for each attempt; existing ids, artifacts and logs are not overwritten. Optional `--kreeproxy`, `--kreepai` and `--output` select repository/output directories. Each child receives `CONSOLE_MFE_ASSET_BASE` and `CONSOLE_MFE_OUT_DIR`; normal standalone/default MFE outputs are not replaced by release builds. Host equivalents are `CONSOLE_HOST_ASSET_BASE` and `CONSOLE_HOST_OUT_DIR`.
+Use a new id for each attempt; existing ids, artifacts and logs are not overwritten. Optional `--kreeproxy`, `--kreepai`, `--marketing` and `--output` select repository/output directories. Each child receives `CONSOLE_MFE_ASSET_BASE` and `CONSOLE_MFE_OUT_DIR`; normal standalone/default MFE outputs are not replaced by release builds. Host equivalents are `CONSOLE_HOST_ASSET_BASE` and `CONSOLE_HOST_OUT_DIR`.
 
 `manifest.json` records each repository HEAD, whole-repository dirty state and a SHA-256 fingerprint of relevant frontend/build sources, plus size and SHA-256 for every artifact. Source fingerprints are checked before/after compilation. A dirty build is identified as dirty; its Git HEAD alone cannot reproduce the uncommitted source. The fingerprint identifies the working source snapshot but does not archive that source or replace dependency/toolchain retention.
 
@@ -40,6 +40,7 @@ The archive includes `<id>/`, portable `tools/deploy.mjs`/`tools/lib.mjs`, and a
     host/
     apps/kreeproxy/microfrontend/
     apps/kreepai/microfrontend/
+    apps/marketing/microfrontend/
     runtime-config.js
     version.json
     manifest.json
@@ -102,3 +103,20 @@ For rollback, restore an application pointer first when only browser artifacts a
 - [Wiki Index](../_index.md)
 - [Setup](setup.md)
 - [Route and Shell Contract](../architecture/route-and-shell-contract.md)
+
+## Declared branding assets
+
+`verifyRelease` validates each HTML-declared favicon, Apple Touch Icon and web manifest against the same immutable Host directory and manifest inventory. It no longer requires a specific retired placeholder filename. Legacy releases declaring their original SVG still verify and remain valid rollback targets. Cross-release or missing declared branding assets reject sealing/installation. Web manifest's relative PNG references and root app identity are additionally checked against the compiled artifact during branding acceptance; static files and HTTP MIME/cache headers must be verified independently from OS installation behavior.
+
+
+## Marketing build compatibility
+
+Marketing receives the same immutable asset-base/output contract as the other children, but its frontend/package root is the repository root rather than `frontend/`. The release fingerprint includes its root `src/public/scripts/deploy` and build/lock configuration. `sources.marketing` makes the marketing entry/CSS required in a new manifest; older two-child manifests retain their original verification contract and remain valid rollback packages. Host runtime config exposes only static entry/CSS URLs, never marketing API credentials or data.
+
+The gateway additionally routes `/api/marketing/` to loopback18087 with prefix stripping and actual Host preservation. Its configuration change must be installed/validated/reloaded separately from static activation. This does not restart QingZhou, AI or their databases. See the [marketing operational tutorial](/Users/hinaw/marketing-dashboard/.llm-wiki/guides/production-setup.md).
+
+## Feedback release 2026-10-20
+
+当前Console `console-20261020-feedback-a`，previous/回滚 `console-20261020-z`；341文件（340个manifest条目），完整归档SHA256 `88831f21b35dcb7406617f46a33815c878fcc62af26460a9cef0ddbdbf88649d`，增量 `cfeb57300bb5e00aa757958e86e12db62d6bfac143e152b0385789062c6660fa`，stage `/home/ubuntu/kreeper-console-feedback-refresh-delta-20261020T115335Z`。当前基线在本轮期间由其他流程推进到Z，因此基于实际Z重新计算增量；复用107文件、覆盖234路径，完整manifest验证后原子激活，不重启Console。营销20文件仅归一发布ID/内容hash文件名引用后内容一致；营销后端、Provider和数据不由本次发布变更。Host阶段五容器及青舟/节点/Tunnel三服务不变量、健康通过。随后原生AI/青舟分别发布，不把两者的必要应用重启误报为全程不变。
+
+Native deployments and rollback belong to [AI authority](/Users/hinaw/sub2api-src/agent.md#反馈源码统一与永久关闭引导2026-10-20当前已部署) and [QingZhou authority](/Users/hinaw/qing-zhou-fork/agent.md#共享反馈表面与设置即时切换2026-10-20当前已部署). Public route/asset and protected-service evidence are separate from synthetic UI fixtures. No backend, product-version rewrite, config, auth or business-data migration.

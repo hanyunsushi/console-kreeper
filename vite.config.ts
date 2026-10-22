@@ -16,6 +16,8 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4310,
     proxy: {
+      '/apps/marketing': { target: process.env.CONSOLE_MARKETING_REMOTE_ORIGIN || 'http://127.0.0.1:4314', changeOrigin: true, rewrite: path => path.replace(/^\/apps\/marketing/, '') },
+      '/api/marketing': { target: process.env.CONSOLE_MARKETING_API_ORIGIN || 'http://127.0.0.1:18087', changeOrigin: false, rewrite: path => path.replace(/^\/api\/marketing/, '') },
       '/apps/kreeproxy': {
         target: process.env.CONSOLE_KREEPROXY_REMOTE_ORIGIN || 'http://127.0.0.1:4312',
         changeOrigin: true,

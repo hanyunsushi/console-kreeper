@@ -11,7 +11,7 @@ import { validateReleaseId, sha256, sealRelease, verifyRelease, installRelease, 
 const execute = promisify(execFile)
 const host = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' },
+  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' },
 } })
 
 async function sourceState(root, frontendOnly = false) {
@@ -43,7 +43,7 @@ async function buildProject(name, root, script, env, logFile) {
 async function build() {
   const id = validateReleaseId(values.id || `console-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}`)
   const output = path.resolve(values.output || path.join(host, 'output/releases'))
-  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')) }
+  const roots = { host, kreeproxy: path.resolve(values.kreeproxy || path.join(homedir(), 'qing-zhou-fork')), kreepai: path.resolve(values.kreepai || path.join(homedir(), 'sub2api-src')), marketing: path.resolve(values.marketing || path.join(homedir(), 'marketing-dashboard')) }
   await mkdir(output, { recursive: true })
   for (const file of [path.join(output, id), path.join(output, `${id}.tar.gz`), path.join(output, `${id}.tar.gz.sha256`)]) {
     try { await lstat(file) } catch (error) { if (error.code === 'ENOENT') continue; throw error }
@@ -54,8 +54,8 @@ async function build() {
   await writeFile(reservation, '', { flag: 'wx' })
   const staging = await mkdtemp(path.join(output, `.build-${id}-`))
   try {
-    const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, await sourceState(root, key !== 'host')])))
-    const jobs = Object.entries(roots).map(([key, root]) => buildProject(key, key === 'host' ? root : path.join(root, 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
+    const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, await sourceState(root, !['host', 'marketing'].includes(key))])))
+    const jobs = Object.entries(roots).map(([key, root]) => buildProject(key, ['host', 'marketing'].includes(key) ? root : path.join(root, 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
       VITE_CONSOLE_RELEASE_ID: id,
       ...(key === 'host' ? {
         CONSOLE_HOST_ASSET_BASE: `/releases/${id}/host/`, CONSOLE_HOST_OUT_DIR: path.join(staging, 'host'),
@@ -66,7 +66,7 @@ async function build() {
     const built = await Promise.allSettled(jobs)
     for (const result of built) if (result.status === 'rejected') throw result.reason
     for (const [key, root] of Object.entries(roots)) {
-      if ((await sourceState(root, key !== 'host')).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
+      if ((await sourceState(root, !['host', 'marketing'].includes(key))).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
     }
     const manifest = await sealRelease(staging, id, before)
     const destination = path.join(output, id)

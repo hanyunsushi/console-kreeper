@@ -1,13 +1,9 @@
 import { h } from 'vue'
-import { NIcon } from 'naive-ui'
-import {
-  AnalyticsOutline,
-  CloudOutline,
-} from '@vicons/ionicons5'
+import NavigationIcon from '@/components/NavigationIcon.vue'
 import type { ConsolePage, ConsoleProject } from '@/contracts/microfrontend'
 
-function icon(component: unknown) {
-  return () => h(NIcon, null, { default: () => h(component as never) })
+function icon(name: 'shield' | 'ai' | 'marketing') {
+  return () => h(NavigationIcon, { name })
 }
 
 const kreeproxyPages: Record<string, ConsolePage> = {
@@ -31,12 +27,21 @@ const kreepaiPages: Record<string, ConsolePage> = {
 
 export const projects: ConsoleProject[] = [
   {
-    key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon(CloudOutline), pages: kreeproxyPages,
+    key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon('shield'), pages: kreeproxyPages,
     options: [],
   },
   {
-    key: 'kreepai', label: 'Kreepai', caption: 'AI API Gateway', defaultPath: '/kreepai/home', icon: icon(AnalyticsOutline), pages: kreepaiPages,
+    key: 'kreepai', label: 'Kreepai', caption: 'AI API Gateway', defaultPath: '/kreepai/home', icon: icon('ai'), pages: kreepaiPages,
     options: [],
+  },
+  {
+    key: 'marketing', label: '营销数据看板', caption: '营销经营中枢', defaultPath: '/marketing/', icon: icon('marketing'), pages: {
+      '': { title: '营销经营总览', description: '销售、回款、库存与客户来源。' },
+      control: { title: '销控图', description: '营销销控图。' },
+      explorer: { title: '全数据块', description: '已审核指标。' },
+      data: { title: '数据底表', description: '销售与收支明细。' },
+      settings: { title: '数据设置', description: '运行时数据状态。' },
+    }, options: [],
   },
 ]
 

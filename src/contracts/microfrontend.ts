@@ -1,6 +1,6 @@
 import type { MenuOption } from 'naive-ui'
 
-export type ProjectKey = 'kreeproxy' | 'kreepai'
+export type ProjectKey = 'kreeproxy' | 'kreepai' | 'marketing'
 
 export interface TopbarAction {
   key: string
@@ -31,6 +31,8 @@ export interface ConsoleSession {
   isAdmin: boolean
   username: string
 }
+export interface ConsoleVersionStatus { state: 'idle' | 'checking' | 'current' | 'available' | 'error'; latest?: string }
+
 export interface ConsolePresentation {
   actions: TopbarAction[]
   session: ConsoleSession
@@ -38,9 +40,11 @@ export interface ConsolePresentation {
   header?: { mounted: boolean; title: string; ready?: boolean }
   /** Actual application version published by this mount; omitted by older children. */
   version?: string
+  versionStatus?: ConsoleVersionStatus
 }
 
 export interface ConsoleVersionPublication {
+  onVersionStatus?: (status: ConsoleVersionStatus) => void
   /** Publish the application's own version; an empty string clears it. */
   onVersion?: (version: string) => void
 }

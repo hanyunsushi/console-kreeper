@@ -214,7 +214,7 @@ function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=f
  const choose=()=>{if(!item.disabled)(expandable?props.toggle:props.select)(item)}
  const content=<>
   <div className={cn("n-menu-item sidebar-row-track",project&&"sidebar-project-row")}>
-   <button type="button" className={cn('n-menu-item-content',project&&'sidebar-project-route',!expandable&&active&&'n-menu-item-content--selected',expandable&&active&&'n-menu-item-content--child-active')} disabled={!!item.disabled} aria-current={project&&active?'location':!expandable&&active?'page':undefined} aria-expanded={expandable?open:undefined} aria-controls={project?activeId+'-project-'+String(item.key):undefined} aria-label={project||props.collapsed?label:undefined} title={project||props.collapsed?label:undefined} onClick={choose}>
+   <button type="button" data-console-route={String(item.sidebarRouteKey??item.key).startsWith('/')?String(item.sidebarRouteKey??item.key):undefined} className={cn('n-menu-item-content',project&&'sidebar-project-route',!expandable&&active&&'n-menu-item-content--selected',expandable&&active&&'n-menu-item-content--child-active')} disabled={!!item.disabled} aria-current={project&&active?'location':!expandable&&active?'page':undefined} aria-expanded={expandable?open:undefined} aria-controls={project?activeId+'-project-'+String(item.key):undefined} aria-label={project||props.collapsed?label:undefined} title={project||props.collapsed?label:undefined} onClick={choose}>
     {active&&<motion.span layoutId={activeId} transition={reduce?{duration:0}:SPRING_LAYOUT} className="sidebar-active-projection" aria-hidden="true"/>}
     {project?<span className="sidebar-project-icon" aria-hidden="true">{item.icon?<VueContent item={item} icon/>:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>}</span>:item.icon?<span className="n-menu-item-content__icon" aria-hidden="true"><VueContent item={item} icon/></span>:<span className="sidebar-empty-icon" aria-hidden="true"/>}
     {/* 侧边栏 / 组件绘制动画：项目披露移动整行；文字仅响应整栏状态，不继承项目open/closed。 */}
@@ -225,7 +225,8 @@ function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=f
   {expandable&&<AnimatePresence initial={false} mode="popLayout">
    {/* 侧边栏 / 组件绘制动画：子菜单独立复用源码悬浮面与选中面，保留原展开/退出variants。 */}
    {open&&(project?<motion.div key="project-content" id={activeId+'-project-'+String(item.key)} className="sidebar-project-content" role="group" aria-label={label+'导航'} variants={reduce?undefined:SUBMENU_VARIANTS} initial={reduce?false:'closed'} animate={reduce?{opacity:1}:'open'} exit={reduce?{opacity:0}:'closed'} transition={reduce?{duration:.12}:undefined}>
-    <ProjectChildren items={children??[]} props={props} activeId={activeId+'-project-'+String(item.key)} reduce={reduce}/>
+    {/* 加载反馈：身份与原菜单准备期间不先输出匿名首页，准备完成一次揭示。 */}
+    {item.sidebarProjectLoading ? <div className="sidebar-project-loading" role="status" aria-label="加载导航"><span className="dot-matrix-loader" aria-hidden="true" /></div> : <ProjectChildren items={children??[]} props={props} activeId={activeId+'-project-'+String(item.key)} reduce={reduce}/>}
    </motion.div>:<SubmenuChildren key="sidebar-submenu" items={children!} props={props} activeId={activeId+'-sub-'+String(item.key)} reduce={reduce}/>)}
   </AnimatePresence>}
  </>
