@@ -22,3 +22,5 @@ updated: 2026-10-22
 - [Immutable Console Releases](guides/releases.md) - Artifact provenance, installation, atomic activation, rollback and gateway boundaries.
 
 - [发布、备份与保留合同](guides/operations-retention.md)
+
+- [OCI运行、发布与恢复验收](guides/oci-runtime-and-recovery.md)

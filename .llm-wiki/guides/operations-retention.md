@@ -33,6 +33,10 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 
 恢复前验证manifest和artifact可用性、保护当前状态、在隔离环境演练。恢复数据库/内容是独立数据回退，普通代码回滚不隐式执行全库覆盖。配置/密钥与外部依赖按项目表同步恢复；同机材料不等于异地灾备。
 
+# 精确清理工具
+
+共享执行器为[OCI保留校验工具](/Users/hinaw/console-kreeper/scripts/oci-retention.py)，服务器入口`/usr/local/lib/kreeper-oci-operations/retention.py`。清单必须显式列出删除路径/镜像、保留版本、有效恢复点和健康路由。先运行`sudo python3 /usr/local/lib/kreeper-oci-operations/retention.py /绝对路径/plan.json --seal`生成只读回执，复核后以同一清单加`--apply`；任何容器身份、挂载、服务PID或候选元数据漂移均拒绝。工具不扫描项目根决定删除对象，不删卷，不重启服务。历史材料不足时允许少于三个回滚。
+
 # 发布和清理
 
 读取agent.md和Git状态→审核所有待发布源码/生成物→必要测试/类型/构建→提交推送到项目现有发布分支（无远端不擅自公开私有数据项目）→版本/数据恢复点→限定项目切换→健康、路由、digest/版本、挂载和数据哈希验证→精确清理→权威/Wiki同步及Git收尾。文档-only提交不触发无意义应用重建。
@@ -43,3 +47,7 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 
 - [项目权威](../../agent.md)
 - [Wiki索引](../_index.md)
+
+# 本轮验收
+
+本轮源码检查点`56d1b81`；1192条产物清单验证通过，六个来源均为clean提交；所有应用独立构建，Host及五个MFE完整发布。静态激活不重启Nginx或业务后端。 当前完整发布加`runtime-config-fix-a`、`design-sync-b`、`openstock-a`三个完整回滚；两个旧资源ID只保留指向OpenStock回滚树的兼容软链，引用的旧应用资源逐字节一致，不再保存第四份完整旧发布。旧临时工作区以`6bfde44`归档推送后移除。 具体活动digest、恢复清单、私有副本及未验范围归[项目权威](../../agent.md)。共享OCI结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。

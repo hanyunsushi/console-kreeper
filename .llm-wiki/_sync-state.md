@@ -18,3 +18,7 @@ The check now uses the loaded runtime release as the authority for each remote e
 Production current is `console-20261022-runtime-config-fix-a`; previous is `console-20261022-design-sync-b`. The immutable package was fully verified and atomically activated. Public version and ten child entry/CSS resources returned HTTP 200. A fresh authenticated Chrome tab loaded Kreepai home/navigation without the error. Twelve containers and QingZhou, sing-box and Cloudflare Tunnel services were unchanged. This was a static Host artifact repair, with no login submission, business write, database change or service restart. Release hashes and deployment receipt are maintained by Project Authority and the [release guide](guides/releases.md).
 
 The source worktree remains dirty with pre-existing unrelated changes; no commit was created. Production source provenance reflects the immutable release package, not the complete current worktree.
+
+# 发布与恢复收尾
+
+运维合同及当前产物/恢复材料已同步。源码发布和文档后续提交分别记录；历史数据缺口不伪造恢复点。详细验证与真实运行身份归agent.md及operations-retention。

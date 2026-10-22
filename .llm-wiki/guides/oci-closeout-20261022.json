@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "date": "2026-10-22",
+  "console_release": "console-20261022-closeout-a",
+  "qingzhou_binary_sha256": "3528dc1adb5d235104673a79f506069d4ad365b2b560a61afe2b4acccf6b3009",
+  "applications": [
+    {
+      "name": "authentik-oci-worker-1",
+      "image": "sha256:5a36be53d59423567b3ee28b04fa966c8909f8efddadf1e657286d15bba3edea",
+      "reference": "authentik-custom:2026.11.0-rc1-kreeper-f01482acb",
+      "healthy": "healthy"
+    },
+    {
+      "name": "authentik-oci-server-1",
+      "image": "sha256:5a36be53d59423567b3ee28b04fa966c8909f8efddadf1e657286d15bba3edea",
+      "reference": "authentik-custom:2026.11.0-rc1-kreeper-f01482acb",
+      "healthy": "healthy"
+    },
+    {
+      "name": "marketing-dashboard",
+      "image": "sha256:a15b9dddf88af68e07ec4e6149a4880d6010e81da6c0b2a5789888f8654b5d78",
+      "reference": "marketing-dashboard:closeout-2e87702",
+      "healthy": "healthy"
+    },
+    {
+      "name": "kreeper-website",
+      "image": "sha256:7a44ee064f559d15190b7888e02fb3e8d23f4254501f2c50e36b17e449cb90c1",
+      "reference": "kreeper-website:oci",
+      "healthy": "healthy"
+    },
+    {
+      "name": "sub2api",
+      "image": "sha256:9e79ef8245343a3193028994db2a63078f22076e8412a300abc176bf92f716b3",
+      "reference": "sub2api-custom:codex",
+      "healthy": "healthy"
+    },
+    {
+      "name": "openstock-openstock-1",
+      "image": "sha256:596b473381f072fbf7db477b4544fe6f25ee163a26a42fd93ec976915578559a",
+      "reference": "openstock-openstock",
+      "healthy": "healthy"
+    },
+    {
+      "name": "openstock-market-adapter-1",
+      "image": "sha256:21bfa311ba3f185666b5bf6baefad7f707f29fdb565df6ba226dbad7497dd733",
+      "reference": "openstock-market-adapter",
+      "healthy": "healthy"
+    },
+    {
+      "name": "kreeper-console",
+      "image": "sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d",
+      "reference": "nginx@sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d",
+      "healthy": "healthy"
+    },
+    {
+      "name": "openstock-mongodb",
+      "image": "sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b",
+      "reference": "mongo:7",
+      "healthy": "healthy"
+    },
+    {
+      "name": "authentik-oci-postgresql-1",
+      "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+      "reference": "docker.io/library/postgres:16-alpine",
+      "healthy": "healthy"
+    },
+    {
+      "name": "sub2api-postgres",
+      "image": "sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2",
+      "reference": "postgres:18-alpine",
+      "healthy": "healthy"
+    },
+    {
+      "name": "sub2api-redis",
+      "image": "sha256:becdda6c7f4b3fb42e42fd7f120bbf5c54c4caaaf16f26da24e4563d2c1f0576",
+      "reference": "redis:8-alpine",
+      "healthy": "healthy"
+    }
+  ],
+  "authentik": {
+    "version": "2026.11.0-rc1",
+    "build_id": "kreeper-f01482acb",
+    "image_config_digest": "sha256:b16b0060bb7e5728d55ba4a0383e09791b268cac29025b6eb8bfefc4ee3d24e8",
+    "oci_manifest_digest": "sha256:5a36be53d59423567b3ee28b04fa966c8909f8efddadf1e657286d15bba3edea",
+    "health": "healthy",
+    "pending_migrations": 0,
+    "files_verified": 3512,
+    "other_containers_unchanged": 10
+  },
+  "cleanup": {
+    "paths": 58,
+    "image_tags": 4,
+    "runtime_unchanged": true,
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   43G   53G  45% /\n"
+  },
+  "public_http": [
+    {
+      "name": "console",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "marketing",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "marketing-session",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "website",
+      "status": "200",
+      "ok": true,
+      "canonical_redirect": "https://www.kreeper.cc/healthz"
+    },
+    {
+      "name": "qingzhou",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "sub2api",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "openstock",
+      "status": "200",
+      "ok": true
+    },
+    {
+      "name": "authentik",
+      "status": "200",
+      "ok": true
+    }
+  ],
+  "restore_drill": "not performed"
+}

@@ -18,6 +18,7 @@ ROOTS = tuple(Path(p) for p in (
     '/home/ubuntu/kreeper-website/patch-backups', '/opt/qingzhou/backups',
     '/srv/kreeper-console/releases',
 ))
+STRAY_FILES = {Path('/home/ubuntu') / name for name in ('qingzhou.db', 'qingzhou.db-wal', 'qingzhou.db-shm')}
 
 
 def capture(args):
@@ -29,7 +30,7 @@ def runtime():
     containers = json.loads(capture(['docker', 'inspect', *names]))
     assert all(c['State']['Running'] and c['State'].get('Health', {}).get('Status', 'healthy') == 'healthy' for c in containers)
     return {
-        'containers': {c['Name']: {k: c[k] for k in ('Id', 'Image', 'Mounts')} | {'started': c['State']['StartedAt']} for c in containers},
+        'containers': {c['Name']: {k: c[k] for k in ('Id', 'Image')} | {'Mounts': sorted(c['Mounts'], key=lambda m: m['Destination']), 'started': c['State']['StartedAt']} for c in containers},
         'services': {name: capture(['systemctl', 'show', name, '-p', 'MainPID', '-p', 'ActiveState']).strip() for name in ('qingzhou', 'qingzhou-sing-box', 'cloudflared')},
         'console': str(Path('/srv/kreeper-console/current').resolve(strict=True)),
     }
@@ -60,7 +61,8 @@ def check(plan):
     protected = [Path(p) for p in plan['protected_paths']]
     protected.append(Path(current['console']))
     for container in current['containers'].values():
-        protected.extend(Path(m['Source']) for m in container['Mounts'])
+        # Nginx挂载整个静态发布仓；只允许清理其releases子目录，活动/保留版本另行保护。
+        protected.extend(Path(m['Source']) for m in container['Mounts'] if m['Source'] != '/srv/kreeper-console')
     for name in plan['recovery_baselines']:
         folder = Path(name)
         document = json.loads((folder / 'manifest.json').read_text())
@@ -74,7 +76,7 @@ def check(plan):
         p = Path(raw)
         assert p.is_absolute() and '..' not in p.parts and str(p) == raw
         stage = p.parent == Path('/home/ubuntu') and re.fullmatch(r'(?:authentik|console|marketing|qingzhou)-closeout-[a-zA-Z0-9._-]+|console-20261022-closeout-a\.tar\.gz(?:\.sha256)?|oci-recovery-candidate\.py', p.name)
-        assert stage or any(p.is_relative_to(root) and p != root for root in ROOTS), raw
+        assert stage or p in STRAY_FILES or any(p.is_relative_to(root) and p != root for root in ROOTS), raw
         assert p.exists() or p.is_symlink(), raw
         assert not p.parent.is_symlink() and p.parent.resolve() == p.parent, raw
         assert all(p != keep and not keep.is_relative_to(p) and not p.is_relative_to(keep) for keep in protected), raw
