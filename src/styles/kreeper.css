@@ -1,5 +1,4 @@
 @import './loading.css';
-@import './topbar-hover.css';
 
 /* QingZhou typography assets: display, Chinese display, body Latin and Chinese body. */
 @font-face { font-family: 'Fraunces'; src: url('/fonts/brand/Fraunces-Variable.ttf') format('truetype'); font-style: normal; font-weight: 400 900; font-display: swap; }
