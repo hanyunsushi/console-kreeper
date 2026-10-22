@@ -177,11 +177,16 @@ export function SidebarMotion(props:SidebarMotionProps){
   </motion.div>
  </MotionRail>
 }
-// 多项目路由导航：最高层的直接孩子是各项目；项目内容保留原分组和共享悬浮作用域。
+// 多项目路由导航 / 组件绘制动画：相邻项目共用悬浮作用域，宿主首页不拆开项目间的layoutId。
 function groupItems(options:MenuOption[]){
  const visible=options.filter(item=>item.show!==false)
- if(visible.length&&visible.every(item=>item.sidebarProject))return [{key:'projects',group:false,item:visible[0],items:visible}]
- return visible.map((item,index)=>({key:String(item.key??index),group:item.type==='group',item,items:(item.type==='group'?item.children??[]:[item]).filter(child=>child.show!==false).map(child=>item.disabled?{...child,disabled:true}:child)}))
+ const groups:Array<{key:string;group:boolean;item:MenuOption;items:MenuOption[]}>=[]
+ visible.forEach((item,index)=>{
+  const previous=groups.at(-1)
+  if(item.sidebarProject&&previous?.item.sidebarProject){previous.items.push(item);return}
+  groups.push({key:String(item.key??index),group:item.type==='group',item,items:(item.type==='group'?item.children??[]:[item]).filter(child=>child.show!==false).map(child=>item.disabled?{...child,disabled:true}:child)})
+ })
+ return groups
 }
 // 组件绘制动画：首次披露保留父级错峰；已挂载列表随后收到异步菜单时跳过旧的closed快照。
 function ProjectChildren({items,props,activeId,reduce}:{items:MenuOption[];props:SidebarMotionProps;activeId:string;reduce:boolean}) {

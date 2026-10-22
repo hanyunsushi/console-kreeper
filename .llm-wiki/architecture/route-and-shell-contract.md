@@ -1,6 +1,6 @@
 ---
 title: Route and Shell Contract
-updated: 2026-10-22
+updated: 2026-10-23
 ---
 
 # Routes and lifecycle
@@ -128,9 +128,11 @@ The AI public homepage visual correction belongs to its native HomeView; standal
 
 ## Project-list spacing
 
-Root ordinary leaves (including Console home) cause `groupItems` to render each project in a separate SharedLayoutBg list. Each list's existing2px gap only separates its own children; it does not space sibling list wrappers. The project-only rule in `styles/sidebar-motion.css` gives a subsequent root wrapper2px top padding when it directly contains a project list. A first/all-project list keeps its original internal gap, so there is no duplicated spacing. Padding stays outside each48px desktop/mobile or40px collapsed hover/active projection. Existing project-to-first-child2px and content-bottom12px remain. Ordinary single-project business lists do not match this rule.
+`groupItems` in `components/sidebar-motion-react.tsx` keeps each contiguous run of project parents inside one SharedLayoutBg list, including when Console home precedes the projects. That list owns one hover state and one shared layoutId, so its neutral background moves between project rows with the original spring. Ordinary leaves and static business groups retain their existing separate scopes; project children keep their own nested hover scopes.
 
-Canonical reusable CSS and the sidebar specification carry the same reviewed correction. Original Motion tree, spring/presence/layout behavior, permission menus and route handlers are unchanged. Native QingZhou/AI source and deployments are outside this Host CSS correction; production/review receipts belong to [authority](../../agent.md).
+The list's existing2px gap separates project siblings. The project-only rule in `styles/sidebar-motion.css` adds2px top padding when a project list follows another root wrapper, preserving the home-to-project gap without duplicating sibling spacing. Padding stays outside each48px desktop/mobile or40px collapsed hover/active projection. Existing project-to-first-child2px and content-bottom12px remain. Ordinary single-project business lists do not match this rule.
+
+`tests/sidebar-motion.test.mjs` renders the real Motion tree with a Host home entry and multiple projects, checking that all adjacent project rows share one list and hidden entries stay absent. Native application source and deployments are outside this Host correction; actual browser and release evidence belongs to [authority](../../agent.md).
 
 ## Operations query layout ownership
 
