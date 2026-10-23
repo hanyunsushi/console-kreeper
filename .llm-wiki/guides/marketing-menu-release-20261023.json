@@ -1,0 +1,95 @@
+{
+  "releaseId": "console-20261023-marketing-menu-a",
+  "marketingSource": "4e6c9280af8f8c5daf8e38b85e8dd60cf7ff1482",
+  "marketingImage": "marketing-dashboard:menu-4e6c928",
+  "marketingImageId": "sha256:9d3da38d86905a2266fd7d519dd74dc1d706b9fa0109295909f665700a9fa094",
+  "baseline": "console-20261023-marketing-design-a",
+  "sourceChange": "src/styles.css: .topbar-dropdown-item border-radius 8px !important; override Host generic -item fallback",
+  "sourceScope": "clean Git archive; unrelated working-tree data tools excluded",
+  "validation": {
+    "standaloneAndMfeBuilds": true,
+    "productionManifestEntries": 1195,
+    "hostAndOtherChildrenUnchanged": 1170,
+    "originHttpChecks": 25,
+    "publicHttpChecks": 28,
+    "publicAssetDigests": 17,
+    "protectedProductionFilesUnchanged": 13,
+    "otherContainersUnchanged": 11,
+    "healthyContainers": 12,
+    "browser": {
+      "source": "production Console",
+      "originalViewport": {
+        "width": 1167,
+        "height": 816
+      },
+      "desktop": {
+        "radius": "8px",
+        "rowHeight": 40,
+        "gap": 8,
+        "centerDelta": 0,
+        "bridge": 8
+      },
+      "mobile": {
+        "centerDelta": 0,
+        "gap": 8,
+        "items": [
+          {
+            "h": 44,
+            "radius": "8px"
+          },
+          {
+            "h": 44,
+            "radius": "8px"
+          },
+          {
+            "h": 44,
+            "radius": "8px"
+          }
+        ],
+        "overflow": false,
+        "width": 390
+      },
+      "keyboard": {
+        "bg": "rgb(240, 240, 240)",
+        "focus": true,
+        "radius": "8px",
+        "visible": true,
+        "arrowDownMoved": true,
+        "escapeClosed": true
+      },
+      "rootCause": "Host important generic item radius overrode scoped ordinary radius"
+    },
+    "newRegressionTests": "none; CSS-only override; existing tests unchanged"
+  },
+  "classification": "existing JSX 下拉选择菜单 comment retained; CSS adds scoped override responsibility comment",
+  "designSystem": "existing 8px menu-option contract; no new type or canonical change; AWS typography/chart rules unchanged and not re-read",
+  "recovery": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261023T134411Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261023T134558Z",
+    "receipts": "/home/ubuntu/oci-recovery/receipts/console-20261023-marketing-menu-a",
+    "privateLocal": "~/.local/share/oci-recovery/20261023-menu-radius/",
+    "fullRestoreDrill": false
+  },
+  "retainedConsole": [
+    "console-20261023-marketing-menu-a",
+    "console-20261023-marketing-design-a",
+    "console-20261023-sidebar-motion-c",
+    "console-20261022-runtime-config-fix-a"
+  ],
+  "authentikCompatibilityAlias": {
+    "source": "console-20261023-authentik-design-c",
+    "target": "console-20261023-marketing-design-a",
+    "referencedFilesVerified": 837
+  },
+  "retainedMarketing": [
+    "menu-4e6c928",
+    "design-276948e",
+    "closeout-2e87702",
+    "0.1.0-access1"
+  ],
+  "limits": [
+    "physical touch and system reduced-motion preference not newly tested",
+    "no business writes or data import",
+    "full restore startup not tested"
+  ]
+}

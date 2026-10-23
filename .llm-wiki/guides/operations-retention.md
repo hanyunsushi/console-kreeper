@@ -55,3 +55,5 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 2026-10-23侧栏修复发布的保留集合为当前版加三个已验证回滚。旧OpenStock完整树由兼容别名替代，857个被引用文件与保留树逐字节一致；只读seal与apply精确清理了该旧树和本次暂存包，正式数据和镜像未清理。具体活动版本及回执见[发布摘要](sidebar-motion-release-20261023.json)，实时库存以[权威](../../agent.md)和线上指针为准。
 
 当前营销定向发布的保留集合与精确清理证据见[发布回执](marketing-design-release-20261023.json)，活动指针由[权威](../../agent.md)维护。保留manifest4773项逐文件检查，删除旧closeout-a前确认保留资源无其静态引用；兼容资源别名和runtime-config-fix-a树继续保留。
+
+项目菜单圆角补丁后的当前/三个回滚与837资源兼容别名核对见[菜单发布回执](marketing-menu-release-20261023.json)，当前运行与恢复点以[项目权威](../../agent.md)为准。
