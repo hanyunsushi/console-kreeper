@@ -162,3 +162,9 @@ The current release is `console-20261023-authentik-design-c`, derived from the v
 The first candidate was refused when the live pointer changed; the final candidate preserves the intervening sidebar motion release. Transport metadata and superseded chunks were removed from the staged tree before manifest verification. Deployment checks cover static resources, original service health and container/mount identity; authenticated production switching remains a separate acceptance boundary. Current runtime/retention and recovery receipts belong to [Project Authority](../../agent.md).
 
 Sanitized native/Console acceptance values: [release receipt](/Users/hinaw/authentik/.llm-wiki/guides/design-release-20261023.json).
+
+## Targeted marketing derivative
+
+For the marketing design release, start from the verified live current pointer and replace only `apps/marketing/microfrontend/` built from its committed Git archive. Keep Host scripts and the other four children byte-for-byte, update the Host HTML release prefixes, then seal runtime/version/manifest with preserved source provenance. Recheck the live pointer before install/activation. This avoids absorbing unrelated dirty repositories into a full build.
+
+Current evidence and recovery boundaries are in the [marketing design receipt](marketing-design-release-20261023.json) and [project authority](../../agent.md). Origin health/integrity, public HTTP/digests and real authenticated browser checks are separate gates. The marketing container replacement expires its in-memory sessions; existing IdP sessions can log in again. Code rollback preserves current production data/state and does not restore an older snapshot implicitly.

@@ -16,7 +16,7 @@ updated: 2026-10-23
 | 必需恢复材料 | 当前完整不可变Host/五个子应用资源、manifest/runtime-config/version；网关配置、nginx启动配置与镜像身份；本项目无业务数据库 |
 | 保护边界 | /etc/kreeper-console；当前/previous和保留版本绝对依赖资源；各子应用正式数据库不归Host清理 |
 | 保留集合 | 当前发布加最多三个已验证的旧发布；current/previous及被保留版本引用的资源须可访问。超出保留窗口的旧标签页刷新，不无限保存整套旧版 |
-| 发布方法 | 独立重建五个MFE；verify/install/activate串行执行；不以静态发布替代业务后端更新。 |
+| 发布方法 | 完整发布独立重建五个MFE；定向发布从已验证current派生并逐字节保留未改子应用；verify/install/activate串行执行；不以静态发布替代业务后端更新。 |
 
 # 备份与恢复
 
@@ -53,3 +53,5 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 本轮源码检查点`56d1b81`；1192条产物清单验证通过，六个来源均为clean提交；所有应用独立构建，Host及五个MFE完整发布。静态激活不重启Nginx或业务后端。 当前完整发布加`runtime-config-fix-a`、`design-sync-b`、`openstock-a`三个完整回滚；两个旧资源ID只保留指向OpenStock回滚树的兼容软链，引用的旧应用资源逐字节一致，不再保存第四份完整旧发布。旧临时工作区以`6bfde44`归档推送后移除。 具体活动digest、恢复清单、私有副本及未验范围归[项目权威](../../agent.md)。共享OCI结果见[发布与恢复验收](/Users/hinaw/console-kreeper/.llm-wiki/guides/oci-runtime-and-recovery.md)。
 
 2026-10-23侧栏修复发布的保留集合为当前版加三个已验证回滚。旧OpenStock完整树由兼容别名替代，857个被引用文件与保留树逐字节一致；只读seal与apply精确清理了该旧树和本次暂存包，正式数据和镜像未清理。具体活动版本及回执见[发布摘要](sidebar-motion-release-20261023.json)，实时库存以[权威](../../agent.md)和线上指针为准。
+
+当前营销定向发布的保留集合与精确清理证据见[发布回执](marketing-design-release-20261023.json)，活动指针由[权威](../../agent.md)维护。保留manifest4773项逐文件检查，删除旧closeout-a前确认保留资源无其静态引用；兼容资源别名和runtime-config-fix-a树继续保留。

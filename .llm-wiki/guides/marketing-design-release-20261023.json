@@ -1,0 +1,64 @@
+{
+  "releaseId": "console-20261023-marketing-design-a",
+  "sourceCommit": "276948e88632a949fcbba3a28549cea7a21b9da9",
+  "marketingImage": "marketing-dashboard:design-276948e",
+  "marketingImageId": "sha256:5d47bc6a6ebe150d24296f5275ade6926ba029c723876cf0eaaa560421105aca",
+  "consoleBaseline": "console-20261023-authentik-design-c",
+  "consoleArchiveSha256": "37334d494eddafb02cf47824a51800bb6c3a865097d37974fa11d27b18915e72",
+  "sourceBuild": "clean git archive; unrelated working-tree data tools and configuration excluded",
+  "validation": {
+    "marketingTests": 67,
+    "standaloneBuild": true,
+    "microfrontendBuild": true,
+    "manifestEntries": 1195,
+    "retainedAssetsUnchanged": 1170,
+    "originChecks": 25,
+    "publicChecks": 28,
+    "publicAssetDigests": 17,
+    "productionFilesUnchanged": 13,
+    "otherContainersUnchanged": 11,
+    "healthyContainers": 12
+  },
+  "browser": {
+    "realAdminLoginStandaloneAndConsole": true,
+    "adminText": "#0066CC",
+    "adminBackground": "rgba(0,122,255,.18)",
+    "standaloneHeaderHeight": 64,
+    "standaloneHeaderRightScrollbarRail": 16,
+    "consoleHeaderCount": 1,
+    "desktopMenuCenterDeltaPx": 0.00390625,
+    "menuGapPx": 8,
+    "menuBridgePx": 8,
+    "console390NoHorizontalOverflow": true,
+    "productionTableModalFields": 92,
+    "modalRadiusPx": 18,
+    "modalBlur": false,
+    "modalEscapeAndFocusRestore": true
+  },
+  "recovery": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261023T115656Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261023T115743Z",
+    "receipts": "/home/ubuntu/oci-recovery/receipts/console-20261023-marketing-design-a",
+    "privateLocal": "~/.local/share/oci-recovery/20261023-marketing-design/",
+    "fullRestoreDrill": false
+  },
+  "retained": {
+    "console": [
+      "console-20261023-marketing-design-a",
+      "console-20261023-authentik-design-c",
+      "console-20261023-sidebar-motion-c",
+      "console-20261022-runtime-config-fix-a"
+    ],
+    "marketing": [
+      "design-276948e",
+      "closeout-2e87702",
+      "0.1.0-access1",
+      "0.1.0-r1"
+    ]
+  },
+  "limits": [
+    "No production data import or business writes",
+    "Physical touch and full disaster-recovery startup not tested",
+    "Refresh-failure motion and complete chart interaction use prior isolated browser evidence; no production fault injection"
+  ]
+}
