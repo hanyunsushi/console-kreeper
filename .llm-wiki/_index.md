@@ -24,3 +24,5 @@ updated: 2026-10-22
 - [发布、备份与保留合同](guides/operations-retention.md)
 
 - [OCI运行、发布与恢复验收](guides/oci-runtime-and-recovery.md)
+
+- [Homepage and font release](guides/font-cards-release-20261023.json) - Host publication and verified recovery boundaries.

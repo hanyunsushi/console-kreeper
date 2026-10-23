@@ -13,11 +13,17 @@ sources:
 
 # Release boundary
 
-The verified 2026-10-23 release is `console-20261023-sidebar-motion-c`, with `console-20261022-closeout-a` as its immediate rollback. Host source `5292c64` restores the project hover background's shared Motion scope. Host and all five children were independently built from clean commits; child source fingerprints match the preceding live release. The package has 1,192 manifest entries. See the [sanitized release receipt](sidebar-motion-release-20261023.json) and [authority](../../agent.md) for active state, recovery, retention and browser evidence. Older dated acceptance sections below describe their corresponding historical releases.
+The verified Host release is `console-20261023-font-cards-b`, derived from the live `console-20261023-marketing-modal-a`. Host source `4e72563` is built from a clean Git archive; all five existing child trees (1,157 files) are byte-identical to that baseline, with their original provenance retained. The package has1,195 manifest entries. See the [sanitized receipt](font-cards-release-20261023.json) and [authority](../../agent.md) for active state, browser evidence, recovery and retention. Dated acceptance sections below describe their corresponding historical releases.
 
 One Console release contains the Host and its declared Kreeproxy, Kreepai, marketing, authentik and OpenStock browser artifacts. Older manifests without optional newer applications remain valid; a declared source requires its complete ESM/CSS pair. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
 
 The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`, `/marketing/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
+
+## Targeted Host derivative
+
+For a Host-only change, verify the live current manifest, build Host from the committed archive with the new immutable asset base, and replace only `host/` in a separate copy of that verified release. Preserve every child's exact file bytes and source provenance, including any inherited dirty/documentation-only annotation. Seal runtime/version/manifest with the standard library, verify, install and activate serially after another pointer/runtime check. If another deployment advances current, derive again from that current release before activation. Product version stays separate from the release id.
+
+Font readiness acceptance must include actual browser content after the loading indicator ends; a hidden DOM tree with correct resource digests is insufficient. The Host home indicator stays outside its gated region, and the page-paint boundary can settle when background requestAnimationFrame is paused. Native children retain their subsequent route/request lifecycle. Source/synthetic, public HTTP and real production browser checks remain separate evidence.
 
 ## Build and provenance
 

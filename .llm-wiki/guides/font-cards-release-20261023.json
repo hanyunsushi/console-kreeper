@@ -1,0 +1,106 @@
+{
+  "activation": {
+    "status": "activated",
+    "releaseId": "console-20261023-font-cards-b",
+    "previous": "console-20261023-marketing-modal-a",
+    "sourceCommit": "4e72563c91693519157c28a01fcd1b44e318bc07",
+    "sourceSha256": "02fae24220f2f09ac4257194879b010667bb87e1c1c94bc1d61395e12bc84e55",
+    "hostSourceClean": true,
+    "archiveSha256": "977dc2a59d69e41e44f6ebcb839df3ea0a2c98945a716e6552ed509c992beea3",
+    "archiveBytes": 156681214,
+    "manifestFiles": 1195,
+    "childFilesByteIdentical": 1157,
+    "childSourceFingerprintsPreserved": true,
+    "inheritedChildProvenancePreserved": true,
+    "routes": [
+      "/",
+      "/kreeproxy/",
+      "/kreepai/home",
+      "/kreepai/monitor",
+      "/marketing/",
+      "/authentik/",
+      "/openstock/dashboard",
+      "/api/kreeproxy/api/health",
+      "/api/kreepai/health"
+    ],
+    "resourcesVerified": [
+      "/releases/console-20261023-font-cards-b/apps/kreeproxy/microfrontend/kreeproxy-microfrontend.js",
+      "/releases/console-20261023-font-cards-b/apps/kreeproxy/microfrontend/qingzhou-frontend.css",
+      "/releases/console-20261023-font-cards-b/apps/kreepai/microfrontend/kreepai-microfrontend.js",
+      "/releases/console-20261023-font-cards-b/apps/kreepai/microfrontend/style.css",
+      "/releases/console-20261023-font-cards-b/apps/marketing/microfrontend/marketing-microfrontend.js",
+      "/releases/console-20261023-font-cards-b/apps/marketing/microfrontend/marketing.css",
+      "/releases/console-20261023-font-cards-b/apps/authentik/microfrontend/authentik-microfrontend.js",
+      "/releases/console-20261023-font-cards-b/apps/authentik/microfrontend/authentik.css",
+      "/releases/console-20261023-font-cards-b/apps/openstock/microfrontend/openstock-microfrontend.js",
+      "/releases/console-20261023-font-cards-b/apps/openstock/microfrontend/openstock.css",
+      "/releases/console-20261023-font-cards-b/runtime-config.js",
+      "/releases/console-20261023-font-cards-b/host/favicon-32.png",
+      "/releases/console-20261023-font-cards-b/host/favicon-16.png",
+      "/releases/console-20261023-font-cards-b/host/apple-touch-icon.png",
+      "/releases/console-20261023-font-cards-b/host/site-manifest.json",
+      "/releases/console-20261023-font-cards-b/host/fonts/console-brand/heading.woff2",
+      "/releases/console-20261023-font-cards-b/host/fonts/console-brand/caption.woff2",
+      "/releases/console-20261023-font-cards-b/host/fonts/console-brand/ui.woff2",
+      "/releases/console-20261023-font-cards-b/host/assets/index-B8NBH3g4.js",
+      "/releases/console-20261023-font-cards-b/host/assets/index-CWQKpZQF.css"
+    ],
+    "containersUnchanged": 12,
+    "servicesUnchanged": true,
+    "backup": "/home/ubuntu/oci-recovery/console/20261023T142719Z",
+    "deploymentNodeImage": "sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914"
+  },
+  "cleanup": {
+    "applied": true,
+    "removed_paths": [
+      "/srv/kreeper-console/releases/console-20261023-marketing-design-a.retired-font-cards-b",
+      "/srv/kreeper-console/releases/console-20261023-sidebar-motion-c.retired-font-cards-b",
+      "/srv/kreeper-console/releases/console-20261023-font-cards-a",
+      "/home/ubuntu/console-closeout-font-cards-20261023-a",
+      "/home/ubuntu/console-closeout-font-cards-20261023-b"
+    ],
+    "removed_images": {},
+    "runtime_unchanged": true,
+    "recovery_baselines_verified": 1,
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   49G   48G  51% /\n"
+  },
+  "retainedRollbacks": [
+    "console-20261023-marketing-modal-a",
+    "console-20261023-marketing-menu-a",
+    "console-20261022-runtime-config-fix-a"
+  ],
+  "completeReleases": [
+    "console-20261022-runtime-config-fix-a",
+    "console-20261023-font-cards-b",
+    "console-20261023-marketing-menu-a",
+    "console-20261023-marketing-modal-a"
+  ],
+  "retainedManifestFilesVerified": 4778,
+  "replacementReferencesByteIdentical": 1070,
+  "current": "console-20261023-font-cards-b",
+  "previous": "console-20261023-marketing-modal-a",
+  "containersHealthy": 12,
+  "servicesUnchanged": true,
+  "receiptDirectory": "/home/ubuntu/oci-recovery/receipts/console-20261023-font-cards-b",
+  "validation": {
+    "hostTests": 44,
+    "typecheck": true,
+    "cleanArchiveBuild": true,
+    "publicHttpChecks": 32,
+    "publicAssetsSha256": 20,
+    "desktopAndMobileNoOverflow": true,
+    "homeCardHeight": 84,
+    "authentikHighlight": "#fd4b2d",
+    "actualKreepaiMonitorCards": 2,
+    "originalNavigationAndSingleHeader": true,
+    "backgroundRafPausedSyntheticPassed": true,
+    "fontFailureAndCancellationSyntheticPassed": true
+  },
+  "privateOffMachineCopy": "~/.local/share/oci-recovery/20261023-font-cards/",
+  "privateCopyChecksumsVerified": true,
+  "limitations": [
+    "Physical touch and OS reduced-motion mode not retested",
+    "All native child application routes and full disaster recovery startup not exercised",
+    "Initial browser acceptance required a loading-feedback and background-paint repair; superseded attempt removed"
+  ]
+}

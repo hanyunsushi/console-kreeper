@@ -59,3 +59,5 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 项目菜单圆角补丁后的当前/三个回滚与837资源兼容别名核对见[菜单发布回执](marketing-menu-release-20261023.json)，当前运行与恢复点以[项目权威](../../agent.md)为准。
 
 详情弹窗补丁的镜像保留、配置快照的候选限制、异机摘要和生产验收见[弹窗发布回执](marketing-modal-release-20261023.json)；实际活动Console可能由后续Host发布推进，以[项目权威](../../agent.md)和线上指针为准。
+
+Host首页/字体发布后的四个完整版本和1070项兼容资源核对见[字体发布回执](font-cards-release-20261023.json)。精确seal/apply移除退役完整树和失败候选，保留别名依赖及并行营销弹窗版；活动状态由[权威](../../agent.md)维护。
