@@ -1,0 +1,130 @@
+{
+  "status": "activated-and-verified",
+  "releaseId": "console-20261024-logo-scroll-a",
+  "previous": "console-20261023-font-cards-b",
+  "sources": {
+    "host": {
+      "head": "51e90818b5a1fe4fdf2d29d928f3652100a637e0",
+      "dirty": false,
+      "sourceSha256": "751c48237d507583750b338e98fae7361db76a4eac296edba56f2f3e7214a185",
+      "buildSource": "clean Git archive; unrelated working tree excluded"
+    },
+    "kreeproxy": {
+      "head": "45ebf4bee7498dd178cb2220f02842346512fbb9",
+      "dirty": false,
+      "sourceSha256": "dcb5d99ffdee30a7d00501c81e290801603b1aea4a68e3f38da16ff6a3d36d81",
+      "retainedFromRelease": "console-20261023-font-cards-b"
+    },
+    "kreepai": {
+      "head": "c28407c5751bc4f1ec76e018a4815b86d9023530",
+      "dirty": false,
+      "sourceSha256": "d595b8115128cdb9ce92de3b70bd9f790fd5937a0776326a3486ba7bde6fdb35",
+      "buildSource": "clean Git archive; unrelated working tree excluded",
+      "baseline": "191902bcae3139ba9fd18515a5a7170c09c84168",
+      "buildValidation": "vue-tsc --noEmit passed separately; duplicate Vite checker worker omitted from bundling after inconsistent old-baseline diagnostics; runtime plugins unchanged"
+    },
+    "marketing": {
+      "head": "1fc7c30750fb83b938757d539fac8f17cee89dbe",
+      "dirty": false,
+      "sourceSha256": "71a21be1c419ea0230ed18e45392f90b1c07c32d5b529c369a84cdc54ca7534c",
+      "buildSource": "clean Git archive; unrelated working tree excluded"
+    },
+    "authentik": {
+      "head": "eded900636913192a839d5b06e104bf585964a46",
+      "dirty": true,
+      "sourceSha256": "5388cf81fa29562a22be363949654b18ceb0c35b7920bd13a881fe6ab89ca4d1",
+      "documentationOnlyChanges": [
+        ".llm-wiki/guides/development.md"
+      ],
+      "retainedFromRelease": "console-20261023-font-cards-b"
+    },
+    "openstock": {
+      "head": "303cf430d7f2dfaaeb33ec8ff505564a95abf6b6",
+      "dirty": false,
+      "sourceSha256": "713b9830b330ab0a5a5fc121e9a6950503ac51d9f4d774d2bce4cfd7d32b54c4",
+      "retainedFromRelease": "console-20261023-font-cards-b"
+    }
+  },
+  "manifestFiles": 1195,
+  "unchangedChildFiles": 947,
+  "unchangedChildren": [
+    "kreeproxy",
+    "authentik",
+    "openstock"
+  ],
+  "archiveSha256": "20c54f17be442ef894b9dc2132c7c59a7b53ab3533eef7602025ef65f3c9a324",
+  "archiveBytes": 156728875,
+  "containersUnchanged": 12,
+  "servicesUnchanged": true,
+  "publicChecksPassed": 36,
+  "publicResourceHashes": 24,
+  "backup": "/home/ubuntu/oci-recovery/console/20261023T160453Z",
+  "logoSha256": "d19ce688970d30b9cd5052f015ac6cfe370933be81a10fac28be58f887a91408",
+  "rootCause": {
+    "kreepai": "ordinary descendant overlay selector missed its own CSS scope root",
+    "marketing": "early scope-root rewrite caused document-geometry stripping to remove overlay fixed/inset"
+  },
+  "productionBefore": {
+    "aiBodyHeight": 2912,
+    "aiShellHeight": 1488,
+    "aiSidebarTop": -1424,
+    "marketingExtraFlowHeight": 1619
+  },
+  "productionAfter": {
+    "aiExtraFlowHeight": 0,
+    "aiSidebarTop": 0,
+    "marketingExplorerExtraFlowHeight": 0,
+    "marketingExplorerSidebarTop": 0,
+    "marketingHomeSidebarTop": -0.25,
+    "headerTop": 0
+  },
+  "validation": {
+    "hostTests": 44,
+    "aiFocusedTests": 7,
+    "marketingFocusedTests": 15,
+    "desktopAndCollapsedBrowser": true,
+    "compiledPhoneWidths": [
+      390,
+      360
+    ],
+    "responsiveWidths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390,
+      360
+    ],
+    "productionMobileLogo": "40x40; radius 8px; no horizontal overflow",
+    "physicalTouchTested": false,
+    "osReducedMotionTested": false
+  },
+  "otherProjects": {
+    "kreeproxy": "existing fixed overlay; production monitor/auth routes did not reproduce extra document flow",
+    "openstock": "anonymous sign-in entry only; protected pages not accepted",
+    "authentik": "anonymous entry only; protected pages not accepted"
+  },
+  "retention": {
+    "retained": [
+      "console-20261024-logo-scroll-a",
+      "console-20261023-font-cards-b",
+      "console-20261023-marketing-modal-a",
+      "console-20261023-marketing-menu-a"
+    ],
+    "verifiedManifestFiles": 4780,
+    "referencesChecked": 1412,
+    "privateCopyVerified": true,
+    "backupFilesVerified": 5,
+    "marketingSourceBundleVerified": true,
+    "applied": true,
+    "finalVerifiedManifestFiles": 4780,
+    "danglingAliases": 0
+  },
+  "probeNote": "Initial server-side urllib public probe received HTTP403 and rolled activation back; Mac public verification passed after reactivation. Origin/browser acceptance is recorded separately.",
+  "documentation": {
+    "documentsChecked": 7,
+    "linksChecked": 199,
+    "brokenLinks": 0,
+    "authoritySymlinksChecked": 3
+  }
+}

@@ -26,3 +26,5 @@ updated: 2026-10-22
 - [OCI运行、发布与恢复验收](guides/oci-runtime-and-recovery.md)
 
 - [Homepage and font release](guides/font-cards-release-20261023.json) - Host publication and verified recovery boundaries.
+
+- [Logo and route scrolling release](guides/logo-scroll-release-20261024.json) - Scoped overlay cause, runtime acceptance and recovery.
