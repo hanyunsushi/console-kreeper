@@ -100,6 +100,7 @@ export function loadingRegionCenter(target: LoadingRect | null, viewport: Loadin
 // 加载反馈：跟随当前加载壳的真实尺寸、滚动和手机可见视口；结束后释放监听与观察器。
 export function usePageLoadingPosition(fallbackRegion: () => HTMLElement | null = () => null) {
   const position = ref<ReturnType<typeof loadingRegionCenter>>({ visibility: 'hidden' })
+  if (typeof window === 'undefined') return position
   let observer: ResizeObserver | undefined, frame = 0
   function region() {
     const target = pageLoadingTarget.value

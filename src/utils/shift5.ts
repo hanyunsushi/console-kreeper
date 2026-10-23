@@ -125,9 +125,11 @@ function waitForReady(root: HTMLElement) {
         window.setTimeout(resolve, 1600)
       })
     })
-  return Promise.all([fonts, Promise.all(media)]).then(() => new Promise<void>(resolve => {
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-  }))
+  // 组件绘制动画：沿用页面绘制边界，后台标签暂停rAF时仍可结束已完成的准备。
+  return Promise.all([fonts, Promise.all(media)]).then(async () => {
+    await nextPagePaint()
+    await nextPagePaint()
+  })
 }
 
 function collectBlocks(root: HTMLElement) {

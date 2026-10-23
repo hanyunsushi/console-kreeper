@@ -1,4 +1,6 @@
 <template>
+  <!-- 加载反馈：点阵放在正文门控之外，慢字体准备期间保持可见。 -->
+  <Teleport to="body"><DotMatrixLoader v-if="pageLoading" class="page-loading-indicator" :style="loadingPosition" label="正在加载控制台首页" /></Teleport>
   <!-- 展示信息模块：Console 自有首页，项目入口不读取或改变子应用身份。 -->
   <!-- 组件绘制动画：首次渲染先门控正文，字体就绪后按原 Shift5 时序揭示；不影响常驻导航。 -->
   <section ref="homeRoot" class="console-home" :class="{ 'qz-shift5-enter-pending': preparing }" aria-labelledby="console-home-title">
@@ -21,10 +23,12 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { projects } from '@/apps/projects'
-import { beginPageLoad, cancelPageLoad } from '@/utils/page-loading'
+import DotMatrixLoader from '@/components/DotMatrixLoader.vue'
+import { beginPageLoad, cancelPageLoad, pageLoading, usePageLoadingPosition } from '@/utils/page-loading'
 import { prepareShift5Route, resetShift5Transition, runShift5Enter } from '@/utils/shift5'
 
 const homeRoot = ref<HTMLElement | null>(null)
+const loadingPosition = usePageLoadingPosition(() => homeRoot.value?.closest<HTMLElement>('.layout-content') ?? null)
 const preparing = ref(true)
 let loadToken = 0
 onMounted(() => {
