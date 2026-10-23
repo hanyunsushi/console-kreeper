@@ -170,3 +170,8 @@ For the marketing design release, start from the verified live current pointer a
 Current evidence and recovery boundaries are in the [marketing design receipt](marketing-design-release-20261023.json) and [project authority](../../agent.md). Origin health/integrity, public HTTP/digests and real authenticated browser checks are separate gates. The marketing container replacement expires its in-memory sessions; existing IdP sessions can log in again. Code rollback preserves current production data/state and does not restore an older snapshot implicitly.
 
 The [marketing menu corner release](marketing-menu-release-20261023.json) protects the embedded menu's 8px option radius from the Host's generic important item fallback. Verify final computed styles with Host CSS loaded, including the annotated viewport. The superseded Authentik full tree becomes an atomic compatibility alias only after all referenced files match a retained tree; the current and previous pointers remain separate protected releases.
+
+
+## Marketing detail modal scroll shell
+
+The [marketing detail modal release](marketing-modal-release-20261023.json) keeps the native 18px dialog as a clipped shell, fixes its heading outside the scroll body, and dismisses only when both pointer-down and click are outside. Verify the last field and fixed close row in the real Host at desktop and mobile widths, plus backdrop/Escape focus restoration and cross-boundary drag selection. The subsequent font/cards Host release retained this marketing commit and immutable assets; version validation checks the active marketing source instead of requiring the intermediate Console release to remain current.

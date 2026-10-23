@@ -1,0 +1,175 @@
+{
+  "releaseId": "console-20261023-marketing-modal-a",
+  "marketingSource": "8fb7c495697772e648d02c5f2cccafc318085604",
+  "marketingImage": "marketing-dashboard:modal-8fb7c49",
+  "marketingImageId": "sha256:928183fc9e4ac671da11ee8df146142067433f95ea177b263700d9dc3f372425",
+  "baseline": "console-20261023-marketing-menu-a",
+  "sourceScope": "clean Git archive; unrelated data tools and local customer data excluded",
+  "sourceChange": "native dialog shell clips all corners; fixed heading plus separate scroll body; pointer-down and click outside bounds dismiss; keyboard scroll region and focus loop",
+  "validation": {
+    "regressionTests": {
+      "auth": 18,
+      "design": 14,
+      "uiData": 3
+    },
+    "standaloneAndMfeBuilds": true,
+    "productionManifestEntries": 1195,
+    "hostAndOtherChildrenUnchanged": 1170,
+    "originHttpChecks": 25,
+    "publicHttpChecks": 28,
+    "publicAssetDigests": 17,
+    "protectedProductionFilesUnchanged": 13,
+    "otherContainersUnchanged": 11,
+    "healthyContainers": 12,
+    "localBrowserWidths": [
+      1440,
+      1280,
+      1024,
+      768,
+      390,
+      360
+    ],
+    "productionBrowser": {
+      "desktopTop": {
+        "close": {
+          "h": 32,
+          "w": 48,
+          "x": 854.5,
+          "y": 37
+        },
+        "dialog": {
+          "h": 784,
+          "w": 680,
+          "x": 243.5,
+          "y": 16
+        },
+        "heading": {
+          "h": 69,
+          "w": 678,
+          "x": 244.5,
+          "y": 17
+        }
+      },
+      "desktopBottom": {
+        "body": {
+          "h": 713,
+          "w": 678,
+          "x": 244.5,
+          "y": 86
+        },
+        "bodyClient": 713,
+        "bodyScroll": 3078,
+        "bodyTotal": 3791,
+        "close": {
+          "h": 32,
+          "w": 48,
+          "x": 854.5,
+          "y": 37
+        },
+        "dialog": {
+          "h": 784,
+          "w": 680,
+          "x": 243.5,
+          "y": 16
+        },
+        "fields": 92,
+        "heading": {
+          "h": 69,
+          "w": 678,
+          "x": 244.5,
+          "y": 17
+        },
+        "lastVisible": true,
+        "open": true,
+        "outerScroll": 0,
+        "pageOverflow": false
+      },
+      "mobileTop": {
+        "bodyScroll": 0,
+        "close": {
+          "h": 44,
+          "w": 48,
+          "x": 308,
+          "y": 33
+        },
+        "dialog": {
+          "h": 784,
+          "w": 356,
+          "x": 17,
+          "y": 16
+        },
+        "fields": 92,
+        "heading": {
+          "h": 77,
+          "w": 354,
+          "x": 18,
+          "y": 17
+        },
+        "horizontal": false,
+        "pageOverflow": false,
+        "radius": [
+          "18px",
+          "18px",
+          "18px",
+          "18px"
+        ]
+      },
+      "mobileBottom": {
+        "bodyClient": 705,
+        "bodyScroll": 5678,
+        "bodyTotal": 6383,
+        "close": {
+          "h": 44,
+          "w": 48,
+          "x": 308,
+          "y": 33
+        },
+        "heading": {
+          "h": 77,
+          "w": 354,
+          "x": 18,
+          "y": 17
+        },
+        "horizontal": false,
+        "lastVisible": true,
+        "outerScroll": 0,
+        "pageOverflow": false
+      },
+      "backdropAndEscape": true,
+      "insideToOutsideDragKeptOpen": true,
+      "reopenScrollReset": true,
+      "keyboard": {
+        "body": "完整字段",
+        "close": "关闭"
+      }
+    }
+  },
+  "designSystem": "existing 展示信息模块 / 普通按钮 / 标准默认弧边按钮 / 组件绘制动画 Chinese comments; 18px existing Modal contract; no new type or canonical change; AWS typography/chart values unchanged and not re-read",
+  "subsequentConsole": {
+    "verifiedActiveRelease": "console-20261023-font-cards-b",
+    "marketingSourceRetained": true,
+    "publicVersionSourceVerified": true,
+    "scope": "Host font/cards release from separate authorized task; marketing source and immutable assets retained"
+  },
+  "recovery": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261023T141334Z",
+    "consoleStableCode": "/home/ubuntu/oci-recovery/console/20261023T134558Z",
+    "consoleConfigSnapshot": "/home/ubuntu/oci-recovery/console/20261023T141421Z",
+    "consoleConfigSnapshotLimit": "contains rejected font-cards-a static candidate; configuration inventory verified, not accepted code rollback",
+    "receipts": "/home/ubuntu/oci-recovery/receipts/console-20261023-marketing-modal-a",
+    "privateLocal": "~/.local/share/oci-recovery/20261023-modal-scroll/",
+    "imageArchiveSha256": "fcb867bbd5dbe55476cc2f904daf8e8f29309ee15fa237e7e72af13489f89560",
+    "fullRestoreDrill": false
+  },
+  "retainedMarketing": [
+    "modal-8fb7c49",
+    "menu-4e6c928",
+    "design-276948e",
+    "closeout-2e87702"
+  ],
+  "limits": [
+    "physical touch and system reduced-motion preference not newly tested",
+    "production visual acceptance covers Console; standalone public asset/auth boundary checks only",
+    "no business writes, data import or full restore startup"
+  ]
+}
