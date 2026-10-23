@@ -1,0 +1,57 @@
+{
+  "updated": "2026-10-24",
+  "scope": "targeted Kreepai MFE publication; native app and provider integration evidence owned by Sub2API",
+  "release": {
+    "releaseId": "console-20261024-heju-a",
+    "previous": "console-20261024-logo-scroll-a",
+    "backup": "/home/ubuntu/oci-recovery/console/20261023T182249Z",
+    "source_commit": "c4b32ba1263801e9332023f680505bd9a9959c0b",
+    "manifest_files": 1194,
+    "preserved_child_files": 969,
+    "other_children_byte_identical": true,
+    "host_unchanged_except_bootstrap_paths": true,
+    "archive_sha256": "60553a64c5f1017cfdf7c02627d6ef234c4db98ab1e372a7bb5b7d4efa946860",
+    "archive_bytes": 156192055,
+    "containersUnchanged": 12,
+    "servicesUnchanged": true
+  },
+  "native_release_evidence": "/Users/hinaw/sub2api-src/.llm-wiki/guides/heju-release-20261024.json",
+  "verification": {
+    "public_checks": 23,
+    "authenticated_heju_card_desktop_and_mobile": true,
+    "viewport_widths": [
+      1280,
+      390
+    ],
+    "horizontal_overflow": false,
+    "edit_modal_filter_none_and_scale": true,
+    "physical_touch_tested": false
+  },
+  "retention": {
+    "native_current_plus_rollback_tags": [
+      "sub2api-custom:codex",
+      "sub2api-custom:codex-pre-heju-20261024",
+      "sub2api-custom:codex-pre-native-review-20261023T143500Z",
+      "sub2api-custom:codex-pre-design-sync-20261022T103545-0800"
+    ],
+    "console_current_plus_rollback_releases": [
+      "console-20261024-heju-a",
+      "console-20261024-logo-scroll-a",
+      "console-20261023-font-cards-b",
+      "console-20261023-marketing-modal-a"
+    ],
+    "verified_kept_manifest_files": 4779,
+    "verified_compatibility_references": 1070,
+    "exact_seal_apply_cleanup": true,
+    "no_volumes_or_database_backups_deleted": true
+  },
+  "recovery": {
+    "directory": "~/.local/share/oci-recovery/20261024-heju/",
+    "sub2api_manifest_files_verified": 8,
+    "console_manifest_files_verified": 5,
+    "current_console_archive_sha256": "60553a64c5f1017cfdf7c02627d6ef234c4db98ab1e372a7bb5b7d4efa946860",
+    "full_restore_boot_drill": false,
+    "new_native_image_exported_off_host": false
+  },
+  "remaining_host_scope_gap": "Marketing/OpenStock/Authentik Host CSS exclusion gap from modal-motion-audit remains; this publication replaces only Kreepai assets."
+}
