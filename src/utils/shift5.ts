@@ -1,5 +1,6 @@
 import { nextTick, onMounted, ref, watch, type Ref } from 'vue'
 import { currentPageLoad, finishPageLoad, nextPagePaint, setPageLoadingTarget, waitForPageRequests } from './page-loading'
+import { prepareContentFonts } from './content-fonts'
 
 const OVERLAY_CLASS = 'qz-shift5-route-transition'
 const PENDING_CLASS = 'qz-shift5-route-transition-pending'
@@ -113,9 +114,7 @@ function finish(token: number) {
 }
 
 function waitForReady(root: HTMLElement) {
-  const fonts = document.fonts?.ready
-    ? Promise.race([document.fonts.ready.catch(() => undefined), new Promise(resolve => window.setTimeout(resolve, 1800))])
-    : Promise.resolve()
+  const fonts = prepareContentFonts([root])
   const media = Array.from(root.querySelectorAll<HTMLImageElement | HTMLVideoElement>('img, video')).slice(0, 8)
     .map(node => {
       if (node instanceof HTMLImageElement && node.complete) return Promise.resolve()

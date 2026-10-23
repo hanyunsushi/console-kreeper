@@ -20,6 +20,7 @@ import type { ConsoleProject, ProjectKey, TopbarAction, ConsoleSession, ConsoleN
 import { childPathFromRoute, hostPathFromChild } from './projects'
 import { enqueueRemoteOperation } from './remote-lifecycle'
 import { resolveRemoteConfig, type RemoteConfig } from './remote-config'
+import { prepareContentFonts } from '@/utils/content-fonts'
 
 interface RemoteHandle {
   unmount: () => void
@@ -57,6 +58,7 @@ let handle: RemoteHandle | null = null
 let generation = 0
 let loggingOut = false
 let synchronizingHostPath = false
+let fontPreparation: AbortController | undefined
 
 async function navigateFromHost(path: string) {
   synchronizingHostPath = true
@@ -87,6 +89,8 @@ async function loadStylesheet(key: string, url: string) {
 function dispose() { handle?.unmount(); handle = null }
 
 function mountRemote() {
+  fontPreparation?.abort()
+  const fonts = fontPreparation = new AbortController()
   const current = ++generation
   const project = props.project.key
   loading.value = true; error.value = ''; emit('ready', false, project)
@@ -136,6 +140,11 @@ function mountRemote() {
         if (current !== generation) return
         publish()
         emit('navigation', project, navigation)
+        await nextTick()
+        if (current !== generation) return
+        // 加载反馈：原菜单立即发布；正文与顶栏等各自实际字形终态后一起揭示。
+        await prepareContentFonts([mountNode.value!, document.getElementById('console-application-topbar')!].filter(Boolean), fonts.signal)
+        if (current !== generation) return
         emit('ready', true, project)
       }
     } catch (cause) {
@@ -176,6 +185,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   generation += 1
+  fontPreparation?.abort()
   cancelPageLoad()
   window.removeEventListener('console-version-check', handleVersionCheck)
   window.removeEventListener('console-topbar-action', handleTopbarAction)

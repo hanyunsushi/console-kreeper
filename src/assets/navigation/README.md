@@ -6,4 +6,4 @@ Shield identifies Kreeproxy, AI identifies Kreepai, and Home identifies each pro
 
 `marketing.svg` is the marketing application's existing Lucide BarChart3 SVG, rendered from its installed lucide-react package. It is not a newly invented product logo; Lucide attribution remains with the source dependency.
 
-`authentik.svg` retains the visible path geometry and viewBox placement from official `@goauthentik/brand-assets@2.0.0` `SVG/icon.svg`; its unused symbol and fixed orange paint are normalized so the shared sidebar can tint active state with `currentColor`.
+`authentik.svg` retains the visible path geometry and viewBox placement from official `@goauthentik/brand-assets@2.0.0` `SVG/icon.svg`; the Host uses neutral `currentColor` at rest and restores its official orange `#fd4b2d` on hover, keyboard focus and current-project state, shared by sidebar and Console home cards.

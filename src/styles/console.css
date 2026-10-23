@@ -7,6 +7,10 @@
 .sidebar-brand-region :is(.sidebar-brand-version, .project-version-trigger) { font-family: 'Console Brand UI', var(--ff-body); }
 html.console-brand-fonts-pending .sidebar-brand-region :is(.brand-copy, .sidebar-brand-version) { visibility: hidden; }
 
+/* 多项目路由导航 / 卡片SVG：悬浮、键盘焦点和当前项目同用高亮；Authentik保留官方品牌橙。 */
+:is(.sidebar-project-route:hover, .sidebar-project-route:focus-visible, .sidebar-project-route[aria-current="location"], .console-home-project:hover, .console-home-project:focus-visible) { --project-icon-color: #fd4b2d; }
+:is(.sidebar-project-route:hover, .sidebar-project-route:focus-visible) .sidebar-project-icon { color: var(--accent); }
+
 /* 展示信息模块 / 加载反馈：远端状态与挂载边界，业务页面样式由子应用维护。 */
 .console-remote-state {
   display: grid;
