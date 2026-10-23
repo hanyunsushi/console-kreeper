@@ -57,6 +57,7 @@ import { navigationForHost, navigationTitle, publicNavigation, sidebarMenuOption
 import { navigationStorage, restoreNavigationSnapshot, saveNavigationSnapshot } from '@/apps/navigation-snapshot'
 
 const route = useRoute()
+// 品牌标识：逐字节使用第一设计系统的kreeper-logo-white.png；平台图标也从同一原图派生。
 const brandIcon = `${import.meta.env.BASE_URL}kreeper-logo.png`
 const router = useRouter()
 const consoleHomeOption: MenuOption = { key: '/', label: '控制台首页', icon: () => h(NavigationIcon, { name: 'home' }) }
