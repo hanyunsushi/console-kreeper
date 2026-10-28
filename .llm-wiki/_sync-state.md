@@ -1,16 +1,18 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-10-23
+updated: 2026-10-28
 ---
 
-# Scope
+# 当前范围
 
-Host source4e72563 and initial implementation761101d are committed/pushed. The active release is console-20261023-font-cards-b, derived from the verified live marketing-modal-a baseline; all1,157 child files are preserved. Current publication/recovery is owned by [authority](../agent.md) and the [sanitized receipt](guides/font-cards-release-20261023.json); implementation belongs to [route/Shell](architecture/route-and-shell-contract.md#content-font-readiness). The unrelated audit text and its working-tree changes above are preserved.
+营销双入口定向发布。Host实现及其他四子应用不变；Console当前指针、独立营销镜像和恢复边界归[项目权威](../agent.md)，可提交证据归[回执](guides/marketing-design-release-20261028.json)，不可变构建/安装规则归[发布指南](guides/releases.md)。营销实现与许可由营销仓库维护，不复制到Host规范。
 
-Host44 tests, typecheck, clean archive build, frontend index and CodeGraph pass. Public32 HTTP/cache checks and20 resource digests pass; production desktop/mobile home and the real authenticated AI monitor retain original navigation/single header. Local slow/failed font, cancellation and paused-rAF preparation are separately verified. Retained4,778 manifest records and1,070 compatibility files pass before exact seal/apply cleanup. Physical touch, OS reduced motion, all native routes and complete disaster recovery startup are not claimed. Wiki links/reachability and authority symlink are checked separately from runtime acceptance.
+# 核验边界
 
-Verification: 13 Wiki pages and111 local file links resolve, with two-click index reachability and a valid authority symlink. Existing OCI audit worktree edits are preserved separately.
+当前源码来自干净营销Git archive；1197项manifest、29项源站、42项公网/22摘要、两端匿名桌面/390px已核验。营销替换外的11容器/三服务、13数据配置文件和正式挂载保持；没有本轮认证业务页面或完整恢复启动结论。4781项保留manifest/1563引用及1043旧别名字节核对后按seal/apply精确清理；回滚保留发布前已验收版本。
 
-## Logo and route overlay scroll - 2026-10-24
+# 现有工作树
 
-Scope: Console branding and the AI/marketing scoped route overlay. Source, browser, release and recovery evidence: [Host receipt](/Users/hinaw/console-kreeper/.llm-wiki/guides/logo-scroll-release-20261024.json). Other pending audit edits are preserved separately.
+设计系统包/独立示范和其他审计的已有源码及文档改动保留，本次不随生产静态包夹带。它们的规则和证据继续由原专题负责；未向技能验收页累积发布记录。Wiki链接、两次点击可达性与权威软链接另验。
+
+本轮文档lint：营销12篇/Console17篇内容页无断链或孤立页，两权威软链接有效，索引与权威双向入口保持。

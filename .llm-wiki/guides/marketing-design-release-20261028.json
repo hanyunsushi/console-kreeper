@@ -1,0 +1,131 @@
+{
+  "releaseId": "console-20261028-marketing-design-b",
+  "previous": "console-20261024-heju-a",
+  "source": "9e5af02e8d544372893ca07b679249fe55805f0c",
+  "image": "marketing-dashboard:design-9e5af02",
+  "imageId": "sha256:deb9dbf22315d1ac30e6defe62a7837d2bd479f52992a5f4ae14ee8b55084da8",
+  "manifestEntries": 1197,
+  "manifestSha256": "522991052b6a7ff1669032b3d050036f948ab3f4e0e4d7edba1c5c04f5b1dfa1",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261028-marketing-design-b",
+    "console-20261024-heju-a",
+    "console-20261024-logo-scroll-a",
+    "console-20261023-font-cards-b"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:design-9e5af02",
+    "marketing-dashboard:modal-8fb7c49",
+    "marketing-dashboard:menu-4e6c928",
+    "marketing-dashboard:design-276948e"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "updated": "2026-10-28",
+  "scope": "marketing UI and brand cache correction; standalone and Console MFE; no Host implementation, business data, server, auth protocol or product-version change",
+  "productVersion": "0.1.0",
+  "sourceScope": "two scoped local commits; clean Git archive builds; unrelated channel/config changes excluded; no Git remote created",
+  "validation": {
+    "regressionTests": 68,
+    "standaloneAndMfeTypeBuilds": true,
+    "publicHttpChecks": 42,
+    "publicAssetDigests": 22,
+    "runtimeDistFilesVerified": 26,
+    "hostAndOtherResourcesByteIdentical": 1169,
+    "retainedManifestFilesVerified": 4781,
+    "retainedStaticReferencesVerified": 1563,
+    "compatibilityAliasFilesComparedBeforeRetirement": 1043,
+    "browser": {
+      "nativeDesktop": {
+        "assets": [
+          {
+            "complete": true,
+            "src": "/brand/kreeper-logo-white.png?v=4f2420a91b7c"
+          },
+          {
+            "complete": true,
+            "src": "/brand/kreeper-placeholder-transparent.svg?v=e1acab14d2d9"
+          }
+        ],
+        "footer": [
+          {
+            "height": 16,
+            "width": 16
+          }
+        ],
+        "icons": [
+          {
+            "color": "rgb(0, 136, 255)",
+            "symbol": "ChartLineUptrendXyaxisCircleFill",
+            "variant": "filled"
+          }
+        ],
+        "scrollWidth": 1280,
+        "width": 1280
+      },
+      "nativeMobile": {
+        "ready": "ready",
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "consoleMobile": {
+        "hasLogin": true,
+        "ready": "ready",
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "consoleDesktop": "1280px anonymous shell rendered; screenshot saved",
+      "authenticatedProductionVisual": false,
+      "authentication": "redirect to Authentik verified; sign-in form reached; no active user session"
+    }
+  },
+  "recovery": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261028T082835Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261028T082921Z",
+    "receipts": "/home/ubuntu/oci-recovery/receipts/console-20261028-marketing-design-b",
+    "privateLocal": "~/.local/share/oci-recovery/20261028-marketing-design/",
+    "exports": {
+      "current-console.tar.gz": {
+        "size": 156299230,
+        "sha256": "8ef9029b0464748e48826a65f86f57c2ab768e15e9586b6899370fa7fe277dda"
+      },
+      "marketing-image.tar.gz": {
+        "size": 173393340,
+        "sha256": "3de3dafe4d5e96ca732e891b3fc2888e7a3aa327cafc05e27ed1163576e89777"
+      }
+    },
+    "privateRecoveryManifestsVerified": {
+      "marketing": 5,
+      "console": 5
+    },
+    "mode": "0700 directories / 0600 files; private, not separately encrypted",
+    "fullStartupRestoreDrill": false
+  },
+  "retention": {
+    "sealedAndApplied": true,
+    "currentPlusThree": true,
+    "removedImageTags": [
+      "marketing-dashboard:closeout-2e87702",
+      "marketing-dashboard:design-ffb8e41"
+    ],
+    "supersededCandidate": "console-20261028-marketing-design-a; replaced during brand-cache acceptance, excluded from supported rollback set",
+    "oldAliasTarget": "console-20261023-font-cards-b",
+    "productionDataRestored": false
+  },
+  "limits": [
+    "Production browser has no valid authenticated user session; anonymous desktop/mobile and redirect to Authentik sign-in verified only.",
+    "Earlier synthetic five-page/interaction evidence is local and does not establish new authenticated production acceptance.",
+    "SF Symbols platform license restrictions remain; release authorization does not establish cross-platform artwork rights.",
+    "Physical touch, OS reduced-motion setting and full disaster-recovery startup not exercised."
+  ],
+  "documentation": {
+    "wikiLinksAndReachabilityPassed": true,
+    "authoritySymlinksValid": true,
+    "marketingContentPages": 12,
+    "consoleContentPages": 17
+  }
+}

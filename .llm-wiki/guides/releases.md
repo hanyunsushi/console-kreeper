@@ -13,6 +13,8 @@ sources:
 
 # Release boundary
 
+营销当前定向发布、原值UI/品牌缓存修正、保护集和回滚证据见[双入口发布回执](marketing-design-release-20261028.json)；实时指针与恢复点由[项目权威](../../agent.md)维护。Host及其他子应用保留，认证态业务验收与公开资源检查分开。
+
 The verified Host release is `console-20261023-font-cards-b`, derived from the live `console-20261023-marketing-modal-a`. Host source `4e72563` is built from a clean Git archive; all five existing child trees (1,157 files) are byte-identical to that baseline, with their original provenance retained. The package has1,195 manifest entries. See the [sanitized receipt](font-cards-release-20261023.json) and [authority](../../agent.md) for active state, browser evidence, recovery and retention. Dated acceptance sections below describe their corresponding historical releases.
 
 One Console release contains the Host and its declared Kreeproxy, Kreepai, marketing, authentik and OpenStock browser artifacts. Older manifests without optional newer applications remain valid; a declared source requires its complete ESM/CSS pair. It does not contain business backend source, databases, credentials or migrations. Each repository retains its own standalone build, route implementation and upstream update process. An embedded frontend must remain compatible with the selected backend API; packaging does not establish that compatibility with production.
