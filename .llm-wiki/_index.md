@@ -17,6 +17,9 @@ updated: 2026-10-22
 
 # Guides
 
+- [营销AntV双入口发布](guides/marketing-antv-release-20261029.json) - 同源码、生产验收与恢复保留。
+- [设计系统包维护](guides/design-system-package.md) - canonical发布位置、规范和检查边界。
+
 - [Console Host设计系统发布](guides/host-design-release-20261028.json) - 锁盾牌、首页/侧栏统一、静态部署与回滚验收。
 
 - [Console自身前端设计系统](guides/host-design-system.md) - Host样式、首页与侧栏图形、品牌资源及五项目隔离。

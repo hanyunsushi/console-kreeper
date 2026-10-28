@@ -1,0 +1,150 @@
+{
+  "releaseId": "console-20261029-marketing-antv-a",
+  "previous": "console-20261028-host-design-a",
+  "source": "1b64e80c41a5140b38d4deefafbfec6f0867b22d",
+  "image": "marketing-dashboard:antv-1b64e80",
+  "imageId": "sha256:07773e6923a4077d6063780e18cc3a6e1e322566c0385986096f775834d8b149",
+  "manifestEntries": 1199,
+  "manifestSha256": "211043660c06bdb7a1981cd3327d54f93a441b829d508822413df909de62d39f",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-antv-a",
+    "console-20261028-host-design-a",
+    "console-20261028-marketing-design-b",
+    "console-20261024-heju-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:antv-1b64e80",
+    "marketing-dashboard:design-9e5af02",
+    "marketing-dashboard:modal-8fb7c49",
+    "marketing-dashboard:menu-4e6c928"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "publishedAt": "2026-10-29",
+  "designSystemCommit": "c6e18766b8ad5629a8769179727af74c6e7c1f6f",
+  "designSystemRemote": "https://github.com/hanyunsushi/agent-skills",
+  "marketingRemote": null,
+  "productVersion": "0.1.0",
+  "sourceBuild": "clean git archive; native and Console from identical source commit",
+  "scope": "Marketing ordinary/annual chart colors and map sequential palette; Roboto/Apple status/ECharts animation retained",
+  "preservedHostAndOtherApplicationFiles": 1171,
+  "publicChecks": 42,
+  "publicAssetDigests": 22,
+  "retention": {
+    "retained": [
+      "console-20261029-marketing-antv-a",
+      "console-20261028-host-design-a",
+      "console-20261028-marketing-design-b",
+      "console-20261024-heju-a"
+    ],
+    "retiring": "console-20261024-logo-scroll-a",
+    "verifiedManifestFiles": 4789,
+    "references": 1200,
+    "replacementReferencesByteIdentical": 890
+  },
+  "artifactExports": {
+    "current-console.tar.gz": {
+      "size": 156856389,
+      "sha256": "837a6250247e4cccc7a11ba9fe13b724ca42e3bfc50cdf31f03e6184f7cb193c"
+    },
+    "marketing-image.tar.gz": {
+      "size": 172097368,
+      "sha256": "dd52c176f78342038fe25d269c45ac1fba6346f7fafeb231c09175921d522dec"
+    }
+  },
+  "recoveryBaselines": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261028T170808Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261028T170921Z"
+  },
+  "offhostCopy": "~/.local/share/oci-recovery/20261029-marketing-antv/",
+  "offhostVerified": true,
+  "retentionApplied": true,
+  "productionBrowser": {
+    "consoleDesktop": {
+      "canvases": 4,
+      "colors": [
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(120, 99, 255)"
+      ],
+      "font": "Roboto, Inter, sans-serif",
+      "fonts": "loaded",
+      "headerTop": 0,
+      "overflow": false,
+      "sidebarTop": 0,
+      "width": 1167
+    },
+    "console360": {
+      "colors": [
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(120, 99, 255)"
+      ],
+      "font": "Roboto, Inter, sans-serif",
+      "fonts": "loaded",
+      "headerTop": 0,
+      "overflow": false,
+      "width": 360
+    },
+    "nativeDesktop": {
+      "canvases": 2,
+      "colors": [
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(23, 131, 255)",
+        "rgb(0, 201, 201)",
+        "rgb(240, 136, 77)",
+        "rgb(213, 128, 255)",
+        "rgb(120, 99, 255)"
+      ],
+      "font": "Roboto, Inter, sans-serif",
+      "overflow": false,
+      "width": 1280
+    },
+    "native360": {
+      "font": "Roboto, Inter, sans-serif",
+      "fonts": "loaded",
+      "overflow": false,
+      "width": 360
+    },
+    "authenticatedBoth": true,
+    "physicalTouch": false,
+    "systemReducedMotion": false
+  },
+  "tests": {
+    "designSystem": 78,
+    "marketing": 68,
+    "nativeBuild": true,
+    "microfrontendBuild": true
+  },
+  "limits": [
+    "Physical touch and system reduced motion not re-tested",
+    "Full recovery startup not rehearsed; private backups contain secrets and are not separately encrypted",
+    "No new npm package, G2 or D3 runtime introduced"
+  ]
+}
