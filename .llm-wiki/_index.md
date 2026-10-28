@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [营销表内滚动条修复](guides/marketing-scrollbar-release-20261029.json) - 轨道与末列分离、双入口发布和保留验收。
+
 - [营销图表表格修复](guides/marketing-tables-release-20261029.json) - 八张完整数据表的圆角、连续色带与双入口发布。
 
 - [营销AntV双入口发布](guides/marketing-antv-release-20261029.json) - 同源码、生产验收与恢复保留。

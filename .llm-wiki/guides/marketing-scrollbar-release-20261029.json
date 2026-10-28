@@ -1,0 +1,243 @@
+{
+  "releaseId": "console-20261029-marketing-scrollbar-a",
+  "previous": "console-20261029-marketing-tables-a",
+  "source": "fd3f99a6c4240ffcee724fb4c13bbdffd6c2ee94",
+  "image": "marketing-dashboard:scrollbar-fd3f99a",
+  "imageId": "sha256:9624add3b476292f002656d50bab172b10ba2070e2438db855a32e319a27c91c",
+  "manifestEntries": 1199,
+  "manifestSha256": "6002ed4fd0ace0e45babbd9c2400915fbbe43fffe816a5e4e94c389ac69ba701",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": false,
+  "concurrentServiceChanges": [
+    "qingzhou"
+  ],
+  "concurrentChangeContext": "Independent QingZhou release task and consistent recovery; marketing data and other services remain protected",
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-scrollbar-a",
+    "console-20261029-marketing-tables-a",
+    "console-20261029-marketing-antv-a",
+    "console-20261028-host-design-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:scrollbar-fd3f99a",
+    "marketing-dashboard:tables-8cf9862",
+    "marketing-dashboard:antv-1b64e80",
+    "marketing-dashboard:design-9e5af02"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "publishedAt": "2026-10-29",
+  "productVersion": "0.1.0",
+  "scope": "CSS only: stable native table scrollbar gutter and 16px Blink/WebKit track with 6px thumb and 5px transparent margins; eight chart tables and DataBottomTable",
+  "sourceBuild": "Same clean Git archive for standalone and Console MFE",
+  "sourceScope": {
+    "existingFiles": 62,
+    "changed": [
+      "src/styles.css"
+    ],
+    "unchanged": 61
+  },
+  "preservedHostAndOtherApplicationFiles": 1171,
+  "publicChecks": 42,
+  "publicAssetDigests": 22,
+  "browser": {
+    "productionMfeDesktop": {
+      "css": [
+        "/releases/console-20261029-marketing-scrollbar-a/host/assets/index-Dgbn2DjG.css",
+        "/releases/console-20261029-marketing-scrollbar-a/apps/marketing/microfrontend/marketing.css"
+      ],
+      "documentWidth": 1167,
+      "scrollLeft": 144.5,
+      "scrollTop": 110,
+      "sidebarTop": 0,
+      "stickyHeader": 0,
+      "tables": [
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        }
+      ],
+      "thumbGap": 4.78125,
+      "viewport": 1167
+    },
+    "productionNativeDesktop": {
+      "documentWidth": 1280,
+      "scrollLeft": 83.5,
+      "scrollTop": 110,
+      "stickyHeader": 0,
+      "tables": [
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        },
+        {
+          "gutter": "stable",
+          "reserved": 16,
+          "track": "16px"
+        }
+      ],
+      "thumbGap": 4.953125,
+      "viewport": 1280
+    },
+    "productionNativeMobile": {
+      "documentWidth": 345,
+      "scrollLeft": 263,
+      "scrollTop": 110,
+      "stickyHeader": 0,
+      "thumbGap": 4.9765625,
+      "viewport": 360
+    },
+    "productionMfeMobile": {
+      "documentWidth": 360,
+      "scrollLeft": 248,
+      "scrollTop": 110,
+      "stickyHeader": 0,
+      "thumbGap": 4.9765625,
+      "viewport": 360
+    }
+  },
+  "tests": {
+    "existingRegressions": 68,
+    "nativeTypeBuild": true,
+    "microfrontendTypeBuild": true,
+    "cleanExecutableComparison": "CSS byte identical; JS differs only in source-region comments"
+  },
+  "retention": {
+    "releaseId": "console-20261029-marketing-scrollbar-a",
+    "retained": [
+      "console-20261029-marketing-scrollbar-a",
+      "console-20261029-marketing-tables-a",
+      "console-20261029-marketing-antv-a",
+      "console-20261028-host-design-a"
+    ],
+    "retiring": "console-20261028-marketing-design-b",
+    "concurrentCandidatesProtected": [
+      "console-20261029-qingzhou-design-b"
+    ],
+    "verifiedManifestFiles": 5996,
+    "references": 1203,
+    "replacementReferencesByteIdentical": 1043,
+    "replacements": {
+      "console-20261023-font-cards-b": "console-20261028-host-design-a",
+      "console-20261024-logo-scroll-a": "console-20261028-host-design-a",
+      "console-20261022-openstock-a": "console-20261028-host-design-a",
+      "console-20261023-authentik-design-c": "console-20261028-host-design-a",
+      "console-20261022-design-sync-b": "console-20261028-host-design-a",
+      "console-20261024-heju-a": "console-20261028-host-design-a",
+      "console-20261020-ai-recovery": "console-20261028-host-design-a",
+      "console-20261023-marketing-design-a": "console-20261028-host-design-a",
+      "console-20261023-marketing-menu-a": "console-20261028-host-design-a",
+      "console-20261023-sidebar-motion-c": "console-20261028-host-design-a",
+      "console-20261021-authentik-d": "console-20261028-host-design-a",
+      "console-20261022-runtime-config-fix-a": "console-20261028-host-design-a",
+      "console-20261023-marketing-modal-a": "console-20261028-host-design-a",
+      "console-20261028-marketing-design-b": "console-20261028-host-design-a"
+    }
+  },
+  "retentionApplied": true,
+  "artifactExports": {
+    "current-console.tar.gz": {
+      "size": 156857660,
+      "sha256": "baae4281ea71ddcaae73063269f190090787b26b28ee0b6096e418f91350ad34"
+    },
+    "marketing-image.tar.gz": {
+      "size": 172097795,
+      "sha256": "e7bcacf9c796ac72cbfbab1e77820912692d03be8fff1b306fb9bcbfdd6eac89"
+    }
+  },
+  "recoveryBaselines": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261028T180654Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261028T180740Z"
+  },
+  "offhostCopy": "~/.local/share/oci-recovery/20261029-marketing-scrollbar/",
+  "offhostVerification": {
+    "baselinesVerified": [
+      {
+        "project": "marketing",
+        "files": 5
+      },
+      {
+        "project": "console",
+        "files": 5
+      }
+    ],
+    "privatePermissions": true,
+    "sourceBundleVerified": true,
+    "artifactsVerified": true
+  },
+  "limits": [
+    "Browser geometry verified in desktop Chromium and 360px emulation; physical touch and other browser engines not re-tested",
+    "Firefox uses stable native thin scrollbar fallback, without the Blink/WebKit thumb cosmetics",
+    "No full recovery startup rehearsal; private backups have filesystem permissions and no separate encryption"
+  ]
+}
