@@ -13,6 +13,8 @@ sources:
 
 # Release boundary
 
+Console Host设计系统定向发布从已验marketing-design-b派生，只重建Host并保留五子应用原文件/来源；实现归[Host指南](host-design-system.md)，本次校验/浏览器/保留/恢复证据见[发布回执](host-design-release-20261028.json)，活动指针归[权威](../../agent.md)。
+
 营销当前定向发布、原值UI/品牌缓存修正、保护集和回滚证据见[双入口发布回执](marketing-design-release-20261028.json)；实时指针与恢复点由[项目权威](../../agent.md)维护。Host及其他子应用保留，认证态业务验收与公开资源检查分开。
 
 The verified Host release is `console-20261023-font-cards-b`, derived from the live `console-20261023-marketing-modal-a`. Host source `4e72563` is built from a clean Git archive; all five existing child trees (1,157 files) are byte-identical to that baseline, with their original provenance retained. The package has1,195 manifest entries. See the [sanitized receipt](font-cards-release-20261023.json) and [authority](../../agent.md) for active state, browser evidence, recovery and retention. Dated acceptance sections below describe their corresponding historical releases.

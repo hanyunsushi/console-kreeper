@@ -1,0 +1,132 @@
+{
+  "status": "activated",
+  "releaseId": "console-20261028-host-design-a",
+  "previous": "console-20261028-marketing-design-b",
+  "sourceCommit": "96a44207d129071bf627dd1c4d13eceaa12c3c60",
+  "sourceSha256": "7cda14aa40aa954e383e17f8c7469e40da50e062251445ce153eefc7d9e39142",
+  "hostSourceClean": true,
+  "archiveSha256": "62071f3b1cdbc9c19d509d65ff6f1670e54bc047dccf53570cd74179d115890c",
+  "archiveBytes": 156853105,
+  "manifestFiles": 1199,
+  "manifestSha256": "bb0cf0c6d51dec8f2fb5df2decd47052aed86d6ce5ae2a6606814decbc385abf",
+  "childFilesByteIdentical": 1159,
+  "childProvenancePreserved": true,
+  "containersUnchanged": 12,
+  "servicesUnchanged": true,
+  "restartsAndConfigurationUnchanged": true,
+  "backup": "/home/ubuntu/oci-recovery/console/20261028T105455Z",
+  "deploymentNodeImage": "sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+  "updated": "2026-10-28",
+  "scope": "Console Host design system, unified sidebar/home SF project symbols and footer label motion; VPN LockShield pair; all five child artifacts retained",
+  "productVersion": "0.1.0",
+  "validation": {
+    "hostTests": 46,
+    "cleanArchiveTypeBuild": true,
+    "publicChecks": 36,
+    "publicAssetDigests": 24,
+    "originRoutes": 9,
+    "originAssetDigests": 24,
+    "productionBrowser": {
+      "desktopHomeVisible": true,
+      "sidebarAndHomeSymbolsMatch": true,
+      "proxyExpanded": {
+        "expanded": "true",
+        "symbol": "sfLockShieldFill"
+      },
+      "collapsedRail": {
+        "footerHidden": "true",
+        "rail": 72
+      },
+      "mobile": {
+        "cards": [
+          {
+            "height": 84,
+            "symbol": "sfChartLineUptrendXyaxisCircle"
+          },
+          {
+            "height": 84,
+            "symbol": "sfLockShield"
+          },
+          {
+            "height": 84,
+            "symbol": "sfBrainHeadProfile"
+          },
+          {
+            "height": 84,
+            "symbol": "sfChartLineTextClipboard"
+          },
+          {
+            "height": 84,
+            "symbol": null
+          }
+        ],
+        "loading": false,
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "drawer": {
+        "footer": 16,
+        "lock": "sfLockShield",
+        "overflow": false,
+        "width": 300
+      },
+      "aiDashboard": {
+        "headerTop": 0,
+        "overflow": false,
+        "path": "/kreepai/admin/dashboard",
+        "project": "kreepai",
+        "railTop": 0,
+        "ready": true
+      },
+      "aiScroll": {
+        "headerTop": 0,
+        "overflow": false,
+        "railTop": 0
+      },
+      "marketing": {
+        "headerTop": 0,
+        "overflow": false,
+        "project": "marketing",
+        "railTop": 0,
+        "visible": true
+      },
+      "marketingScroll": {
+        "headerTop": 0,
+        "overflow": false,
+        "railTop": 0
+      }
+    }
+  },
+  "retention": {
+    "retained": [
+      "console-20261028-host-design-a",
+      "console-20261028-marketing-design-b",
+      "console-20261024-heju-a",
+      "console-20261024-logo-scroll-a"
+    ],
+    "manifestFilesVerified": 4785,
+    "staticReferencesVerified": 1369,
+    "aliasFilesCompared": 847,
+    "aliasesTarget": "console-20261024-logo-scroll-a",
+    "sealedAndApplied": true,
+    "removedPaths": [
+      "/srv/kreeper-console/releases/console-20261023-font-cards-b.retired-host-design-a",
+      "/home/ubuntu/console-closeout-host-design-20261028-a"
+    ],
+    "removedImages": 0
+  },
+  "recovery": {
+    "baseline": "/home/ubuntu/oci-recovery/console/20261028T105455Z",
+    "receipts": "/home/ubuntu/oci-recovery/receipts/console-20261028-host-design-a",
+    "privateLocal": "~/.local/share/oci-recovery/20261028-host-design/",
+    "recoveryFilesVerified": 5,
+    "currentArchiveSha256": "62071f3b1cdbc9c19d509d65ff6f1670e54bc047dccf53570cd74179d115890c",
+    "permissions": "0700/0600",
+    "fullStartupRestoreDrill": false
+  },
+  "limits": [
+    "Production browser covers Host home and the existing AI dashboard/marketing overview session; other protected child routes are not fully accepted.",
+    "Physical touch, OS reduced motion and cross-browser acceptance not exercised.",
+    "Existing SF Symbols platform license constraints are retained; release authorization is not an artwork license."
+  ]
+}

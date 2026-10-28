@@ -1,7 +1,7 @@
 ---
 title: Console自身前端设计系统接入
 updated: 2026-10-28
-scope: Console Host本地源码与构建
+scope: Console Host源码、构建与生产接入
 ---
 
 # 实现所有权
@@ -20,17 +20,19 @@ scope: Console Host本地源码与构建
 
 # 五项目样式边界
 
-`postcss.config.mjs`处理所有`src/styles/*.css`，以`@scope (:root) to (...)`排除kreeproxy、kreepai、marketing、openstock、authentik五类surface；变量与html滚动规则显式匹配`:scope`。子应用自己的正文、原顶栏控件和body浮层仍需提供对应surface包装。既有两项排除已补全，但此处描述本地源码，不宣称旧生产样式已经替换。
+`postcss.config.mjs`处理所有`src/styles/*.css`，以`@scope (:root) to (...)`排除kreeproxy、kreepai、marketing、openstock、authentik五类surface；变量与html滚动规则显式匹配`:scope`。子应用自己的正文、原顶栏控件和body浮层仍需提供对应surface包装。五项目边界已随Host定向发布；具体运行与回滚状态归[项目权威](../../agent.md)，验证归[发布回执](host-design-release-20261028.json)。
 
 # 验收与复查
 
 执行`pnpm test`、`pnpm build`、`pnpm run index:build`与`git diff --check`。证据目录`output/console-design-20261028/`含接入时13项canonical资产SHA、8项受保护生命周期/导航/字体准备SHA、构建和浏览器结果。46项Host测试及类型/构建通过；1920/1440/1280/1167/1024/768/390/360px无整页横溢出，首页卡片84px，1167展开/收起及390px抽屉通过；灰色hover、300ms过渡、无伪层、键盘焦点和筛选空状态另验。
 
-本地4318使用明确合成的五项目mount夹具，验证每个正文/浮层按钮保留原37px/3px角/自有配色。它只证明Host样式边界，不是五个真实子应用的认证态页面验收。原一键demo缺少青舟已构建产物，未重建业务仓库。首屏字体实际就绪后检查，未新增冷缓存慢网、物理触摸、系统低动态或跨引擎测试；既有Home fragment透传监听器开发告警和构建大chunk/Motion提示保留。未提交、推送、部署或修改子应用源码。
+本地4318使用明确合成的五项目mount夹具，验证每个正文/浮层按钮保留原37px/3px角/自有配色。它只证明Host样式边界，不是五个真实子应用的认证态页面验收。原一键demo缺少青舟已构建产物，未重建业务仓库。首屏字体实际就绪后检查，未新增冷缓存慢网、物理触摸、系统低动态或跨引擎测试；既有Home fragment透传监听器开发告警和构建大chunk/Motion提示保留。这些本地夹具结果不等同于生产验收；正式部署另按下述发布证据记录，未修改子应用源码。
 
 侧栏定向复查在`output/console-sidebar-sf-20261028/`：三个新增SF项目入口的hover只变色、开关切真实Fill；1167px桌面实测264/72px轨道、18px项目图形及16px footer，收起文字与首页文字的采样x/opacity一致，展开保持原错峰且文字高20px/无上下移动。快速重入、筛选无结果、手机/桌面切换无重复portal；1440/1280/1024/390/360px无页面横溢出，手机抽屉300px。46测试、类型构建与索引通过；浏览器未记录error，物理触摸、系统低动态与跨引擎仍未实测。
 
-首页/侧栏图形同步复查见`output/console-project-icons-20261028/`；真实首页SSR和真实侧栏React渲染交叉校验四个项目配对，防止两处选型分叉。桌面浏览器另验真实轮廓、Fill、hover和尺寸；生产未发布。
+首页/侧栏图形同步复查见`output/console-project-icons-20261028/`；真实首页SSR和真实侧栏React渲染交叉校验四个项目配对，防止两处选型分叉。桌面浏览器另验真实轮廓、Fill、hover和尺寸；生产运行、回滚与恢复证据归[发布回执](host-design-release-20261028.json)和[权威](../../agent.md)。
+
+生产桌面与390px首页在字体准备结束后可见，LockShield与首页一致，展开切真实LockShieldFill，72px收起/300px手机抽屉及16px footer通过。既有会话的AI仪表盘和营销经营总览均完成加载、滚动后顶栏/侧栏top0，无页面横溢出；其余受保护业务路由未全面验收。源站与公网HTTP/摘要校验、备份和当前加三个回滚由发布回执记录，不把静态资源通过等同于全部业务验收。
 
 # See Also
 
