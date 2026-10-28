@@ -21,3 +21,18 @@ test('a host home entry keeps adjacent projects in one shared hover list', async
   for (const { label } of projects) assert.ok(lists[1][1].includes(`aria-label="${label}"`))
   assert.doesNotMatch(markup, /aria-label="hidden"/)
 })
+
+// 真正渲染Host入口，验证只有选中才Fill且保留宿主路由元数据。
+test('host SF home entry keeps route metadata and switches only on selection', async t => {
+  const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom' })
+  t.after(() => server.close())
+  const { SidebarMotion } = await server.ssrLoadModule('/src/components/sidebar-motion-react.tsx')
+  const render = value => renderToStaticMarkup(React.createElement(SidebarMotion, {
+    host: { closest: () => null }, options: [{ key: '/', label: '控制台首页', sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' }],
+    value, collapsed: false, expandedKeys: [], select() {}, toggle() {},
+  }))
+  assert.match(render('/'), /data-export="sfHouseFill"/)
+  assert.match(render('/other'), /data-export="sfHouse"/)
+  assert.doesNotMatch(render('/other'), /data-export="sfHouseFill"/)
+  assert.match(render('/'), /data-console-route="\/"/)
+})

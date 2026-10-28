@@ -1,0 +1,130 @@
+{
+  "source": "https://developer.apple.com/design/human-interface-guidelines/color",
+  "reviewed": "2026-10-27",
+  "tableRevision": "Apple HIG unified system colors, updated 2025-06-09; values are a web snapshot, not a live native API",
+  "colors": {
+    "red": {
+      "light": "#ff383c",
+      "dark": "#ff4245",
+      "lightContrast": "#e9152d",
+      "darkContrast": "#ff6165"
+    },
+    "orange": {
+      "light": "#ff8d28",
+      "dark": "#ff9230",
+      "lightContrast": "#c55300",
+      "darkContrast": "#ffa056"
+    },
+    "yellow": {
+      "light": "#ffcc00",
+      "dark": "#ffd600",
+      "lightContrast": "#a16a00",
+      "darkContrast": "#fedf43"
+    },
+    "green": {
+      "light": "#34c759",
+      "dark": "#30d158",
+      "lightContrast": "#008932",
+      "darkContrast": "#4ad968"
+    },
+    "mint": {
+      "light": "#00c8b3",
+      "dark": "#00dac3",
+      "lightContrast": "#008575",
+      "darkContrast": "#54dfcb"
+    },
+    "teal": {
+      "light": "#00c3d0",
+      "dark": "#00d2e0",
+      "lightContrast": "#008198",
+      "darkContrast": "#3bddec"
+    },
+    "cyan": {
+      "light": "#00c0e8",
+      "dark": "#3cd3fe",
+      "lightContrast": "#007eae",
+      "darkContrast": "#6dd9ff"
+    },
+    "blue": {
+      "light": "#0088ff",
+      "dark": "#0091ff",
+      "lightContrast": "#1e6ef4",
+      "darkContrast": "#5cb8ff"
+    },
+    "indigo": {
+      "light": "#6155f5",
+      "dark": "#6d7cff",
+      "lightContrast": "#564ade",
+      "darkContrast": "#a7aaff"
+    },
+    "purple": {
+      "light": "#cb30e0",
+      "dark": "#db34f2",
+      "lightContrast": "#b02fc2",
+      "darkContrast": "#ea8dff"
+    },
+    "pink": {
+      "light": "#ff2d55",
+      "dark": "#ff375f",
+      "lightContrast": "#e7124d",
+      "darkContrast": "#ff8ac4"
+    },
+    "brown": {
+      "light": "#ac7f5e",
+      "dark": "#b78a66",
+      "lightContrast": "#956d51",
+      "darkContrast": "#dba679"
+    },
+    "gray": {
+      "light": "#8e8e93",
+      "dark": "#8e8e93",
+      "lightContrast": "#6c6c70",
+      "darkContrast": "#aeaeb2"
+    },
+    "gray2": {
+      "light": "#aeaeb2",
+      "dark": "#636366",
+      "lightContrast": "#8e8e93",
+      "darkContrast": "#7c7c80"
+    },
+    "gray3": {
+      "light": "#c7c7cc",
+      "dark": "#48484a",
+      "lightContrast": "#aeaeb2",
+      "darkContrast": "#545456"
+    },
+    "gray4": {
+      "light": "#d1d1d6",
+      "dark": "#3a3a3c",
+      "lightContrast": "#bcbcc0",
+      "darkContrast": "#444446"
+    },
+    "gray5": {
+      "light": "#e5e5ea",
+      "dark": "#2c2c2e",
+      "lightContrast": "#d8d8dc",
+      "darkContrast": "#363638"
+    },
+    "gray6": {
+      "light": "#f2f2f7",
+      "dark": "#1c1c1e",
+      "lightContrast": "#ebebf0",
+      "darkContrast": "#242426"
+    }
+  },
+  "seriesOrder": [
+    "blue",
+    "orange",
+    "green",
+    "purple",
+    "pink",
+    "cyan",
+    "indigo",
+    "brown",
+    "mint",
+    "red",
+    "teal",
+    "yellow"
+  ],
+  "adaptation": "Series ordering, chart geometry and continuous ramps are project mappings; Apple supplies colors and HIG principles, not these numeric chart tokens."
+}

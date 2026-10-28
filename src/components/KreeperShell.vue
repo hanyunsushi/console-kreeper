@@ -27,7 +27,7 @@
         <!-- 侧边栏 / 菜单归类级别：收起保留项目披露和原导航入口图标，清空更深子菜单。 -->
         <!-- 提示信息：筛选空状态占据菜单结果区，与有结果的位置一致。 -->
         <div v-if="sidebarQuery.trim() && !menuOptions.length" class="sidebar-search-empty" role="status">无结果</div>
-        <KreeperSidebarMenu v-else :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" @project-select="selectProject" :collapsed="sidebarCollapsed" :expanded-keys="sidebarExpandedKeys" @update:expanded-keys="updateSidebarExpandedKeys" @update:value="handleMenuSelect" />
+        <KreeperSidebarMenu v-show="!(sidebarQuery.trim() && !menuOptions.length)" :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" @project-select="selectProject" :collapsed="sidebarCollapsed" :footer-label-target="sidebarFooterLabelTarget" :expanded-keys="sidebarExpandedKeys" @update:expanded-keys="updateSidebarExpandedKeys" @update:value="handleMenuSelect" />
       </nav>
       <!-- 侧边栏折叠按钮：桌面切换完整导航与图标轨道，移动端继续使用抽屉；桌面与移动 Drawer 共用同一 footer 样式。 -->
       <div class="sidebar-footer">
@@ -41,10 +41,10 @@
           @click="toggleSidebar"
         >
           <span class="sidebar-collapse-mark" aria-hidden="true">
-            <n-icon :size="14"><component :is="sidebarCollapsed ? ChevronForwardOutline : ChevronBackOutline" /></n-icon>
-            <n-icon :size="14"><component :is="sidebarCollapsed ? ChevronForwardOutline : ChevronBackOutline" /></n-icon>
+            <SidebarCollapseSymbol :collapsed="sidebarCollapsed" />
           </span>
-          <span v-if="!sidebarCollapsed" class="sidebar-footer-label">收起侧栏</span>
+          <!-- 侧边栏 / 组件绘制动画：React独占文字叶节点，与菜单共享整栏variants和错峰。 -->
+          <span ref="sidebarFooterLabelTarget" class="sidebar-footer-label" :aria-hidden="sidebarCollapsed" />
         </button>
       </div>
     </div></div>
@@ -90,8 +90,7 @@
               @click="drawerShow = false"
             >
               <span class="sidebar-collapse-mark" aria-hidden="true">
-                <n-icon :size="14"><ChevronBackOutline /></n-icon>
-                <n-icon :size="14"><ChevronBackOutline /></n-icon>
+                <SidebarCollapseSymbol :collapsed="false" />
               </span>
               <span>收起侧栏</span>
             </button>
@@ -105,18 +104,15 @@
       <!-- 顶栏：64px玻璃表面；桌面品牌底线贯通，菜单与搜索各自分类。 -->
       <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
         <div class="header-left">
-          <!-- 悬浮菜单按钮：沿用移动端侧栏按钮的路径、尺寸与透明状态。 -->
+          <!-- 悬浮菜单按钮 / 卡片SVG：SF菜单默认/展开配对，保留原按钮命中与透明状态。 -->
           <button v-if="isMobile" class="icon-btn app-header-menu-toggle" @click="drawerShow = true" aria-label="菜单">
-            <svg class="app-header-menu-toggle-icon" aria-hidden="true" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path stroke-dasharray="12 63" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22" />
-              <path d="M7 16 27 16" />
-            </svg>
+            <SfIcon name="menu" :filled="drawerShow" :size="22" class="app-header-menu-toggle-icon" />
           </button>
           <span class="header-title">{{ currentTitle }}</span>
         </div>
         <!-- 填写框 -->
         <div v-if="headerSearch && !isMobile" class="header-search">
-          <n-icon class="header-search-icon" :size="17"><SearchOutline /></n-icon>
+          <SfIcon name="search" :filled="!!searchQuery.trim()" :size="17" class="header-search-icon" />
           <n-auto-complete
             :value="searchQuery"
             @update:value="searchQuery = $event ?? ''"
@@ -144,7 +140,7 @@
             :title="action.label"
             @click="emit('topbarAction', action.key)"
           >
-            <n-icon v-if="action.icon" :size="18"><component :is="action.icon === 'language' ? LanguageOutline : BookOutline" /></n-icon>
+            <SfIcon v-if="action.icon" :name="action.icon === 'language' ? 'dictionary' : 'document'" :size="18" :filled="action.loading" />
             <span class="console-topbar-action-label" :class="{ 'is-loading': action.loading }">{{ action.label }}</span>
             <span v-if="action.loading" class="console-topbar-action-loading dot-matrix-loader" aria-hidden="true" />
           </button>
@@ -162,7 +158,7 @@
           <TopbarHoverMenu v-if="!applicationHeader && userMenu.length" :open="openMenu === 'account'" :options="userMenu" @open="setMenuOpen('account', true)" @close="setMenuOpen('account', false)" @select="handleUserSelect">
             <template #trigger>
             <n-button quaternary size="small" aria-label="账户菜单" title="账户菜单" class="account-button dashboard-dropdown-trigger topbar-language-reference-trigger topbar-account-trigger topbar-hover-trigger" :aria-expanded="openMenu === 'account'" aria-haspopup="menu">
-              <svg class="topbar-account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.9 19c.75-3.35 2.8-5.1 6.1-5.1s5.35 1.75 6.1 5.1"/></svg>
+              <SfIcon name="account" :filled="openMenu === 'account'" :size="18" class="topbar-account-icon" />
               <span v-if="!isMobile" class="account-name">{{ username }}</span>
               <span class="topbar-trigger-chevron" :class="{ 'is-open': openMenu === 'account' }" aria-hidden="true" />
             </n-button>
@@ -182,9 +178,10 @@
 
 <script setup lang="ts">
 import { h, computed, ref, watch, onMounted, onUnmounted } from 'vue'
-import { NDrawer, NDrawerContent, NButton, NIcon, NAutoComplete } from 'naive-ui'
+import { NDrawer, NDrawerContent, NButton, NAutoComplete } from 'naive-ui'
 import type { MenuOption } from 'naive-ui'
-import { SearchOutline, ChevronBackOutline, ChevronForwardOutline, LanguageOutline, BookOutline } from '@vicons/ionicons5'
+import SfIcon from './SfIcon.vue'
+import SidebarCollapseSymbol from './SidebarCollapseSymbol.vue'
 import BrandMark from './BrandMark.vue'
 import TopbarHoverMenu from './TopbarHoverMenu.vue'
 import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
@@ -192,8 +189,10 @@ import { useMutualHoverMenu } from '../utils/topbar-menu'
 import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
 import { useTopbarScrollState } from '../utils/topbar-glass'
 import type { TopbarAction } from '../contracts/microfrontend'
+import type { SvgSymbolName } from '../utils/svg-symbols'
+const sidebarFooterLabelTarget = ref<HTMLElement | null>(null)
 // 多项目路由导航：宿主提供项目集合及当前项目，路由/权限继续由宿主处理；单项目不渲染此层。
-export interface KreeperShellProject { key: string; label: string; caption?: string; loading?: boolean; icon?: MenuOption['icon']; options?: MenuOption[]; expandedKeys?: Array<string|number> }
+export interface KreeperShellProject { key: string; label: string; caption?: string; loading?: boolean; icon?: MenuOption['icon']; sidebarSymbol?: SvgSymbolName; sidebarSelectedSymbol?: SvgSymbolName; options?: MenuOption[]; expandedKeys?: Array<string|number> }
 const props = withDefaults(defineProps<{
  brandName: string; brandIcon: string; username: string; currentTitle: string; activeKey: string;
  brandHome?: string; brandVersion?: string; brandVersionLabel?: string;
@@ -245,7 +244,7 @@ function decorateOptions(options:MenuOption[], owner?:string):MenuOption[]{
 const menuOptions=computed(()=>{
  const options=hasProjectRoutes.value?props.projects.map(project=>({
   key:projectItemKey(project.key),label:project.label,sidebarLabel:project.label,sidebarProject:true,
-  sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,sidebarProjectLoading:project.loading,icon:project.icon,
+  sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,sidebarProjectLoading:project.loading,icon:project.icon,sidebarSymbol:project.sidebarSymbol,sidebarSelectedSymbol:project.sidebarSelectedSymbol,
   children:decorateOptions(project.options??(project.key===activeProjectKey.value?props.options:[]),project.key)
  })):decorateOptions(props.options)
  // 侧边栏：宿主首页是搜索框下首个普通路由，独立于各项目业务首页和权限树。
@@ -579,7 +578,7 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .sidebar-footer { flex: 0 0 64px; box-sizing: border-box; height: 64px; min-height: 64px; max-height: 64px; padding: calc(var(--sidebar-content-gap) - 1px) 16px 12px; border-top: 1px solid var(--sidebar-border); }
 .app-sider.is-collapsed .sidebar-footer { padding: calc(var(--sidebar-content-gap) - 1px) 8px 12px; }
 .sidebar-collapse-button {
-  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; height: 32px; padding: 0 12px;
+  position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; height: 32px; padding: 0 12px;
   border: 0; border-radius: 8px; background: transparent; color: var(--sidebar-muted); font: 500 13px/20px var(--ff); text-align: left; cursor: pointer;
   transition: color .15s ease, background-color .15s ease, outline-color .15s ease;
 }
@@ -587,6 +586,9 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .sidebar-collapse-button:focus-visible { outline: 2px solid var(--sidebar-ring); outline-offset: -2px; }
 .sidebar-collapse-mark { display: inline-flex; align-items: center; flex: 0 0 18px; width: 18px; height: 20px; }
 .sidebar-collapse-mark :deep(.n-icon + .n-icon) { margin-left: -8px; }
+/* 侧边栏 / 组件绘制动画：固定单行标签不参与折叠居中布局，移动/透明度由原Motion控制。 */
+.sidebar-footer-label { position: absolute; inset-inline-start: 38px; white-space: nowrap; pointer-events: none; }
+.sidebar-footer-label :deep(.sidebar-footer-motion-label) { display: block; }
 .app-sider.is-collapsed .sidebar-collapse-button { justify-content: center; padding: 0; }
 :deep(.n-drawer) {
   border-right: 0;

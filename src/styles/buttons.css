@@ -1,0 +1,132 @@
+
+.n-button {
+  /* 普通按钮 / 高亮弧边按钮 / 删除按钮：原版悬浮反馈共用300ms ease进出，几何与颜色按各自分类。 */
+  box-sizing: border-box;
+  height: var(--button-height) !important;
+  min-height: var(--button-height) !important;
+  padding: 0 var(--button-padding-inline) !important;
+  font-size: var(--button-font-size) !important;
+  line-height: var(--button-line-height) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+  border-radius: var(--r-control) !important;
+  --button-press-offset: 0px;
+  transition: color var(--button-hover-duration) var(--button-hover-easing), background-color var(--button-hover-duration) var(--button-hover-easing), border-color var(--button-hover-duration) var(--button-hover-easing), box-shadow var(--button-hover-duration) var(--button-hover-easing), opacity .2s ease !important;
+}
+/* 普通按钮 / 弧边按钮 / 删除按钮：点击只保留颜色与焦点反馈，水波层和位置位移均关闭。 */
+.n-button > .n-base-wave { display: none !important; }
+.n-button > :is(.n-button__border, .n-button__state-border) { transition: border-color var(--button-hover-duration) var(--button-hover-easing) !important; }
+.n-button:not(.n-button--disabled):focus-visible { box-shadow: var(--focus-ring); }
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost) {
+  background: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.primary-quiet):not(.n-button--disabled):not(:disabled):is(:hover, :active, :focus-visible, .n-button--pressed) {
+  background: var(--accent-button-hover) !important;
+  transform: none;
+  box-shadow: none;
+}
+.n-button.n-button--primary-type.primary-quiet { background: transparent !important; box-shadow: none !important; }
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.primary-quiet):not(.n-button--disabled):not(:disabled):focus-visible { box-shadow: var(--focus-ring); }
+.n-button:not(.n-button--disabled):active { transform: none; }
+
+/* 高亮弧边按钮：固定实心 Apple 蓝；悬浮、聚焦和按下共用提亮色。 */
+.n-button.n-button--primary-type.highlight-arc-button,
+.n-dialog__action > .n-button.n-button--primary-type {
+  --n-color: var(--accent) !important;
+  --n-color-hover: var(--accent-arc-hover) !important;
+  --n-color-focus: var(--accent-arc-hover) !important;
+  --n-color-pressed: var(--accent-arc-hover) !important;
+  --n-border: 1px solid var(--accent) !important;
+  --n-border-hover: 1px solid var(--accent-arc-hover) !important;
+  --n-border-focus: 1px solid var(--accent-arc-hover) !important;
+  --n-border-pressed: 1px solid var(--accent-arc-hover) !important;
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+.n-button.n-button--primary-type.highlight-arc-button:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):hover,
+.n-dialog__action > .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):hover,
+.n-button.n-button--primary-type.highlight-arc-button:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):focus-visible,
+.n-dialog__action > .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):focus-visible {
+  background: var(--accent-arc-hover) !important;
+  color: #fff !important;
+  border-color: var(--accent-arc-hover) !important;
+}
+/* 高亮弧边按钮：键盘焦点单独可见，不被通用primary的无阴影规则覆盖。 */
+.n-button.n-button--primary-type.highlight-arc-button:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):focus-visible,
+.n-dialog__action > .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):focus-visible { box-shadow: var(--focus-ring); }
+/* 高亮弧边按钮：点击保持悬浮提亮色，不改变按钮位置。 */
+.n-button.n-button--primary-type.highlight-arc-button:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):active,
+.n-dialog__action > .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):active,
+.n-button.n-button--primary-type.highlight-arc-button:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled).n-button--pressed,
+.n-dialog__action > .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled).n-button--pressed {
+  background: var(--accent-arc-hover) !important;
+  border-color: var(--accent-arc-hover) !important;
+}
+/* 普通按钮 / 标准默认弧边按钮：共用中性ring；Dialog的ghost取消动作同样使用默认弧边。 */
+.n-button.action-button,
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { min-height:var(--button-height) !important; height:var(--button-height) !important; padding:0 var(--button-padding-inline) !important; border-radius:8px !important; border:0 !important; font-size:var(--button-font-size); font-weight:500; line-height:var(--button-line-height); letter-spacing:0; transition:color var(--button-hover-duration) var(--button-hover-easing),background-color var(--button-hover-duration) var(--button-hover-easing),box-shadow var(--button-hover-duration) var(--button-hover-easing),opacity .2s ease !important; }
+.n-button.action-button--normal,
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { --action-button-bg: var(--button-surface); --action-button-fg: var(--text-2); --action-button-border: var(--border); --action-button-bg-hover: var(--card-hover); --action-button-fg-hover: var(--text-2); --action-button-border-hover: var(--border); --n-border: 0 solid transparent !important; --n-border-hover: 0 solid transparent !important; --n-border-focus: 0 solid transparent !important; --n-border-pressed: 0 solid transparent !important; background:var(--action-button-bg) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
+.n-button.action-button--normal:not(.n-button--disabled):not(:disabled):is(:hover, :active, .n-button--pressed),
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):hover:not(.n-button--disabled) { background:var(--action-button-bg-hover) !important; color:var(--action-button-fg-hover) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
+.n-button.action-button--normal:focus-visible:not(.n-button--disabled),
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):focus-visible:not(.n-button--disabled) { background:var(--action-button-bg-hover) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 2px var(--border-strong) !important; }
+/* 标准默认弧边按钮：按下复用悬浮色，不下沉、不变深；Dialog ghost取消动作也遵循同一合同。 */
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) {
+  --n-color-pressed: var(--action-button-bg-hover) !important;
+  --n-text-color-pressed: var(--action-button-fg-hover) !important;
+  --n-border-pressed: 0 solid transparent !important;
+}
+/* 标准默认弧边按钮：灰色高亮沿300ms ease进出，常态/悬浮保持1px中性边框；键盘焦点独立。 */
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { border-radius:var(--r-control) !important; }
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { --action-button-bg-hover: var(--card-hover); --action-button-border-hover: var(--border); }
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):not(.n-button--disabled):not(:disabled):is(:hover, :active, .n-button--pressed) { background:var(--action-button-bg-hover) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
+.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):not(.n-button--disabled):not(:disabled):focus-visible { background:var(--action-button-bg-hover) !important; box-shadow:0 0 0 2px var(--border-strong) !important; }
+/* 强调按钮 / 悬浮效果：原蓝色提亮与1→2px外ring共用300ms ease进出，不叠加白色内光、不改变布局。 */
+.n-button.action-button--emphasis { --action-button-bg: var(--accent); --action-button-fg: #fff; --action-button-border: var(--accent); --action-button-bg-hover: var(--accent-button-hover); --action-button-border-hover: var(--accent-button-hover); --n-border: 0 solid transparent !important; --n-border-hover: 0 solid transparent !important; --n-border-focus: 0 solid transparent !important; --n-border-pressed: 0 solid transparent !important; background:var(--action-button-bg) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
+.n-button.n-button--primary-type.action-button--emphasis { transition: background-color var(--button-hover-duration) var(--button-hover-easing), box-shadow var(--button-hover-duration) var(--button-hover-easing), opacity .2s ease !important; }
+.n-button.n-button--primary-type.action-button--emphasis:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):not(:disabled):is(:hover, :active, :focus-visible, .n-button--pressed) { background:var(--action-button-bg-hover) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 2px var(--action-button-border-hover) !important; }
+.n-button.n-button--primary-type.action-button--emphasis:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--disabled):not(:disabled):focus-visible { box-shadow:var(--focus-ring) !important; }
+/* 按钮 / 下拉菜单按钮：点击不改变位置；颜色、焦点、真实 loading 反馈由各自分类保留。 */
+button:active:not(:disabled),
+button.n-button--pressed:not(.n-button--disabled) { transform: none !important; }
+
+/* 删除按钮：32px高、13/20文字与10px内距，与同组弧边操作共用几何；红字透明底、18px角。 */
+.n-button.delete-button {
+  --n-color: transparent !important;
+  --n-color-hover: rgba(46, 51, 56, .09) !important;
+  --n-color-focus: rgba(46, 51, 56, .09) !important;
+  --n-color-pressed: rgba(46, 51, 56, .13) !important;
+  --n-color-disabled: transparent !important;
+  --n-text-color: var(--danger) !important;
+  --n-text-color-hover: var(--danger) !important;
+  --n-text-color-focus: var(--danger) !important;
+  --n-text-color-pressed: var(--danger) !important;
+  --n-text-color-disabled: var(--danger) !important;
+  --n-border: none !important;
+  --n-border-hover: none !important;
+  --n-border-focus: none !important;
+  --n-border-pressed: none !important;
+  --n-border-disabled: none !important;
+  height: var(--button-height);
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding-inline) !important;
+  font-size: var(--button-font-size);
+  font-weight: 500;
+  line-height: var(--button-line-height);
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none;
+}
+.n-button.delete-button:not(.n-button--disabled):hover,
+.n-button.delete-button:not(.n-button--disabled):focus-visible { background: rgba(46, 51, 56, .09); }
+.n-button.delete-button:not(.n-button--disabled):focus-visible { box-shadow: var(--focus-ring); }
+.n-button.delete-button:not(.n-button--disabled):active,
+.n-button.delete-button.n-button--pressed:not(.n-button--disabled) { background: rgba(46, 51, 56, .13); }
+/* 普通按钮 / 弧边按钮：触摸设备同组统一44px命中高度。 */
+@media (pointer: coarse) {
+  .n-button { --button-height: 44px; min-width: 44px; }
+}
+

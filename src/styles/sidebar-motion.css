@@ -84,3 +84,10 @@
 
 /* 加载反馈：项目原菜单未就绪时20px点阵占据普通行，不预告匿名入口或改变图标轨道。 */
 .motion-sidebar-menu .sidebar-project-loading { display: flex; align-items: center; justify-content: center; height: 32px; color: var(--accent); }
+
+/* 侧边栏 / 卡片SVG：仅显式SF示范内盒；维持16px菜单、18px项目和原图标轨道。 */
+.sidebar-symbol{position:relative;display:block;width:16px;height:16px;flex:none;transform-origin:center;color:inherit}
+.sidebar-project-icon .sidebar-symbol{width:18px;height:18px}
+.sidebar-symbol-svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* 侧边栏 / 卡片SVG：悬停/焦点只变色；轮廓与Fill仅由真实选中状态决定。 */
+.motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .sidebar-symbol{color:var(--accent)}

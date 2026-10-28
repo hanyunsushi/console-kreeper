@@ -1,9 +1,11 @@
 ---
 title: Setup and Verification
-updated: 2026-10-21
+updated: 2026-10-28
 ---
 
 # Setup
+
+Host自身样式与五项目CSS边界由[前端接入指南](host-design-system.md)记录；独立5191示范与Host消费方源码是两个入口。
 
 The canonical local root is `/Users/hinaw/console-kreeper`. The GitHub repository is [hanyunsushi/console-kreeper](https://github.com/hanyunsushi/console-kreeper), private, with the `main` branch. Clone with `git clone https://github.com/hanyunsushi/console-kreeper.git`. The dated task location is a local compatibility symlink; scripts and new sessions should use the canonical root. Moving this local checkout does not deploy or alter OCI releases.
 
@@ -49,20 +51,17 @@ The plain `pnpm run dev` command still uses `vite.config.ts` proxies and require
 
 ## Standalone design showcase
 
-The full first-design-system showcase runs independently of the Host. Canonical button styles in `assets/styles/kreeper.css` cover solid primary buttons in both page content and teleported native Dialog actions, including the full-login entry. The split dropdown keeps its own two hit regions. Exact values and source-reference adaptations live in the [showcase contract](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md).
+The independent design-system showcase is separate from the Host. Read the [skill entry](/Users/hinaw/.codex/skills/kreeper-first-design-system/SKILL.md) and load only the affected topic. The [showcase page](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/showcase.md) owns dependency setup and scene locations; [verification](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/verification.md) owns current check methods. [Package maintenance](design-system-package.md) links the local evidence and documentation boundaries.
 
 ```sh
 node /Users/hinaw/.codex/skills/kreeper-first-design-system/scripts/preview-showcase.mjs \
-  /tmp/kreeper-showcase-deps --out /tmp/kreeper-showcase --port 5191
+  /Users/hinaw/console-kreeper/output/design-system-preview/deps \
+  --out /Users/hinaw/console-kreeper/output/design-system-preview/page --port 5191
 ```
 
-The isolated dependencies are installed from `assets/showcase-package.json`; they include React/Motion/Headless UI for messages and the date-range bridge. Open `http://127.0.0.1:5191/#controls`. Blue hover layers use the accepted 32px blur/32% white and 400ms ease; gray ordinary/default-arc/topbar triggers use 32px/12% gray with text-2. The transparent 72px source-structure specimen has a visible neutral outline and gray hover shadow. Confirmation dialogs use native Naive fade/scale motion, while success/error/notification entries share the success-message motion in one top-right stack. NEmpty and all NResult statuses use the user-provided SVG; copy `assets/illustrations` alongside styles. The original SVG is retained in `assets/reference` and only display viewBox whitespace is cropped.
+Open `http://127.0.0.1:5191/`; charts/numbers use `#charts` / `#typography`, SVG uses `#svg`. The [SVG guide](apple-svg-motion-showcase.md) also covers the standalone5192 launcher. The generator copies the canonical package; changes do not automatically propagate into an already generated page. Keep installation isolated from consumer projects.
 
-The date trigger intrinsic-width repair remains in place. Loading, empty/error copy, notification callbacks and native confirmation semantics remain separate. This updates reusable assets and the local preview; deployed applications do not change automatically. See [Project Authority](../../agent.md) for verification and [overlays](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/overlays.md) for feedback/placeholder integration. Current evidence is under `output/design-six-fixes/`.
-
-Feedback surfaces use the topbar's `--topbar-surface` gradient and `--topbar-backdrop-filter` for success messages, error messages and notifications only. Ordinary Modal and native confirmation Dialog surfaces retain their prior appearance. The canonical CSS, pattern and overlay specification are synchronized; localhost preview 5191 is the verification target. This is not a production deployment.
-
-The complete design showcase uses the white-background Kreeper logo from the desktop for its shell, public header, auth specimen and footer. The preview generator copies the PNG into the generated public assets. Application shells still receive their logo through the existing `brandIcon` prop; this showcase default does not replace business logos.
+Current design values belong to their topic pages, including [table](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/content.md), [sidebar](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/sidebar.md), [branding](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/branding.md) and [Apple/AntV/ECharts](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/apple-antv-echarts-preview.md). Do not append previous task receipts or superseded candidates to these setup steps. No consumer integration or production rollout is required for this package cleanup.
 
 ## Evidence boundary
 

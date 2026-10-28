@@ -39,7 +39,7 @@
       :style="panelStyle"
       aria-hidden="true"
     />
-    <Transition name="topbar-menu" :duration="{ enter: 400, leave: 0 }" @after-leave="resetPanelPosition">
+    <Transition name="topbar-menu" :duration="{ enter: 300, leave: 0 }" @after-leave="resetPanelPosition">
       <div
         v-if="props.open"
         ref="panelRef"

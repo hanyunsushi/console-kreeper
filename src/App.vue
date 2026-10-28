@@ -40,14 +40,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { NConfigProvider, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
-import type { GlobalThemeOverrides, MenuOption } from 'naive-ui'
+import type { MenuOption } from 'naive-ui'
 import { useRoute, useRouter } from 'vue-router'
-import NavigationIcon from '@/components/NavigationIcon.vue'
+import { themeOverrides } from '@/utils/theme'
 import KreeperShell from '@/components/KreeperShell.vue'
 import PageScrollbar from '@/components/PageScrollbar.vue'
-import { childPathFromRoute, pageFor, pageKeyFromRoute, projectFor, projects } from '@/apps/projects'
+import { childPathFromRoute, pageFor, pageKeyFromRoute, projectFor, projects, sidebarSymbolsForProject } from '@/apps/projects'
 import ProjectVersion from '@/components/ProjectVersion.vue'
 import appMetadata from '../package.json'
 import { brandVersion, mergeProjectVersion, restoreProjectVersion, saveProjectVersion, type ProjectVersionSnapshot } from '@/apps/version'
@@ -57,10 +57,10 @@ import { navigationForHost, navigationTitle, publicNavigation, sidebarMenuOption
 import { navigationStorage, restoreNavigationSnapshot, saveNavigationSnapshot } from '@/apps/navigation-snapshot'
 
 const route = useRoute()
-// 品牌标识：逐字节使用第一设计系统的kreeper-logo-white.png；平台图标也从同一原图派生。
+// 品牌标识：逐字节使用第一设计系统的kreeper-logo-white.png；Web App图标也从同一原图派生，标签页使用圆形K。
 const brandIcon = `${import.meta.env.BASE_URL}kreeper-logo.png`
 const router = useRouter()
-const consoleHomeOption: MenuOption = { key: '/', label: '控制台首页', icon: () => h(NavigationIcon, { name: 'home' }) }
+const consoleHomeOption: MenuOption = { key: '/', label: '控制台首页', sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' }
 const sessions = ref<Partial<Record<ProjectKey, ConsoleSession>>>({})
 const sidebarStorage = navigationStorage()
 // 侧边栏：刷新同步恢复原应用上次确认的菜单；真正身份仍由本次子应用独立核验。
@@ -92,7 +92,7 @@ function menuOptions(key: ProjectKey): MenuOption[] {
   const homePath = projectFor(key).defaultPath
   const decorate = (items: MenuOption[]): MenuOption[] => items.map(item => ({
     ...item,
-    ...(item.key === homePath ? { icon: () => h(NavigationIcon, { name: 'home' }) } : {}),
+    ...(item.key === homePath ? { sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' } : {}),
     ...(item.children ? { children: decorate(item.children) } : {}),
   }))
   return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated ?? false))
@@ -106,6 +106,7 @@ const shellProjects = computed(() => projects.map(item => ({
   label: item.label,
   caption: item.caption,
   icon: item.icon,
+  ...sidebarSymbolsForProject(item.key),
   options: menuOptions(item.key),
   expandedKeys: expandedMenuKeys(menuOptions(item.key)),
 })))
@@ -195,21 +196,4 @@ function handleTopbarAction(key: string) {
   window.dispatchEvent(new CustomEvent('console-topbar-action', { detail: { project: project.value.key, key, path: childPathFromRoute(project.value.key, route.fullPath) } }))
 }
 
-const themeOverrides: GlobalThemeOverrides = {
-  common: {
-    primaryColor: '#007aff',
-    primaryColorHover: '#298fff',
-    primaryColorPressed: '#002b55',
-    primaryColorSuppl: '#007aff',
-    infoColor: '#007aff',
-    successColor: '#34c759',
-    warningColor: '#ff9500',
-    errorColor: '#ff3b30',
-    borderRadius: '18px',
-    borderColor: '#d5dbdb',
-    textColorBase: '#16191f',
-    fontFamily: 'var(--ff-body)',
-  },
-  Alert: { border: 'none', borderInfo: 'none', borderSuccess: 'none', borderWarning: 'none', borderError: 'none' },
-}
 </script>

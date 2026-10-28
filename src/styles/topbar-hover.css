@@ -1,43 +1,18 @@
-/* 顶栏 / 悬浮下拉按钮：灰色内光与设计系统触发器同款，文字和边框不随hover加深。 */
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger) {
-  position: relative;
-  --neutral-hover-rest: inset 0 0 rgb(0 7 7 / .12);
-  --neutral-hover-fill: inset 0 0 32px rgb(0 7 7 / .12);
+/* 顶栏 / 普通按钮：原版中性背景高亮，300ms进出；仅作用于Host自己的顶栏控件。 */
+.layout-header .header-right > :is(.console-topbar-action, .topbar-hover-menu) .n-button.topbar-language-reference-trigger,
+.layout-header .console-topbar-action {
+  transition: background-color var(--button-hover-duration) var(--button-hover-easing), border-color var(--button-hover-duration) var(--button-hover-easing), color var(--button-hover-duration) var(--button-hover-easing) !important;
 }
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(.console-topbar-action-primary),
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(.console-topbar-action-primary):is(:hover, :focus, :active) {
-  background: var(--topbar-background) !important;
-  color: var(--text-2) !important;
+.layout-header .console-topbar-action:not(.console-topbar-action-primary):not(:disabled):is(:hover, :focus-visible, :active) {
+  background: var(--card-hover);
+  color: var(--text-2);
 }
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger)::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: var(--neutral-hover-rest);
-  transition: box-shadow .4s ease;
-}
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger):not(:disabled):not(.n-button--disabled):hover::after {
-  box-shadow: var(--neutral-hover-fill);
-}
-:root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger) > :is(.n-button__content, .console-topbar-action-label, .n-icon) {
-  position: relative;
-  z-index: 3;
-}
-/* 强调按钮：固定Apple蓝底与白字，hover仅改变32%白色内光，进出均400ms。 */
-:root .console-topbar-action.console-topbar-action-primary,
-:root .console-topbar-action.console-topbar-action-primary:is(:hover, :focus, :active) {
-  border-color: var(--accent);
-  background: var(--accent) !important;
-  color: #fff !important;
-  --neutral-hover-rest: inset 0 0 #ffffff26;
-  --neutral-hover-fill: inset 0 0 32px rgb(255 255 255 / .32);
-}
-:root .console-topbar-action.console-topbar-action-primary:not(:disabled):is(:active, :focus-visible)::after {
-  box-shadow: var(--neutral-hover-fill);
+/* 强调按钮：复用Apple基色提亮，不叠加白色或灰色内光。 */
+.layout-header .console-topbar-action-primary:not(:disabled):is(:hover, :focus-visible, :active) {
+  border-color: var(--accent-button-hover);
+  background: var(--accent-button-hover);
+  color: white;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root :is(.console-topbar-action, .n-button.topbar-language-reference-trigger)::after { transition: none; }
+  .layout-header .console-topbar-action { transition: none !important; }
 }

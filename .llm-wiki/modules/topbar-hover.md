@@ -1,19 +1,17 @@
 ---
 title: Host Topbar Hover
-updated: 2026-10-22
+updated: 2026-10-28
 ---
 
 # Ownership
 
-`src/styles/topbar-hover.css` is imported by the Host's existing `src/styles/kreeper.css`. It updates only Host topbar action and shared topbar trigger hover layers; routing, authentication, menus, geometry and application content are unchanged.
+`src/styles/topbar-hover.css` is imported by `src/main.ts` after the design-system entry and Host adapters. Neutral actions use the original gray background highlight; primary actions brighten the Apple base color. Both directions follow the canonical button duration/easing, with independent keyboard outlines and disabled/loading states. The former inset-shadow pseudo layer is removed. Geometry, menus, actions, identity and the original application-topbar mount remain owned by `KreeperShell.vue` and its application context.
 
-Neutral triggers retain `--text-2`, the existing border and transparent/glass background. Their full-edge `::after` layer changes from a zero-blur inset shadow to `inset 0 0 32px rgb(0 7 7 / .12)`. Primary actions keep Apple blue and white text, with the same structure using 32% white. Both directions use 400ms ease. The overlay is pointer-transparent, extends to inset -1px and inherits the button radius; labels and functional icons remain above it. Disabled buttons do not activate the layer and reduced-motion disables its transition. Existing keyboard focus outlines remain independent.
+`postcss.config.mjs` scopes every Host stylesheet to exclude all five application surfaces, including their topbar/portal wrappers. Child-provided controls keep their native component CSS. Functional Host SVGs use `SfIcon`; hover changes color and real selection/open state changes to a genuine Fill variant. Directional chevrons retain their existing CSS geometry.
 
-# Verification And Release
+# Verification
 
-`tests/topbar-hover.test.mjs` guards the shared animation parameters, text color, full-edge overlay and absence of geometry changes. Production artifacts can be derived from the verified active release with only this reviewed stylesheet patch and rebuilt QingZhou/Sub2API microfrontends; unrelated dirty Host code must not be bundled implicitly. The release manifest records the retained Host source separately from `sources.host.stylePatch` provenance.
-
-The design showcase's white-background Logo is its own asset. Host and child application branding continue to use their existing configurations. Runtime and rollback evidence belongs to the [Project Authority](../../agent.md); installation and immutable asset verification follow [Releases](../guides/releases.md).
+`tests/topbar-hover.test.mjs` guards original-color feedback and absence of an inner-light layer. `tests/style-boundary.test.mjs` covers the five application exclusions. Current source/browser evidence and local-versus-production boundaries belong to [Host design adoption](../guides/host-design-system.md) and [Project Authority](../../agent.md).
 
 ## See Also
 

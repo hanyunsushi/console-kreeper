@@ -39,7 +39,7 @@ html.console-brand-fonts-pending .sidebar-brand-region :is(.brand-copy, .sidebar
   color: var(--text-2);
   font: 500 13px/20px var(--ff-body);
   cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color var(--button-hover-duration) var(--button-hover-easing), border-color var(--button-hover-duration) var(--button-hover-easing), color var(--button-hover-duration) var(--button-hover-easing);
 }
 
 .console-topbar-action:hover,
@@ -51,7 +51,7 @@ html.console-brand-fonts-pending .sidebar-brand-region :is(.brand-copy, .sidebar
 .console-topbar-action-primary:focus-visible { background: var(--accent-button-hover); color: white; }
 /* 加载反馈：保留标签占位，复用设计系统默认16px点阵。 */
 .console-topbar-action-label.is-loading { visibility: hidden; }
-.console-topbar-action[aria-busy="true"] > .n-icon { visibility: hidden; }
+.console-topbar-action[aria-busy="true"] > :is(.n-icon, svg) { visibility: hidden; }
 .console-topbar-action-loading { --loader-size: 16px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
 /* 普通按钮 / 强调按钮：触摸指针遵守44px命中高度，顶栏仍为64px。 */

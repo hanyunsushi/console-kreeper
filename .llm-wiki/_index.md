@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [Console自身前端设计系统](guides/host-design-system.md) - Host样式、首页与侧栏图形、品牌资源及五项目隔离。
+
 - [Setup and Verification](guides/setup.md) - Local commands and current validation scope.
 - [Console OIDC Setup](guides/console-oidc.md) - Authentik registration and backend/gateway compatibility.
 - [Immutable Console Releases](guides/releases.md) - Artifact provenance, installation, atomic activation, rollback and gateway boundaries.

@@ -1,0 +1,109 @@
+:root {
+  /* 全局层级：页面白底、一级模块 250、悬浮/路由轨道 240。 */
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --bg-subtle: #f0f0f0;
+  --card: #fafafa;
+  --card-hover: #f0f0f0;
+  --border: oklch(92% 0 0);
+  --border-strong: oklch(87% 0 0);
+  --text: oklch(21% 0 0);
+  --text-2: oklch(37% 0 0);
+  --text-3: oklch(55.6% 0 0);
+  --accent: #0088ff;
+  --accent-hover: #0088ff;
+  --accent-arc-hover: var(--accent-button-hover);
+  --accent-button-hover: color-mix(in srgb, var(--accent) 84%, white);
+  --accent-strong: #0088ff;
+  --accent-soft: #d9edff;
+  --accent-subtle: #ebf5ff;
+  --selection-bg: rgba(0, 136, 255, .2);
+  /* 区分-状态牌：对应apple-system-colors.json浅色原色；15%同色柔和底，前景不加深。 */
+  --danger: #ff383c;
+  --danger-soft: #ffe1e2;
+  --danger-text: #ff383c;
+  --warn: #ff8d28;
+  --warn-soft: #ffeedf;
+  --warn-text: #ff8d28;
+  --info: #0088ff;
+  --info-soft: #d9edff;
+  --info-text: #0088ff;
+  --success: #34c759;
+  --success-soft: #e1f7e6;
+  --success-text: #34c759;
+  --inactive: #8e8e93;
+  --inactive-soft: #eeeeef;
+  --inactive-text: #8e8e93;
+  /* 区分-状态牌：status-encoded charts/meters share Apple status colors. */
+  --chart-success: var(--success);
+  --chart-warning: var(--warn);
+  --chart-error: var(--danger);
+  --chart-inactive: var(--inactive);
+  --shadow: 0 2px 8px rgba(0, 7, 7, .12);
+  /* 展示卡片 / 悬浮效果：复用原中性阴影，不与浮层阴影合并。 */
+  --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 4px rgba(0, 7, 7, .12);
+  --shadow-flyout: 0 4px 16px rgba(0, 7, 7, .16);
+  /* Apple-style page rail: the visible thumb is centered inside a stable 16px slot. */
+  --scrollbar-track-width: 16px;
+  --scrollbar-thumb-width: 8px;
+  /* 顶栏 / 玻璃文件夹卡片：顶栏复用文件夹前盖的浅色玻璃材质；控件保留独立的透明命中面。 */
+  --glass-folder-tint: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .5) 42%, rgba(252, 252, 252, .93) 100%);
+  --glass-folder-backdrop-filter: blur(22px) saturate(1.5);
+  --topbar-background: rgba(255, 255, 255, .16);
+  --topbar-surface: var(--glass-folder-tint);
+  --topbar-scrim-background: var(--glass-folder-tint);
+  --topbar-scrim-background-fallback: rgba(252, 252, 252, .93);
+  --topbar-backdrop-filter: var(--glass-folder-backdrop-filter);
+  --topbar-divider: rgba(0, 0, 0, .12);
+  --app-header-height: 64px;
+  /* 普通按钮 / 弧边按钮：各语义变体共用同组尺寸与文字基线。 */
+  --button-surface: #ffffff;
+  --button-height: 32px;
+  --button-hover-duration: .3s;
+  --button-hover-easing: ease;
+  --button-font-size: 13px;
+  --button-line-height: 20px;
+  --button-padding-inline: 10px;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+  /* 输入框焦点只使用清晰的内边框，不再叠加扩散光晕。 */
+  --focus-ring-soft: none;
+  --ease-standard: cubic-bezier(.2, .75, .2, 1);
+  --ease-emphasized: cubic-bezier(.16, 1, .3, 1);
+  /* 全局圆角：所有非圆形界面表面统一 18px。 */
+  --r: 18px;
+  --r-sm: 18px;
+  --r-control: 18px;
+  --r-overlay: 18px;
+  --r-logo: 18px;
+  --r-pill: 18px;
+  /* Active typography roles. Numeric content keeps the mono/tabular rule. */
+  --ff-heading: "Fraunces", "Source Han Serif SC", serif;
+  --ff-body: "Inter", "Resource Han Rounded CN", sans-serif;
+  --ff: var(--ff-body);
+  --ff-mono: "Courier Prime", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-body: 14px;
+  --line-height-body: 20px;
+  --font-size-heading-xl: 28px;
+  --line-height-heading-xl: 36px;
+  --font-size-heading-l: 24px;
+  --line-height-heading-l: 30px;
+  --font-size-heading-m: 20px;
+  --line-height-heading-m: 24px;
+  --font-size-heading-s: 16px;
+  --line-height-heading-s: 20px;
+  --font-size-label: 12px;
+  --line-height-label: 16px;
+  --chart-1: #688ae8;
+  --chart-2: #c33d69;
+  --chart-3: #2ea597;
+  --chart-4: #8456ce;
+  --chart-5: #e07941;
+  --chart-6: #3759ce;
+  --chart-7: #962249;
+  --chart-8: #096f64;
+  --chart-info: #3184c2;
+  --chart-neutral: #8c8c94;
+  --chart-grid: #dedee3;
+}
+

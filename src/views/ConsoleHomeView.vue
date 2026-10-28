@@ -7,7 +7,7 @@
     <h1 id="console-home-title" data-shift5-block data-shift5-title>Kreeper Console</h1>
     <p class="console-home-intro" data-shift5-block data-shift5-title>选择项目，开始使用。</p>
     <div class="console-home-projects">
-      <!-- 可跳转展示卡片：页面中的一级浅灰模块，沿用真实项目入口与图标。 -->
+      <!-- 可跳转展示卡片：页面中的一级浅灰模块，与侧栏共用项目图形选型。 -->
       <RouterLink v-for="project in projects" :key="project.key" :to="project.defaultPath" class="console-home-project" data-shift5-block>
         <!-- 卡片SVG：常态中性，悬浮/键盘焦点与侧栏使用同一高亮色。 -->
         <span class="console-home-project-icon" aria-hidden="true"><component :is="project.icon" /></span>
@@ -47,24 +47,24 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* 展示信息模块：页面白底、透明布局，标题使用既有页面刻度与品牌字体。 */
-.console-home { min-width: 0; }
+.console-home { min-width: 0; container: console-home / inline-size; }
 .console-home h1 { margin: 0 0 5px; font: 650 24px/30px var(--ff-heading); }
 .console-home-intro { margin: 0 0 20px; color: var(--text-2); font: 400 14px/20px var(--ff-body); }
 .console-home-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 /* 可跳转展示卡片 / 悬浮效果：窄横卡保留一级250浅灰及原阴影，图标/两行说明/箭头共用一行。 */
-.console-home-project { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-content: center; align-items: center; min-width: 0; min-height: 84px; padding: 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--text); text-decoration: none; overflow-wrap: anywhere; box-shadow: none; transition: box-shadow 250ms ease; }
-.console-home-project:hover, .console-home-project:focus-visible { background: var(--card); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.08); }
+.console-home-project { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-content: center; align-items: center; min-width: 0; min-height: 84px; padding: 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--text); text-decoration: none; overflow-wrap: anywhere; box-shadow: none; transition: box-shadow var(--button-hover-duration) var(--button-hover-easing); }
+.console-home-project:hover, .console-home-project:focus-visible { background: var(--card); color: var(--text); box-shadow: var(--shadow-card-hover); }
 .console-home-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .console-home-project:active { background: var(--card); }
 .console-home-project h2 { grid-column: 2; margin: 0; font: 500 16px/20px var(--ff-heading); }
 .console-home-project p { grid-column: 2; margin: 0; color: var(--text-2); font: 400 12px/16px var(--ff-body); }
-.console-home-project-open { grid-column: 3; grid-row: 1 / 3; color: var(--text-2); font: 400 12px/16px var(--ff-body); white-space: nowrap; transition: color 200ms ease; }
+.console-home-project-open { grid-column: 3; grid-row: 1 / 3; color: var(--text-2); font: 400 12px/16px var(--ff-body); white-space: nowrap; transition: color var(--button-hover-duration) var(--button-hover-easing); }
 .console-home-project:hover .console-home-project-open, .console-home-project:focus-visible .console-home-project-open { color: var(--accent); }
 /* 卡片SVG：中性前景、透明背景，直接使用已有图标渲染函数。 */
-.console-home-project-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 24px; height: 24px; color: var(--text-2); font-size: 24px; transition: color 200ms ease; }
+.console-home-project-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 24px; height: 24px; color: var(--text-2); font-size: 24px; transition: color var(--button-hover-duration) var(--button-hover-easing); }
 .console-home-project:hover .console-home-project-icon, .console-home-project:focus-visible .console-home-project-icon { color: var(--accent); }
 @media (max-width: 768px) { .console-home h1 { font-size: 20px; line-height: 24px; } }
-@media (max-width: 1100px) { .console-home-projects { grid-template-columns: 1fr; } }
+@container console-home (max-width: 640px) { .console-home-projects { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .console-home-projects { gap: 10px; } .console-home-project { padding: 14px; } }
 /* 悬浮效果 / 组件绘制动画：低动态直接到有效终态，不以整体禁用影响其他应用。 */
 @media (prefers-reduced-motion: reduce) { .console-home-project, .console-home-project-open, .console-home-project-icon { transition: none; } }

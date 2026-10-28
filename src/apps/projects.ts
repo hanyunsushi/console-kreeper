@@ -1,10 +1,19 @@
 import { h } from 'vue'
-import { TrendingUpOutline } from '@vicons/ionicons5'
+import SfIcon from '@/components/SfIcon.vue'
 import NavigationIcon from '@/components/NavigationIcon.vue'
-import type { ConsolePage, ConsoleProject } from '@/contracts/microfrontend'
+import { interfaceSymbols, type InterfaceSymbolName } from '@/utils/interface-symbols'
+import type { ConsolePage, ConsoleProject, ProjectKey } from '@/contracts/microfrontend'
 
-function icon(name: 'shield' | 'ai' | 'marketing' | 'authentik') {
-  return () => h(NavigationIcon, { name })
+// 多项目路由导航 / 卡片SVG：侧栏与首页共用选型；默认轮廓，真实展开才Fill。
+const projectSymbolRoles = { openstock: 'overview', kreeproxy: 'proxy', kreepai: 'ai', marketing: 'marketing' } as const satisfies Partial<Record<ProjectKey, InterfaceSymbolName>>
+function icon(key: keyof typeof projectSymbolRoles) {
+  return () => h(SfIcon, { name: projectSymbolRoles[key], size: 24 })
+}
+export function sidebarSymbolsForProject(key: ProjectKey) {
+  // 品牌标识：Authentik仍使用官方品牌，不以功能图形替代。
+  if (key === 'authentik') return {}
+  const pair = interfaceSymbols[projectSymbolRoles[key]]
+  return { sidebarSymbol: pair.name, sidebarSelectedSymbol: pair.filledName }
 }
 
 const kreeproxyPages: Record<string, ConsolePage> = {
@@ -30,7 +39,7 @@ export const projects: ConsoleProject[] = [
   {
     key: 'openstock', label: 'OpenStock', caption: '股票与个人资产', defaultPath: '/openstock/dashboard',
     // 多项目路由导航：只注册入口，业务菜单由 OpenStock 真实会话发布。
-    icon: () => h(TrendingUpOutline), pages: {
+    icon: icon('openstock'), pages: {
       dashboard: { title: '市场', description: 'OpenStock 行情与市场研究。' },
       watchlist: { title: '自选股', description: '个人关注列表、新闻与提醒。' },
       portfolio: { title: '我的资产', description: '个人 Binance 只读现货资产。' },
@@ -38,11 +47,11 @@ export const projects: ConsoleProject[] = [
     }, options: [],
   },
   {
-    key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon('shield'), pages: kreeproxyPages,
+    key: 'kreeproxy', label: 'Kreeproxy', caption: '青舟控制台', defaultPath: '/kreeproxy/', icon: icon('kreeproxy'), pages: kreeproxyPages,
     options: [],
   },
   {
-    key: 'kreepai', label: 'Kreepai', caption: 'AI API Gateway', defaultPath: '/kreepai/home', icon: icon('ai'), pages: kreepaiPages,
+    key: 'kreepai', label: 'Kreepai', caption: 'AI API Gateway', defaultPath: '/kreepai/home', icon: icon('kreepai'), pages: kreepaiPages,
     options: [],
   },
   {
@@ -55,7 +64,7 @@ export const projects: ConsoleProject[] = [
     }, options: [],
   },
   {
-    key: 'authentik', label: 'Authentik', caption: '身份与访问管理', defaultPath: '/authentik/', icon: icon('authentik'),
+    key: 'authentik', label: 'Authentik', caption: '身份与访问管理', defaultPath: '/authentik/', icon: () => h(NavigationIcon, { name: 'authentik' }),
     pages: {
       '': { title: 'Authentik', description: '身份、应用与访问权限。' },
       'if/admin/administration/overview': { title: '总览', description: 'Authentik 管理界面。' },

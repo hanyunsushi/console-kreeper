@@ -153,3 +153,8 @@ The ordinary radio control/indicator CSS is adapted from [HeroUI](https://github
 
 
 Console 首页的 `src/utils/shift5.ts` 复用第一设计系统当前 Shift5 源码及原时序；仅增加显式 `data-shift5-block` / `data-shift5-title` 的正文/标题选择，字体/加载门控继续复用本项目既有 page-loading。现有青舟派生代码许可不变。
+
+
+## Console设计系统接入（2026-10-28）
+
+Host功能图标采用canonical的SfIcon/SidebarSymbol与按需SF轮廓，项目导航采用语义匹配图形，Authentik品牌与子应用业务图标保留原资源。原轮廓的来源、固定提交和SHA见`src/reference/svg/sf-symbols.json`，MIT包装与Apple图形许可分别保留于`src/reference/svg/THIRD_PARTY_NOTICES.md`；包装许可不授予Apple图形跨平台分发权。代码/字体继续沿用各自既有许可。网页favicon使用Kreeper自有圆形K，网站品牌保留白底主Logo。

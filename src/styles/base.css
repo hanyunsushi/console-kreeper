@@ -1,0 +1,113 @@
+
+/* Shift5 page lifecycle: this gate only covers route/page content. Component
+   transitions remain owned by their local view styles. */
+.qz-shift5-route-transition {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  background: var(--bg) !important;
+  opacity: 1;
+  pointer-events: none !important;
+}
+.qz-shift5-route-transition.is-content {
+  inset: auto !important;
+}
+.qz-shift5-route-transition-pending .qz-shift5-page-shell > *:not(.qz-shift5-route-transition),
+.qz-shift5-route-transition-pending .route-page-shell > *:not(.qz-shift5-route-transition) {
+  visibility: hidden !important;
+}
+.route-page-shell { position: relative; }
+.qz-shift5-enter-pending { visibility: hidden !important; }
+.qz-shift5-page-shell {
+  display: contents;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 加载反馈 / 组件绘制动画：减少运动只跳过切屏，不提前揭示未准备好的内容。 */
+  .qz-shift5-route-transition { display: none !important; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow-x: hidden; }
+/* 页面滚动条：桌面保留唯一16px自绘轨道，页面仍使用原生滚动。 */
+body {
+  padding-right: var(--scrollbar-track-width);
+  scrollbar-width: none;
+}
+/* The document scrolling element can be html in Firefox/WebKit; hide its
+   platform scrollbar too so PageScrollbar is the only page-level chrome. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body::-webkit-scrollbar { display: none; }
+/* 页面滚动条：手机交给平台原生滚动，不绘制或预留任何滚动条槽位。 */
+@media (max-width: 768px) {
+  html, body { scrollbar-width: none; }
+  body { padding-right: 0; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+}
+/* 页面滚动条：移动端覆盖 Naive UI 弹层锁滚动时可能写入的右侧补偿，避免轨道消失后仍保留留白。 */
+@media (max-width: 768px) {
+  html, body { scrollbar-gutter: auto !important; }
+  body { padding-right: 0 !important; }
+}
+/* 填写框文本光标：与所有焦点线条统一使用 Apple 系统蓝。 */
+input, textarea { caret-color: var(--accent); }
+body {
+  font-family: var(--ff);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ff-heading);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+h1 { font-size: var(--font-size-heading-xl); line-height: var(--line-height-heading-xl); }
+h2 { font-size: var(--font-size-heading-l); line-height: var(--line-height-heading-l); }
+h3 { font-size: var(--font-size-heading-m); line-height: var(--line-height-heading-m); }
+h4, h5, h6 { font-size: var(--font-size-heading-s); line-height: var(--line-height-heading-s); }
+:where(.numeric, .mono, .tabular-nums) {
+  font-family: var(--ff-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+/* 项目超链接：可导航文字常态Apple蓝，悬浮/键盘聚焦保持同色并显示下划线。 */
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* 项目超链接：组件化 router-link / tag="a" 也复用同一 Apple 蓝。 */
+/* 项目超链接：常态蓝色，悬浮/键盘聚焦显示下划线；真实导航保留href。 */
+.project-link { color: var(--accent) !important; text-decoration: none; text-underline-offset: 3px; }
+.project-link:hover, .project-link:focus-visible { color: var(--accent) !important; text-decoration: underline; }
+.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button, input, textarea, select { font-family: inherit; }
+/* 文本选择：固定 Apple 系统蓝的半透明高亮，避免不同操作系统的原生色差。 */
+::selection { background: var(--selection-bg); color: inherit; }
+::-moz-selection { background: var(--selection-bg); color: inherit; }
+
+/* Cloudscape adaptation for the existing Naive UI component system. */
+.n-card {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s var(--ease-standard), box-shadow .18s var(--ease-standard);
+}
+.n-card > .n-card-header { padding: 16px 18px 12px; }
+.n-card > .n-card__content { padding: 14px 18px 18px; }
+.n-card.n-card--content-segmented > .n-card__content { border-top-color: var(--border); }
+.n-card > .n-card-header .n-card-header__main { font-weight: 650; letter-spacing: 0; }
+
+/* 一级模块：容器与页面背景直接分层，不再绘制外框线。 */
+:where(.n-card, .n-data-table, .resource-metric, .stat-card, .list-card,
+  .sub-stat, .onboarding-strip, .heatmap-card, .sec,
+  [class*="-card"], [class*="-panel"], [class*="-wrap"]):not(.n-button):not(.n-input):not(.n-input-number):not(.n-base-selection):not(.topbar-hover-menu-panel):not(:where(.kf-feedback-panel)) {
+  border: 0 !important;
+}

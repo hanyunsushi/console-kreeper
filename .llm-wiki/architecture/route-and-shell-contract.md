@@ -111,7 +111,8 @@ AI and marketing enforce the same boundary in their own build adapters. Overlay 
 
 ## Browser and installed Web App identity
 
-`index.html` declares the actual Console branding independently of the active child:16/32px PNG favicons,180px Apple Touch Icon and `site-manifest.json`, plus the standalone Apple/mobile app metadata. `public/kreeper-logo.png` is a byte-identical copy of the design system's `assets/illustrations/kreeper-logo-white.png` (SHA-256 `d19ce688970d30b9cd5052f015ac6cfe370933be81a10fac28be58f887a91408`). All platform icons derive from that same white artwork; platform rounding remains platform-owned. `favicon.ico` supplies the conventional fallback. The former rounded off-white image came from the website repository's `public/site-logo.png`, not the current design-system specimen. Old immutable releases retain their original files for already-open pages.
+`index.html` uses the canonical circular K SVG favicon, independently of the active child. The website sidebar retains the canonical white-background blue-dot K PNG; Apple Touch and installed-Web-App PNGs derive from it. Existing 16/32px PNG and ICO files are no longer the HTML favicon entry. Current source/resource ownership is in [Host design adoption](../guides/host-design-system.md); old immutable releases retain their own files.
+
 
 Vite pins HTML icon/manifest URLs under the selected release. Manifest icon sources are relative to that immutable manifest; `id`, `start_url` and `scope` remain `/`, so installation always opens Console home and app identity does not change with an artifact version or selected project. This is icon/standalone metadata, not an offline/service-worker implementation. Future changes to the original Logo must regenerate all derived icon sizes together. OS-managed icons for an already installed Apple Web App may retain the installation-time image; fresh document/icon responses do not prove an existing Home Screen installation has refreshed.
 
@@ -120,7 +121,7 @@ Vite pins HTML icon/manifest URLs under the selected release. Manifest icon sour
 
 ConsoleHomeView uses the canonical Shift5 content reveal for Host-owned content, on first visit and every remount after returning from a project. An initial component gate hands off synchronously to the existing route-page-shell, so no completed home frame flashes before revealing. The Host's existing page-loading tracker and canonical font/media readiness run before the original189ms content overlay and1008ms block/text timings. Explicit data-shift5-block markers keep title, description and each project card as separate blocks; the grid remains layout only. Header/sidebar stay mounted and outside this scope. There are no home business requests or artificial loading rows.
 
-The copied utility keeps the canonical curves/delays; only marked-block/title selection is a Host adapter extension. Component beforeUnmount resets/cancels its overlay, animations and owned load token, preventing a fast navigation from leaving an invisible route shell. Reduced motion skips Shift5 reveal and keeps usable final content; inherited CSS may settle at its existing0.01ms duration. Card shadow enters/leaves over250ms ease while background/position/dimensions remain fixed; project-open copy color transitions over200ms. Existing keyboard outline and responsive grid are retained. No global motion suppression, child application animation override or new design category is introduced.
+The copied utility keeps the canonical curves/delays; only marked-block/title selection is a Host adapter extension. Component beforeUnmount resets/cancels its overlay, animations and owned load token, preventing a fast navigation from leaving an invisible route shell. Reduced motion skips Shift5 reveal and keeps usable final content; inherited CSS may settle at its existing0.01ms duration. Card shadow and project-open copy use the current canonical300ms ease while background/position/dimensions remain fixed. Existing keyboard outline and responsive grid are retained. No global motion suppression, child application animation override or new design category is introduced.
 
 ## Compact project entry cards
 
@@ -167,6 +168,8 @@ The gateway strips `/api/marketing` and preserves Host to the independent backen
 ## Shared feedback and disabled onboarding
 
 The AI app no longer starts Driver or exposes replay from AppHeader. Existing data-console-route/data-tour attributes remain harmless compatibility hooks, not an enabled tour. Shared feedback lives in each child application and canonical assets; Host retains topbar/menu/lifecycle ownership. Headless modal Portals carry child scopeClass and nonmodal messages stay in the child overlay target. Preloaded settings-section changes do not remount or replay entrance animation; the first actual page entry still uses the original route lifecycle.
+
+Native and embedded frontends are separate releases. The [modal audit](../guides/modal-motion-audit.md) confirms that current Console retains an older AI modal implementation than the independent AI application; the differing Motion pose originates in child code. It also records the then-existing Host CSS exclusion gap for marketing, OpenStock and Authentik. Current local Host source excludes all five surfaces through every Host stylesheet; see [Host design adoption](../guides/host-design-system.md). This is not a claim that the production stylesheet was replaced.
 
 ## Stable Shell brand font loading
 

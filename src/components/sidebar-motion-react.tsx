@@ -1,8 +1,11 @@
 // 侧边栏 / 组件绘制动画：运行用户附件的React Motion实现；Vue只传入菜单数据/路由事件。
 import React, { Children, cloneElement, forwardRef, isValidElement, createContext, useContext, useId, useState, useRef, useLayoutEffect, useImperativeHandle, type HTMLAttributes, type ReactNode, type ReactElement, type MouseEvent, type Ref } from 'react'
 import { motion, AnimatePresence, MotionContext, useReducedMotion, type HTMLMotionProps, type Variants } from 'framer-motion'
+import { createPortal } from 'react-dom'
 import { render as renderVue, h, type VNodeChild } from 'vue'
 import type { MenuOption } from 'naive-ui'
+import { SidebarSymbol } from './SidebarSymbol'
+import type { SvgSymbolName } from '../utils/svg-symbols'
 import { SPRING_LAYOUT, SUBMENU_VARIANTS, SUBMENU_ITEM_VARIANTS, RAIL_TRANSITION, RAIL_CONTENT_VARIANTS, RAIL_STAGGER_VARIANTS, RAIL_LABEL_VARIANTS } from '../utils/sidebar-motion'
 const cn=(...v:unknown[])=>v.filter(Boolean).join(' ')
 // 侧边栏 / 组件绘制动画：入场终值释放filter层，避免共享背景跨行时遮住相邻行文字。
@@ -163,7 +166,7 @@ function RailLabel({item,collapsed,reduce,projectChild}:{item:MenuOption;collaps
 const ExistingRail=forwardRef<HTMLElement,{target:HTMLElement;children?:ReactNode}>(function ExistingRail({target,children},ref){useImperativeHandle(ref,()=>target,[target]);return <>{children}</>})
 const MotionRail=motion.create(ExistingRail)
 const MotionScroll=motion.create(ExistingRail)
-export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value?:string|number;projectKey?:string;collapsed:boolean;expandedKeys:Array<string|number>;select:(item:MenuOption)=>void;toggle:(item:MenuOption)=>void}
+export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value?:string|number;projectKey?:string;collapsed:boolean;footerLabelTarget?:HTMLElement|null;expandedKeys:Array<string|number>;select:(item:MenuOption)=>void;toggle:(item:MenuOption)=>void}
 export function SidebarMotion(props:SidebarMotionProps){
  const reduce=useReducedMotion(),uid=useId(),rail=props.host.closest<HTMLElement>('.app-sider')
  const groups=groupItems(props.options)
@@ -172,6 +175,8 @@ export function SidebarMotion(props:SidebarMotionProps){
    <MotionScroll target={props.host.closest<HTMLElement>('nav')??props.host} layoutScroll>
    <motion.div className="n-menu motion-sidebar-menu" role="menu" variants={RAIL_STAGGER_VARIANTS}>
     <RailVariantScope>{renderGroups(groups,props,uid+'-active',!!reduce)}</RailVariantScope>
+    {/* 侧边栏 / 组件绘制动画：portal只迁移DOM位置，footer文字仍继承同一整栏错峰与x/opacity。 */}
+    {props.footerLabelTarget&&createPortal(<motion.span className="sidebar-footer-motion-label" variants={reduce?undefined:RAIL_LABEL_VARIANTS} animate={reduce?{x:0,opacity:props.collapsed?0:1}:undefined} transition={reduce?{duration:0}:undefined}>收起侧栏</motion.span>,props.footerLabelTarget)}
    </motion.div>
    </MotionScroll>
   </motion.div>
@@ -221,7 +226,7 @@ function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=f
   <div className={cn("n-menu-item sidebar-row-track",project&&"sidebar-project-row")}>
    <button type="button" data-console-route={String(item.sidebarRouteKey??item.key).startsWith('/')?String(item.sidebarRouteKey??item.key):undefined} className={cn('n-menu-item-content',project&&'sidebar-project-route',!expandable&&active&&'n-menu-item-content--selected',expandable&&active&&'n-menu-item-content--child-active')} disabled={!!item.disabled} aria-current={project&&active?'location':!expandable&&active?'page':undefined} aria-expanded={expandable?open:undefined} aria-controls={project?activeId+'-project-'+String(item.key):undefined} aria-label={project||props.collapsed?label:undefined} title={project||props.collapsed?label:undefined} onClick={choose}>
     {active&&<motion.span layoutId={activeId} transition={reduce?{duration:0}:SPRING_LAYOUT} className="sidebar-active-projection" aria-hidden="true"/>}
-    {project?<span className="sidebar-project-icon" aria-hidden="true">{item.icon?<VueContent item={item} icon/>:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>}</span>:item.icon?<span className="n-menu-item-content__icon" aria-hidden="true"><VueContent item={item} icon/></span>:<span className="sidebar-empty-icon" aria-hidden="true"/>}
+    {item.sidebarSymbol?<span className={project?'sidebar-project-icon':'n-menu-item-content__icon'} aria-hidden="true"><SidebarSymbol name={item.sidebarSymbol as SvgSymbolName} selectedName={item.sidebarSelectedSymbol as SvgSymbolName|undefined} active={active} open={open} expandable={expandable} reduce={reduce}/></span>:project?<span className="sidebar-project-icon" aria-hidden="true">{item.icon?<VueContent item={item} icon/>:<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>}</span>:item.icon?<span className="n-menu-item-content__icon" aria-hidden="true"><VueContent item={item} icon/></span>:<span className="sidebar-empty-icon" aria-hidden="true"/>}
     {/* 侧边栏 / 组件绘制动画：项目披露移动整行；文字仅响应整栏状态，不继承项目open/closed。 */}
     {project?<span className="n-menu-item-content-header sidebar-project-copy"><strong>{label}</strong>{!!item.sidebarCaption&&<small>{String(item.sidebarCaption)}</small>}</span>:nested?<span className="n-menu-item-content-header"><VueContent item={item}/></span>:<RailLabel item={item} collapsed={props.collapsed} reduce={reduce} projectChild={projectChild}/>}
     {expandable&&<motion.span className="sidebar-motion-arrow" aria-hidden="true" initial={false} animate={{opacity:props.collapsed?0:1,rotate:open?90:0,x:props.collapsed?4:0}} transition={reduce?{duration:0}:SPRING_LAYOUT}><i className="sidebar-chevron"/></motion.span>}

@@ -6,7 +6,7 @@ import React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { SidebarMotion } from './sidebar-motion-react'
-const props=withDefaults(defineProps<{options:MenuOption[];value?:string|number;projectKey?:string;collapsed?:boolean;revealMatches?:boolean;expandedKeys?:Array<string|number>;defaultExpandedKeys?:Array<string|number>}>(),{collapsed:false,defaultExpandedKeys:()=>[]})
+const props=withDefaults(defineProps<{options:MenuOption[];value?:string|number;projectKey?:string;collapsed?:boolean;footerLabelTarget?:HTMLElement|null;revealMatches?:boolean;expandedKeys?:Array<string|number>;defaultExpandedKeys?:Array<string|number>}>(),{collapsed:false,defaultExpandedKeys:()=>[]})
 const emit=defineEmits<{'update:value':[value:string];'update:expandedKeys':[keys:Array<string|number>];projectSelect:[key:string]}>()
 const localKeys=ref([...props.defaultExpandedKeys]),root=ref<HTMLElement|null>(null)
 let reactRoot:Root|undefined
@@ -14,9 +14,9 @@ function toggle(item:MenuOption){const key=item.key as string|number,next=new Se
 function select(item:MenuOption){if(item.sidebarProjectOwner)emit('projectSelect',String(item.sidebarProjectOwner));emit('update:value',String(item.sidebarRouteKey??item.key))}
 // 提示信息 / 多项目路由导航：筛选临时展示匹配项的父级，清空后恢复原折叠状态。
 function matchingParents(options:MenuOption[]):Array<string|number>{return options.flatMap(item=>item.children?.length?[item.key as string|number,...matchingParents(item.children)]:[])}
-function draw(){if(reactRoot&&root.value)flushSync(()=>reactRoot!.render(React.createElement(SidebarMotion,{host:root.value!,options:props.options,value:props.value,projectKey:props.projectKey,collapsed:props.collapsed,expandedKeys:props.revealMatches?matchingParents(props.options):props.expandedKeys??localKeys.value,select,toggle})))}
+function draw(){if(reactRoot&&root.value)flushSync(()=>reactRoot!.render(React.createElement(SidebarMotion,{host:root.value!,options:props.options,value:props.value,projectKey:props.projectKey,collapsed:props.collapsed,footerLabelTarget:props.footerLabelTarget,expandedKeys:props.revealMatches?matchingParents(props.options):props.expandedKeys??localKeys.value,select,toggle})))}
 onMounted(()=>{reactRoot=createRoot(root.value!);draw()})
-watch(()=>[props.options,props.value,props.projectKey,props.collapsed,props.revealMatches,props.expandedKeys,localKeys.value],draw,{flush:'post'})
+watch(()=>[props.options,props.value,props.projectKey,props.collapsed,props.footerLabelTarget,props.revealMatches,props.expandedKeys,localKeys.value],draw,{flush:'post'})
 onBeforeUnmount(()=>{reactRoot?.unmount();reactRoot=undefined})
 function keyboard(event:KeyboardEvent){
  const button=(event.target as HTMLElement).closest<HTMLButtonElement>('button.n-menu-item-content');if(!button||!root.value)return
