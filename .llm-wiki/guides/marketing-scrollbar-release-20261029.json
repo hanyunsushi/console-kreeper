@@ -239,5 +239,22 @@
     "Browser geometry verified in desktop Chromium and 360px emulation; physical touch and other browser engines not re-tested",
     "Firefox uses stable native thin scrollbar fallback, without the Blink/WebKit thumb cosmetics",
     "No full recovery startup rehearsal; private backups have filesystem permissions and no separate encryption"
-  ]
+  ],
+  "activeReleaseAtCloseout": {
+    "activeRelease": "console-20261029-qingzhou-design-c",
+    "previous": "console-20261029-marketing-scrollbar-a",
+    "marketingSource": "fd3f99a6c4240ffcee724fb4c13bbdffd6c2ee94",
+    "marketingManifestFilesPreserved": 25,
+    "originMarketingAssetsMatched": [
+      {
+        "path": "/releases/console-20261029-qingzhou-design-c/apps/marketing/microfrontend/marketing.css",
+        "sha256": "8287216586e9f64a8380e87fd16f9a8047cc24c279e9bfcc49f0909e6e0f8221"
+      },
+      {
+        "path": "/releases/console-20261029-qingzhou-design-c/apps/marketing/microfrontend/marketing-microfrontend.js",
+        "sha256": "1e8115bf71a9903269c7626bdf31a92d0d71f4170dfdcbbf8fc13769dc5da72d"
+      }
+    ],
+    "publicMarketingAssetsMatched": true
+  }
 }
