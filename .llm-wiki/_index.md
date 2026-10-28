@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [营销图表表格修复](guides/marketing-tables-release-20261029.json) - 八张完整数据表的圆角、连续色带与双入口发布。
+
 - [营销AntV双入口发布](guides/marketing-antv-release-20261029.json) - 同源码、生产验收与恢复保留。
 - [设计系统包维护](guides/design-system-package.md) - canonical发布位置、规范和检查边界。
 

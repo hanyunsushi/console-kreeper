@@ -1,0 +1,283 @@
+{
+  "releaseId": "console-20261029-marketing-tables-a",
+  "previous": "console-20261029-marketing-antv-a",
+  "source": "8cf9862389320791e5cc91a27e03099c369f9ca7",
+  "image": "marketing-dashboard:tables-8cf9862",
+  "imageId": "sha256:905be6e6bce82155ad827788bf7ffb4f7f998e43ea77a84dd378e9f754741dcb",
+  "manifestEntries": 1199,
+  "manifestSha256": "0024aa133149a563ea14ab166977ae3d18c204558bb38d043505c0d01820208b",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-tables-a",
+    "console-20261029-marketing-antv-a",
+    "console-20261028-host-design-a",
+    "console-20261028-marketing-design-b"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:tables-8cf9862",
+    "marketing-dashboard:antv-1b64e80",
+    "marketing-dashboard:design-9e5af02",
+    "marketing-dashboard:modal-8fb7c49"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "publishedAt": "2026-10-29",
+  "productVersion": "0.1.0",
+  "marketingRemote": null,
+  "sourceBuild": "Identical clean Git archive for native and Console MFE",
+  "scope": "All eight expanded chart/region data tables: rounded wrapper, inset scroller, measured continuous header band, accessible captions and focus ring",
+  "preservedHostAndOtherApplicationFiles": 1171,
+  "publicChecks": 42,
+  "publicAssetDigests": 22,
+  "retention": {
+    "retained": [
+      "console-20261029-marketing-tables-a",
+      "console-20261029-marketing-antv-a",
+      "console-20261028-host-design-a",
+      "console-20261028-marketing-design-b"
+    ],
+    "retiring": "console-20261024-heju-a",
+    "verifiedManifestFiles": 4794,
+    "references": 1202,
+    "replacementReferencesByteIdentical": 1069
+  },
+  "retentionApplied": true,
+  "artifactExports": {
+    "current-console.tar.gz": {
+      "size": 156855467,
+      "sha256": "f031530f906e0e41b9e010a5a72e57f83051b850023f6b2866676c09c0083118"
+    },
+    "marketing-image.tar.gz": {
+      "size": 172099448,
+      "sha256": "7ac23626c62b4e469eaf29d3ed1b00b04a7181b8a2f805d1ce2c905a01bc2c72"
+    }
+  },
+  "recoveryBaselines": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261028T174011Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261028T174057Z"
+  },
+  "offhostCopy": "~/.local/share/oci-recovery/20261029-marketing-tables/",
+  "offhostVerified": true,
+  "productionBrowser": {
+    "consoleDesktop": {
+      "overflow": false,
+      "tables": [
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 5,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 12
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 2
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 6,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 5
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 3
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 5
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 1
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 4
+        },
+        {
+          "band": "43px",
+          "body": "rgb(250, 250, 250)",
+          "columns": 2,
+          "headBottom": 43,
+          "header": "rgb(242, 242, 247)",
+          "inset": 12,
+          "padding": "8px 12px 12px",
+          "radius": "18px",
+          "rows": 6
+        }
+      ],
+      "width": 1167
+    },
+    "consoleSticky": {
+      "band": "43px",
+      "focusOutline": "solid",
+      "focusRadius": "18px",
+      "headerTop": 0,
+      "headerTopHost": 0,
+      "scrollTop": 105,
+      "sidebarTop": 0
+    },
+    "nativeDesktop": {
+      "count": 8,
+      "overflow": false,
+      "radii": [
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px"
+      ],
+      "width": 1167
+    },
+    "native360": {
+      "count": 8,
+      "overflow": false,
+      "radii": [
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px",
+        "18px"
+      ],
+      "width": 360
+    },
+    "console360": {
+      "overflow": false,
+      "tables": [
+        {
+          "clientWidth": 273,
+          "columns": 5,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 12,
+          "scrollWidth": 516
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 2,
+          "scrollWidth": 284
+        },
+        {
+          "clientWidth": 284,
+          "columns": 6,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 5,
+          "scrollWidth": 459
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 3,
+          "scrollWidth": 284
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 5,
+          "scrollWidth": 284
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 1,
+          "scrollWidth": 284
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 4,
+          "scrollWidth": 284
+        },
+        {
+          "clientWidth": 284,
+          "columns": 2,
+          "inset": 12,
+          "radius": "18px",
+          "rows": 6,
+          "scrollWidth": 284
+        }
+      ],
+      "width": 360
+    },
+    "authenticatedBoth": true,
+    "physicalTouch": false,
+    "systemReducedMotion": false
+  },
+  "tests": {
+    "marketing": 68,
+    "nativeBuild": true,
+    "microfrontendBuild": true
+  },
+  "limits": [
+    "Physical touch and system reduced motion not re-tested",
+    "Full recovery startup not rehearsed",
+    "Private backups are protected by filesystem permissions and are not separately encrypted"
+  ]
+}
