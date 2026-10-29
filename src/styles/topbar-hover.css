@@ -9,6 +9,7 @@
 }
 /* 卡片SVG / 悬浮下拉菜单：Host功能图标同样悬浮/焦点变蓝，展开Fill沿组件真实状态；方向箭头保持原式。 */
 .layout-header .topbar-hover-trigger:is(:hover, :focus-visible, [aria-expanded="true"]):not(:disabled) svg[data-icon-library] { color: var(--accent); }
+.layout-header .app-header-menu-toggle:is(:hover, :focus-visible):not(:disabled) svg[data-icon-library] { color: var(--accent); }
 /* 强调按钮：复用Apple基色提亮，不叠加白色或灰色内光。 */
 .layout-header .console-topbar-action-primary:not(:disabled):is(:hover, :focus-visible, :active) {
   border-color: var(--accent-button-hover);

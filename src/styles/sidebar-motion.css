@@ -94,3 +94,5 @@
 /* 侧边栏 / 卡片SVG：子应用运行时/恢复快照图标也继承同款蓝色，轮廓仍由原应用的选中状态提供。 */
 .motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .n-menu-item-content__icon,
 .motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .n-menu-item-content__icon svg { color: var(--accent) !important; }
+/* 折叠按钮 / 卡片SVG：功能图标同样悬浮变蓝，真实折叠状态仍负责Fill。 */
+.sidebar-collapse-button:is(:hover, :focus-visible) svg { color: var(--accent); }
