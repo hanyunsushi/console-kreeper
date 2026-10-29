@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [OpenStock币安多账户发布](guides/openstock-binance-release-20261029.json) - 定向资源、真实读取状态与恢复验收。
+
 - [OpenStock前端与持仓发布](guides/openstock-design-release-20261029.json) - 定向替换、其他资源原字节和双入口验收。
 
 - [销控百分比输入框](guides/marketing-zoom-field-release-20261029.json) - 隐藏原生箭头、完整圆角焦点及同源双入口验收。
