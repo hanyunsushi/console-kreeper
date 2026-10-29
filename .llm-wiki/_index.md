@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [OpenStock前端与持仓发布](guides/openstock-design-release-20261029.json) - 定向替换、其他资源原字节和双入口验收。
+
 - [销控百分比输入框](guides/marketing-zoom-field-release-20261029.json) - 隐藏原生箭头、完整圆角焦点及同源双入口验收。
 
 - [营销控件与Shell反馈](guides/marketing-controls-release-20261029.json) - 手动缩放、单页分页隐藏、2px间距和SVG交互。
