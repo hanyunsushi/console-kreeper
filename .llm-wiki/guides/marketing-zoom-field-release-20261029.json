@@ -1,0 +1,179 @@
+{
+  "releaseId": "console-20261029-marketing-zoom-field-b",
+  "previous": "console-20261029-marketing-controls-a",
+  "source": "339073bcd9ae56aed521e4aab9ca4d1137d0d773",
+  "image": "marketing-dashboard:zoom-339073b",
+  "imageId": "sha256:a6bc163bdb8a3b5ac493109396eb688d8c7e46d60caadc54f7c99165bd7e38a9",
+  "manifestEntries": 1200,
+  "manifestSha256": "e429132391501a9bc08db89497d79aee023a8ffada03367afdb4e9f845f898fe",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-zoom-field-b",
+    "console-20261029-marketing-controls-a",
+    "console-20261029-marketing-pagination-a",
+    "console-20261029-marketing-corners-b"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:zoom-339073b",
+    "marketing-dashboard:controls-6fee5c2",
+    "marketing-dashboard:pagination-2bc9620",
+    "marketing-dashboard:corners-89baa24"
+  ],
+  "originChecks": 37,
+  "originAssetDigests": 18,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   56G   40G  59% /\n",
+  "hostSource": "ee10604689fb7aa9266f093cb5ccd8442599bacd",
+  "preservedHostAndOtherAppFiles": 1172,
+  "productVersion": "0.1.0",
+  "changes": [
+    "Hide native number-input spinners without changing input type, range or zoom logic.",
+    "Use 18px field corners, neutral border, centered number and Apple-blue inner focus; suppress duplicate white input focus shadow."
+  ],
+  "sourceScope": {
+    "changed": [
+      "src/styles.css"
+    ],
+    "unrelatedDirtyFilesPreserved": true,
+    "builtFromCleanGitArchive": true,
+    "nativeJavaScriptByteIdenticalToAcceptedBaseline": true,
+    "unchangedTrackedRegularFilesMeasuredBeforeDocumentation": 143
+  },
+  "validation": {
+    "builds": "Native and microfrontend typecheck and clean build passed; no new tests for CSS-only patch.",
+    "local": {
+      "syntheticFixture": true,
+      "desktop": {
+        "fieldHeight": 32,
+        "radius": 18,
+        "border": "#d1cfc5",
+        "appearance": "textfield",
+        "nativeArrowInvisible": true,
+        "inputType": "number",
+        "typed90Zoom": 0.9,
+        "plus95Zoom": 0.95,
+        "reset75Zoom": 0.75,
+        "focusBorder": "#0088ff",
+        "focusShadow": "inset 0 0 0 1px #0088ff",
+        "inputFocusShadow": "none after focused browser check of final source"
+      },
+      "mobile": {
+        "viewport": 360,
+        "documentScrollWidth": 345,
+        "fieldHeight": 44
+      },
+      "nativeJsByteIdenticalToPrevious": true
+    },
+    "production": {
+      "nativeDesktop": {
+        "appearance": "textfield",
+        "height": 32,
+        "pageOverflow": 0,
+        "radius": "18px",
+        "type": "number",
+        "value": "90",
+        "zoom": "0.9"
+      },
+      "nativeFocus": {
+        "fieldShadow": "rgb(0, 136, 255) 0px 0px 0px 1px inset",
+        "focused": true,
+        "inputShadow": "none"
+      },
+      "nativeMobile": {
+        "height": 44,
+        "pageOverflow": -15,
+        "width": 360
+      },
+      "consoleTyped": {
+        "value": "90",
+        "zoom": "0.9"
+      },
+      "consolePlus": "95",
+      "consoleMinus": "90",
+      "consoleKeyboardUp": "76",
+      "consoleKeyboardDown": "75",
+      "consoleMobile": {
+        "height": 44,
+        "pageOverflow": 0,
+        "width": 360
+      },
+      "consoleFinal": {
+        "appearance": "textfield",
+        "css": [
+          "https://console.kreeper.cc/releases/console-20261029-marketing-zoom-field-b/apps/marketing/microfrontend/marketing.css"
+        ],
+        "fieldShadow": "rgb(0, 136, 255) 0px 0px 0px 1px inset",
+        "focused": true,
+        "height": 32,
+        "input": "75",
+        "inputShadow": "none",
+        "inputType": "number",
+        "pageOverflow": 0,
+        "radius": "18px",
+        "width": 1167
+      }
+    },
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261029-marketing-zoom-field-b",
+      "httpChecks": 50,
+      "assetDigests": 29
+    }
+  },
+  "retention": {
+    "currentPlusThree": true,
+    "verifiedManifestFiles": 4800,
+    "staticReferences": 1212,
+    "aliasedReferencesByteIdentical": 1071,
+    "supersededAttempt": [
+      "console-20261029-marketing-zoom-field-a"
+    ],
+    "sealAndApply": true,
+    "removedPaths": [
+      "/srv/kreeper-console/releases/console-20261029-qingzhou-design-c.zoom-field-next",
+      "/home/ubuntu/marketing-closeout-zoom-field-b-20261029",
+      "/srv/kreeper-console/releases/console-20261029-marketing-zoom-field-a",
+      "/home/ubuntu/marketing-closeout-zoom-field-a-20261029",
+      "/home/ubuntu/oci-recovery/receipts/console-20261029-marketing-zoom-field-a/current-console.tar.gz",
+      "/home/ubuntu/oci-recovery/receipts/console-20261029-marketing-zoom-field-a/marketing-image.tar.gz",
+      "/home/ubuntu/oci-recovery/receipts/console-20261029-marketing-scrollbar-a/marketing-image.tar.gz"
+    ],
+    "removedImages": {
+      "marketing-dashboard:scrollbar-fd3f99a": "sha256:9624add3b476292f002656d50bab172b10ba2070e2438db855a32e319a27c91c",
+      "marketing-dashboard:zoom-e363378": "sha256:b62c0bdbd87d45f2bb281db15929eae2837718190ebb59fbed2f9a8ae3ce7b7c"
+    },
+    "runtimeUnchanged": true,
+    "protectedDataNotDeleted": true
+  },
+  "recovery": {
+    "baselines": {
+      "marketing": "20261029T050502Z",
+      "console": "20261029T050549Z"
+    },
+    "offhost": "~/.local/share/oci-recovery/20261029-marketing-zoom-field/",
+    "verification": {
+      "artifactsVerified": true,
+      "bothConsistentBaselinesVerified": true,
+      "privatePermissions": "0700 directories and 0600 files",
+      "encrypted": false,
+      "fullRestoreDrill": false
+    },
+    "artifactExports": {
+      "current-console.tar.gz": {
+        "size": 156873829,
+        "sha256": "1ae0296751cb3b4028a8bee3eaafbaad9059912e90242cb6fd3152592c61f5f8"
+      },
+      "marketing-image.tar.gz": {
+        "size": 173504821,
+        "sha256": "aae873ff62d78aa5942ffafa0bbd62e815c9f2cff8e8c0944ba74a398872a9e4"
+      }
+    }
+  },
+  "evidence": "/Users/hinaw/marketing-dashboard/outputs/zoom-field-20261029/final/ (ignored)",
+  "limitations": [
+    "Cross-engine, physical touch and full isolated restore startup not newly verified."
+  ]
+}

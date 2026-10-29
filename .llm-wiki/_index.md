@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [销控百分比输入框](guides/marketing-zoom-field-release-20261029.json) - 隐藏原生箭头、完整圆角焦点及同源双入口验收。
+
 - [营销控件与Shell反馈](guides/marketing-controls-release-20261029.json) - 手动缩放、单页分页隐藏、2px间距和SVG交互。
 
 - [营销表格分页](guides/marketing-table-pagination-release-20261029.json) - 外置设计系统分页、同源码双入口与生产验收。
