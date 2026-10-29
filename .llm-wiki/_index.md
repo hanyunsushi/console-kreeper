@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [营销表格分页](guides/marketing-table-pagination-release-20261029.json) - 外置设计系统分页、同源码双入口与生产验收。
+
 - [营销表格完整圆角与空闲滑块](guides/marketing-table-corners-release-20261029.json) - 真实绘制显隐、方向伪类隔离及双入口发布。
 
 - [营销表内滚动条修复](guides/marketing-scrollbar-release-20261029.json) - 轨道与末列分离、双入口发布和保留验收。

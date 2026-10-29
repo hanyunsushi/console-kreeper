@@ -1,0 +1,245 @@
+{
+  "releaseId": "console-20261029-marketing-pagination-a",
+  "previous": "console-20261029-marketing-corners-b",
+  "source": "2bc9620c6878d355b37ca864b76e596edfa3883a",
+  "image": "marketing-dashboard:pagination-2bc9620",
+  "imageId": "sha256:29f864fd0d127e70718bb4b38f2ff6fb6f1b6b0ef01d4899f247482548c262c3",
+  "manifestEntries": 1200,
+  "manifestSha256": "74a0804af2e53ad2af8c8a11b584a45a49a628a7f11da719b0b792f3ba82df29",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-pagination-a",
+    "console-20261029-marketing-corners-b",
+    "console-20261029-qingzhou-design-c",
+    "console-20261029-marketing-scrollbar-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:pagination-2bc9620",
+    "marketing-dashboard:corners-89baa24",
+    "marketing-dashboard:scrollbar-fd3f99a",
+    "marketing-dashboard:tables-8cf9862"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   56G   41G  58% /\n",
+  "scope": "Eight chart data tables use six rows per page. DataBottomTable keeps eighteen rows per page; both remove internal vertical height caps. Shared design-system pagination outside rounded wrapper.",
+  "implementationCommits": [
+    "13f2b0f",
+    "2bc9620c6878d355b37ca864b76e596edfa3883a"
+  ],
+  "productVersion": "0.1.0",
+  "preservedHostAndOtherAppFiles": 1172,
+  "sourceScope": {
+    "existingFiles": 63,
+    "changed": [
+      "scripts/microfrontend-css-scope.mjs",
+      "scripts/microfrontend-css-scope.test.mjs",
+      "src/App.tsx",
+      "src/DataViews.tsx",
+      "src/styles.css",
+      "src/useTableScrollActivity.ts"
+    ],
+    "unchanged": 57,
+    "new": [
+      "src/TablePagination.tsx"
+    ],
+    "unrelatedDirtyFilesPreserved": true
+  },
+  "validation": {
+    "regressions": 68,
+    "builds": [
+      "native clean git archive",
+      "microfrontend clean git archive"
+    ],
+    "testedNativeEquivalentToCleanBuild": true,
+    "sourceAndSyntheticBrowser": "Actual React app plus compiled MFE: page edges, keyboard Enter/Space, page size, 18px wrapper, 8px page corners, Apple-blue selected page, 44px mobile hits, full 12 month coverage, unknown region on last page, legend independent of pagination, search reset, empty result, row 360 detail; wheel chains to document (336→696).",
+    "productionConsole": {
+      "tableSame": true,
+      "tables": [
+        {
+          "rows": 6,
+          "y": 0,
+          "page": "第 1 / 2 页‹12›"
+        },
+        {
+          "rows": 2,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 5,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 3,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 5,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 1,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 4,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        },
+        {
+          "rows": 6,
+          "y": 0,
+          "page": "第 1 / 1 页‹1›"
+        }
+      ],
+      "totalTrendRows": 12
+    },
+    "productionNative": {
+      "nativeSame": true,
+      "internalY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mobile": {
+        "buttons": [
+          {
+            "h": 44,
+            "w": 44
+          },
+          {
+            "h": 44,
+            "w": 44
+          },
+          {
+            "h": 44,
+            "w": 44
+          },
+          {
+            "h": 44,
+            "w": 44
+          }
+        ],
+        "overflow": -15,
+        "tables": [
+          {
+            "x": 271,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 214,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "w": 360
+      }
+    },
+    "productionConsoleMobile": {
+      "buttons": [
+        {
+          "h": 44,
+          "w": 44
+        },
+        {
+          "h": 44,
+          "w": 44
+        },
+        {
+          "h": 44,
+          "w": 44
+        },
+        {
+          "h": 44,
+          "w": 44
+        }
+      ],
+      "overflow": 0,
+      "w": 360,
+      "y": 0
+    },
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261029-marketing-pagination-a",
+      "httpChecks": 42,
+      "assetDigests": 22
+    }
+  },
+  "retention": {
+    "currentPlusThree": true,
+    "verifiedManifestFiles": 4799,
+    "staticReferences": 1183,
+    "aliasFileDigestsMatched": 1071,
+    "retiredTree": "console-20261029-marketing-tables-a",
+    "removedTags": [
+      "marketing-dashboard:pagination-13f2b0f",
+      "marketing-dashboard:corners-af22bb3"
+    ],
+    "sealAndApply": true,
+    "protectedDataNotDeleted": true
+  },
+  "recovery": {
+    "marketing": "20261029T032507Z",
+    "console": "20261029T032553Z",
+    "offhost": "~/.local/share/oci-recovery/20261029-marketing-pagination/",
+    "verification": {
+      "artifactsVerified": true,
+      "bothConsistentBaselinesVerified": true,
+      "privatePermissions": "0700 directories and 0600 files",
+      "encrypted": false,
+      "fullRestoreDrill": false
+    },
+    "artifactExports": {
+      "current-console.tar.gz": {
+        "size": 156874573,
+        "sha256": "c5fb3d89d35799049ebbb578a07440bc1365e0e55365d971029accc763218d2e"
+      },
+      "marketing-image.tar.gz": {
+        "size": 173504414,
+        "sha256": "c1e20ccc5786f6f98cb7c9f836efafbab203a5d1e9118d28ec38182fcc35d311"
+      }
+    }
+  },
+  "evidence": "outputs/table-pagination-20261029/ (ignored; private data not committed)",
+  "limitations": [
+    "No physical touch, cross-engine, or full isolated restore startup drill.",
+    "Production data bottom table not re-opened; synthetic 360-row fixture verified existing eighteen-row model and row-detail identity."
+  ]
+}
