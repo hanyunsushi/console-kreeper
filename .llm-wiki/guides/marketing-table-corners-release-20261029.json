@@ -1,0 +1,336 @@
+{
+  "releaseId": "console-20261029-marketing-corners-b",
+  "previous": "console-20261029-qingzhou-design-c",
+  "source": "89baa24bb30832cfaff72a3e673e0c91d19602fb",
+  "image": "marketing-dashboard:corners-89baa24",
+  "imageId": "sha256:038062fcfea00a318665445a1be72c49f265de261a6295161f24dcc1a5800ffc",
+  "manifestEntries": 1200,
+  "manifestSha256": "ffe1a59268431f844d7ed56e12d41297f05f9a57fa14cc324ee1c1a9d794b919",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-corners-b",
+    "console-20261029-qingzhou-design-c",
+    "console-20261029-marketing-scrollbar-a",
+    "console-20261029-marketing-tables-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:corners-89baa24",
+    "marketing-dashboard:corners-af22bb3",
+    "marketing-dashboard:scrollbar-fd3f99a",
+    "marketing-dashboard:tables-8cf9862"
+  ],
+  "originChecks": 29,
+  "originAssetDigests": 10,
+  "publishedAt": "2026-10-29",
+  "productVersion": "0.1.0",
+  "scope": "White expanded chart data module reveals complete 18px FAFAFA table corners; vertical native thumbs visible during scrolling and hidden after 900ms idle with stable gutter; horizontal track retained; shared activity hook for chart tables and DataBottomTable",
+  "buildSource": "Clean Git archive 89baa24 for native and MFE; native artifacts byte identical to visually verified af22bb3",
+  "preservedHostAndOtherApplicationFiles": 1172,
+  "microfrontendCompatibility": "Only the two directional vertical-thumb rules leave @scope, with explicit .console-marketing-surface ancestor and original supports condition; native scrollbar drawing under @scope otherwise ignores direction-state repaint",
+  "tests": {
+    "existingAndScopeRegression": 69,
+    "nativeTypeBuild": true,
+    "microfrontendTypeBuild": true
+  },
+  "publicChecks": 42,
+  "publicAssetDigests": 22,
+  "sourceScope": {
+    "existingFiles": 62,
+    "changed": [
+      "scripts/microfrontend-css-scope.mjs",
+      "scripts/microfrontend-css-scope.test.mjs",
+      "src/App.tsx",
+      "src/DataViews.tsx",
+      "src/styles.css"
+    ],
+    "unchanged": 57,
+    "new": [
+      "src/useTableScrollActivity.ts"
+    ]
+  },
+  "browser": {
+    "desktop": {
+      "moving": {
+        "active": true,
+        "client": 347,
+        "corners": [
+          "18px",
+          "18px"
+        ],
+        "lane": {
+          "height": 344,
+          "left": 679,
+          "top": 432,
+          "viewport": {
+            "h": 816,
+            "w": 1167
+          }
+        },
+        "scrollTop": 81.5,
+        "sticky": 0,
+        "white": "rgb(255, 255, 255)"
+      },
+      "idle": {
+        "active": false,
+        "client": 347,
+        "open": true,
+        "scrollTop": 81.5
+      }
+    },
+    "mobile": {
+      "moving": {
+        "active": true,
+        "client": 244,
+        "doc": 360,
+        "lane": {
+          "height": 344,
+          "left": 294,
+          "top": 432,
+          "viewport": {
+            "h": 816,
+            "w": 360
+          }
+        },
+        "scrollLeft": 272,
+        "scrollTop": 110,
+        "sticky": 0,
+        "thumbGap": 4.9765625,
+        "width": 360
+      },
+      "idle": {
+        "active": false,
+        "client": 244,
+        "open": true,
+        "scrollLeft": 272,
+        "scrollTop": 110
+      }
+    },
+    "standalone": {
+      "corners": {
+        "doc": 1280,
+        "tables": [
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 408,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 384,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 332,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 384,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 408,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 1229,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 332,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 1189,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 383,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 1982,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 364,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 2008,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 383,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 2747,
+            "white": "rgb(255, 255, 255)"
+          },
+          {
+            "active": false,
+            "bottomInset": 12,
+            "clientWidth": 364,
+            "corners": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "top": 2807,
+            "white": "rgb(255, 255, 255)"
+          }
+        ],
+        "width": 1280
+      },
+      "moving": {
+        "active": true,
+        "clientWidth": 408,
+        "scrollTop": 72,
+        "sticky": 0
+      },
+      "mobileMoving": {
+        "active": true,
+        "clientWidth": 229,
+        "doc": 345,
+        "open": true,
+        "scrollLeft": 287,
+        "scrollTop": 110,
+        "sticky": 0,
+        "thumbGap": 4.9765625,
+        "width": 360
+      },
+      "mobileIdle": {
+        "active": false,
+        "clientWidth": 229,
+        "open": true,
+        "scrollTop": 110,
+        "width": 360
+      }
+    }
+  },
+  "pixelEvidence": {
+    "desktop": {
+      "moving": {
+        "trackPixels": 1247,
+        "box": [
+          684,
+          432,
+          690,
+          776
+        ]
+      },
+      "idle": {
+        "trackPixels": 0,
+        "box": [
+          684,
+          432,
+          690,
+          776
+        ]
+      }
+    },
+    "mobile": {
+      "moving": {
+        "trackPixels": 1492,
+        "box": [
+          299,
+          432,
+          305,
+          776
+        ]
+      },
+      "idle": {
+        "trackPixels": 0,
+        "box": [
+          299,
+          432,
+          305,
+          776
+        ]
+      }
+    }
+  },
+  "retention": {
+    "releaseId": "console-20261029-marketing-corners-b",
+    "retained": [
+      "console-20261029-marketing-corners-b",
+      "console-20261029-qingzhou-design-c",
+      "console-20261029-marketing-scrollbar-a",
+      "console-20261029-marketing-tables-a"
+    ],
+    "retiring": "console-20261029-marketing-corners-a",
+    "concurrentCandidatesProtected": [],
+    "verifiedManifestFiles": 4798,
+    "references": 1183,
+    "replacementReferencesByteIdentical": 0,
+    "replacements": {
+      "console-20261029-marketing-corners-a": "console-20261029-marketing-tables-a"
+    }
+  },
+  "retentionApplied": true,
+  "recoveryBaselines": {
+    "marketing": "/home/ubuntu/oci-recovery/marketing/20261029T022632Z",
+    "console": "/home/ubuntu/oci-recovery/console/20261029T022719Z"
+  },
+  "artifactExports": {
+    "current-console.tar.gz": {
+      "size": 156868913,
+      "sha256": "5a8ce3cc44fc6098c3cc4c6f10aa2648036410eebe3c434291fe7982d1a2d9f5"
+    },
+    "marketing-image.tar.gz": {
+      "size": 172098818,
+      "sha256": "26b4bced31ecb60d2e249dc42ae6607290a227e47cbb605a4a40ba6d87e12e84"
+    }
+  },
+  "offhostCopy": "~/.local/share/oci-recovery/20261029-marketing-corners/",
+  "offhostVerified": {
+    "artifactsVerified": true,
+    "bothConsistentBaselinesVerified": true,
+    "privatePermissions": "0700 directories and 0600 files",
+    "sourceBundleVerified": true
+  },
+  "intermediateReleaseRetired": "console-20261029-marketing-corners-a",
+  "limits": [
+    "Chromium desktop and 360px emulation verified; physical touch and other browser engines not re-tested",
+    "Directional thumb auto-hide is Blink/WebKit enhancement; Firefox keeps its original stable native thin scrollbar",
+    "Private backups permission protected and not separately encrypted; no full startup recovery rehearsal"
+  ]
+}
