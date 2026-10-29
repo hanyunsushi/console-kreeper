@@ -91,3 +91,6 @@
 .sidebar-symbol-svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 /* 侧边栏 / 卡片SVG：悬停/焦点只变色；轮廓与Fill仅由真实选中状态决定。 */
 .motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .sidebar-symbol{color:var(--accent)}
+/* 侧边栏 / 卡片SVG：子应用运行时/恢复快照图标也继承同款蓝色，轮廓仍由原应用的选中状态提供。 */
+.motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .n-menu-item-content__icon,
+.motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .n-menu-item-content__icon svg { color: var(--accent) !important; }

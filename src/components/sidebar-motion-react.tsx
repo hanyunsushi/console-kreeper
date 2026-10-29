@@ -182,13 +182,13 @@ export function SidebarMotion(props:SidebarMotionProps){
   </motion.div>
  </MotionRail>
 }
-// 多项目路由导航 / 组件绘制动画：相邻项目共用悬浮作用域，宿主首页不拆开项目间的layoutId。
+// 侧边栏 / 组件绘制动画：同级相邻普通入口或项目各自共用列表，保留2px行间隙与连续悬浮面；静态分组独立。
 function groupItems(options:MenuOption[]){
  const visible=options.filter(item=>item.show!==false)
  const groups:Array<{key:string;group:boolean;item:MenuOption;items:MenuOption[]}>=[]
  visible.forEach((item,index)=>{
   const previous=groups.at(-1)
-  if(item.sidebarProject&&previous?.item.sidebarProject){previous.items.push(item);return}
+  if(previous&&!item.type&&!previous.item.type&&!!item.sidebarProject===!!previous.item.sidebarProject){previous.items.push(item);return}
   groups.push({key:String(item.key??index),group:item.type==='group',item,items:(item.type==='group'?item.children??[]:[item]).filter(child=>child.show!==false).map(child=>item.disabled?{...child,disabled:true}:child)})
  })
  return groups
