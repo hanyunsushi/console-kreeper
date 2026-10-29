@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [营销控件与Shell反馈](guides/marketing-controls-release-20261029.json) - 手动缩放、单页分页隐藏、2px间距和SVG交互。
+
 - [营销表格分页](guides/marketing-table-pagination-release-20261029.json) - 外置设计系统分页、同源码双入口与生产验收。
 
 - [营销表格完整圆角与空闲滑块](guides/marketing-table-corners-release-20261029.json) - 真实绘制显隐、方向伪类隔离及双入口发布。

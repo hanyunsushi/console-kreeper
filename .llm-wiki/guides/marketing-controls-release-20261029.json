@@ -1,0 +1,213 @@
+{
+  "releaseId": "console-20261029-marketing-controls-a",
+  "previous": "console-20261029-marketing-pagination-a",
+  "source": "6fee5c2c8635ace606d29ffa683aec00723f9718",
+  "image": "marketing-dashboard:controls-6fee5c2",
+  "imageId": "sha256:785bba3f47db6ace4fcf5e94824c9c859ac80530849acc695aecadf943987806",
+  "manifestEntries": 1200,
+  "manifestSha256": "c749a8757a138ca9afddc6c464c8e651b1676c13b4794354d0c83fa083285bd3",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261029-marketing-controls-a",
+    "console-20261029-marketing-pagination-a",
+    "console-20261029-marketing-corners-b",
+    "console-20261029-qingzhou-design-c"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:controls-6fee5c2",
+    "marketing-dashboard:pagination-2bc9620",
+    "marketing-dashboard:corners-89baa24",
+    "marketing-dashboard:scrollbar-fd3f99a"
+  ],
+  "originChecks": 37,
+  "originAssetDigests": 18,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   56G   41G  59% /\n",
+  "hostSource": "ee10604689fb7aa9266f093cb5ccd8442599bacd",
+  "preservedOtherAppFiles": 1135,
+  "productVersion": "0.1.0",
+  "changes": [
+    "ControlChart adds editable 25–200% zoom, 5% steps and reset to 75%; only CSS zoom changes.",
+    "TablePagination returns no controls for at most one page, including zero records; dictionary pager also hides on one page.",
+    "Host combines adjacent ordinary routes in one SharedLayoutBg list (2px gap), leaving named groups and project boundaries separate.",
+    "Host accepts child/snapshot SVG hover and keyboard blue; marketing/Host account, menu and collapse controls keep real state-driven Fill."
+  ],
+  "sourceScope": {
+    "marketing": {
+      "trackedBefore": 143,
+      "changed": [
+        "src/DataViews.tsx",
+        "src/TablePagination.tsx",
+        "src/styles.css"
+      ],
+      "unchanged": 140,
+      "dirtyWorkPreserved": true
+    },
+    "host": {
+      "trackedBefore": 161,
+      "changed": [
+        "src/components/sidebar-motion-react.tsx",
+        "src/styles/sidebar-motion.css",
+        "src/styles/topbar-hover.css",
+        "tests/sidebar-motion.test.mjs"
+      ],
+      "unchanged": 157,
+      "dirtyWorkPreserved": true
+    }
+  },
+  "validation": {
+    "marketingRegressions": 68,
+    "hostRegressions": 47,
+    "builds": "Clean git archive: native marketing, compiled marketing MFE, Console Host; all type checks passed.",
+    "local": {
+      "iconsCheck": {
+        "hover": true,
+        "selected": null,
+        "svgColor": "rgb(0, 136, 255)"
+      },
+      "gapsCheck": {
+        "gaps": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "lists": 1
+      },
+      "accountCheck": {
+        "color": "rgb(0, 136, 255)",
+        "variant": "filled"
+      },
+      "accountClosed": {
+        "variant": "outline",
+        "color": "oklch(0.37 0 0)",
+        "hover": false,
+        "focus": false
+      },
+      "zoom": {
+        "default": 75,
+        "input": 100,
+        "actualScaleRatio": 1.3333333333333333,
+        "sameCellsAndText": true,
+        "clampMax": 200,
+        "step": 5,
+        "min": 25
+      },
+      "mobile": {
+        "width": 360,
+        "noPageOverflow": true,
+        "hitSize": 44,
+        "localHorizontalScroll": true
+      },
+      "singlePageHidden": true,
+      "multiPagePreserved": true
+    },
+    "productionConsole": {
+      "sameControlAsBefore": true,
+      "same100Cells": true,
+      "scale": 1.3333333333333333,
+      "cells": 1636,
+      "gaps": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "hover": {
+        "color": "rgb(0, 136, 255)",
+        "hover": true
+      },
+      "account": {
+        "color": "rgb(0, 136, 255)",
+        "variant": "filled"
+      },
+      "pagination": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "tablesUnchanged": true
+    },
+    "productionNative": {
+      "nativeZoom": "0.9",
+      "nativeMobile": {
+        "buttons": [
+          {
+            "h": 44,
+            "w": 44
+          },
+          {
+            "h": 44,
+            "w": 44
+          },
+          {
+            "h": 44,
+            "w": 48
+          }
+        ],
+        "pageOverflow": -15,
+        "w": 360,
+        "zoom": "0.9"
+      }
+    },
+    "productionConsoleMobile": {
+      "width": 360,
+      "pageOverflow": 0,
+      "defaultZoom": 0.75,
+      "plusButtonWorks": true,
+      "buttonHits": "44x44px; reset 48x44px"
+    },
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261029-marketing-controls-a",
+      "httpChecks": 50,
+      "assetDigests": 29
+    },
+    "htmlBoundary": "Origin HTML digest matched. Cloudflare appends its challenge script to public HTML, so public root checks exact expected bootstrap/style references; JS/CSS/assets use byte digests."
+  },
+  "retention": {
+    "currentPlusThree": true,
+    "verifiedManifestFiles": 4800,
+    "staticReferences": 1212,
+    "aliasedReferencesByteIdentical": 1071,
+    "retiredConsoleTree": "console-20261029-marketing-scrollbar-a",
+    "removedImage": "marketing-dashboard:tables-8cf9862",
+    "sealAndApply": true,
+    "protectedDataNotDeleted": true
+  },
+  "recovery": {
+    "marketing": "20261029T035733Z",
+    "console": "20261029T035820Z",
+    "offhost": "~/.local/share/oci-recovery/20261029-marketing-controls/",
+    "verification": {
+      "artifactsVerified": true,
+      "bothConsistentBaselinesVerified": true,
+      "privatePermissions": "0700 directories and 0600 files",
+      "encrypted": false,
+      "fullRestoreDrill": false
+    },
+    "artifactExports": {
+      "current-console.tar.gz": {
+        "size": 156872016,
+        "sha256": "e73e83cd5b1c4f527f04840208730ecc6d2c727c75b0ae8dae06248c6ec89abc"
+      },
+      "marketing-image.tar.gz": {
+        "size": 173506488,
+        "sha256": "186a0eca6913315ae5c0879129d3e796842cbd64d9124f272dfd8880a5322e7a"
+      }
+    }
+  },
+  "evidence": "outputs/ui-feedback-20261029/ in each repository (ignored; no credentials or user data committed).",
+  "limitations": [
+    "Physical touch, cross-engine behavior and complete isolated restore startup not newly verified.",
+    "No business data cleaning/import or authentication/authorization contract changes."
+  ]
+}

@@ -41,3 +41,9 @@ scope: Console Host源码、构建与生产接入
 - [Setup](setup.md)
 - [Wiki Index](../_index.md)
 - [Project Authority](../../agent.md)
+
+## 子应用导航间距与SVG反馈（2026-10-29）
+
+groupItems将同级连续普通入口合为一个SharedLayoutBg列表；原先逐叶建列表让gap:2px无法作用于相邻叶子，并切断悬浮面跨行移动。项目父级与静态分组仍独立，不改Motion树、spring、披露/收起variants或路由事件。实际Shell挂载编译营销与生产的五条入口间距均2px，父级48px/叶子32px保持。
+
+承载层hover/focus同时命中子应用传入和session快照的SVG/currentColor；未选中hover只变蓝，选中轮廓继续由子应用提供。Host账户、菜单及footer也使用蓝色hover/focus；账户展开真实Fill来自原组件状态。运行来源、生产验证和保留归[本批回执](marketing-controls-release-20261029.json)，没有迁移其他子应用的图标库或业务视觉。
