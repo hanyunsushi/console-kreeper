@@ -17,6 +17,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [OpenStock显示货币发布](guides/openstock-currency-release-20261030.json) - 账户偏好、参考换算、双入口验收与恢复。
+
 - [OpenStock币安多账户发布](guides/openstock-binance-release-20261029.json) - 定向资源、真实读取状态与恢复验收。
 
 - [OpenStock前端与持仓发布](guides/openstock-design-release-20261029.json) - 定向替换、其他资源原字节和双入口验收。
