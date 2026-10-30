@@ -1,0 +1,174 @@
+{
+  "releaseId": "console-20261030-marketing-echarts-a",
+  "previous": "console-20261030-openstock-details-a",
+  "source": "a6052b7f5ec04e9af54bd804d98072cad451d3c8",
+  "image": "marketing-dashboard:echarts-a6052b7",
+  "imageId": "sha256:d7864e5a88dd4d37407af6ec5d2b4143dade63cceffc450645f9657a04d28dba",
+  "manifestEntries": 1220,
+  "manifestSha256": "41a7f915a0ecbdbca3cc363d5a64e5a50a722d6db31d646f648530f4ed219a6e",
+  "healthyContainers": 12,
+  "otherContainersUnchangedFromInitialBaseline": 11,
+  "servicesUnchanged": true,
+  "protectedFilesUnchanged": 13,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261030-openstock-details-b",
+    "console-20261030-marketing-echarts-a",
+    "console-20261030-openstock-details-a",
+    "console-20261030-openstock-currency-b"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:echarts-a6052b7",
+    "marketing-dashboard:zoom-339073b",
+    "marketing-dashboard:controls-6fee5c2",
+    "marketing-dashboard:pagination-2bc9620"
+  ],
+  "originChecks": 37,
+  "originAssetDigests": 18,
+  "activeAtCloseout": "console-20261030-openstock-details-b",
+  "activePrevious": "console-20261030-marketing-echarts-a",
+  "activeMarketingSource": "a6052b7f5ec04e9af54bd804d98072cad451d3c8",
+  "activeManifestSha256": "27c17851859fdebeda25ef06af4d38ef8ed0b8d576d959d96e2c3d6601188586",
+  "scope": {
+    "sourceFiles": [
+      "src/App.tsx",
+      "src/DataViews.tsx",
+      "src/chart-colors.ts",
+      "src/data.ts",
+      "src/icons/interface-symbols.ts",
+      "src/icons/sf-symbols.json",
+      "src/styles.css",
+      "src/useDashboardChart.ts",
+      "src/ControlChartCanvas.tsx",
+      "src/controlChartModel.ts",
+      "src/dashboardAggregation.ts",
+      "src/originMapScale.ts",
+      "scripts/customer-geography.test.mjs",
+      "scripts/control-chart.test.mjs",
+      "scripts/dashboard-scope.test.mjs",
+      "licenses/charts/palette-provenance.json",
+      "package.json"
+    ],
+    "cleanGitArchive": true,
+    "unrelatedDirtyChangesPreserved": true,
+    "stockTransferExcluded": true,
+    "businessDataUnchanged": true
+  },
+  "validation": {
+    "tests": 81,
+    "nativeAndMfeBuild": true,
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261030-marketing-echarts-a",
+      "httpChecks": 50,
+      "assetDigests": 29
+    },
+    "production": {
+      "defaultAllProjects": true,
+      "threeChartsStableAcrossProjectsAndBothTrendPages": true,
+      "nativeChartsMatchConsole": true,
+      "realSessionsBothEntrances": true,
+      "control": {
+        "desktop": {
+          "maxWidth": "none",
+          "overflow": 0,
+          "scope": true,
+          "svg": true,
+          "tooltipFields": [
+            "项目",
+            "房间号",
+            "楼栋",
+            "户型",
+            "业态",
+            "销售状态",
+            "预测建筑面积",
+            "成交建筑单价",
+            "标准建筑单价",
+            "成交总价",
+            "认购总价",
+            "认购日期",
+            "签约日期"
+          ],
+          "tooltipVisible": true
+        },
+        "escapeClosed": true,
+        "native": {
+          "maxWidth": "none",
+          "overflow": 0,
+          "svg": true,
+          "tooltip": false
+        },
+        "nativeMobile": {
+          "buttonHeights": [
+            44,
+            44,
+            44
+          ],
+          "fieldHeight": 44,
+          "overflow": -15,
+          "svg": true,
+          "width": 360
+        },
+        "consoleMobile": {
+          "buttonHeights": [
+            44,
+            44,
+            44
+          ],
+          "fieldHeight": 44,
+          "overflow": 0,
+          "svg": true,
+          "width": 360
+        },
+        "nativeTooltip": {
+          "exists": true,
+          "fields": [
+            "项目",
+            "房间号",
+            "楼栋",
+            "户型",
+            "业态",
+            "销售状态",
+            "预测建筑面积",
+            "成交建筑单价",
+            "标准建筑单价",
+            "成交总价",
+            "认购总价",
+            "认购日期",
+            "签约日期"
+          ]
+        }
+      },
+      "captured2000BaselineCellTextsMatchModel": true
+    },
+    "localRealData": "1578 sales rows; old/new control values/formulas/colors unchanged; 4 date ranges x 3 projects for dashboard scopes",
+    "publicActiveAtCloseout": {
+      "allPassed": true,
+      "releaseId": "console-20261030-openstock-details-b",
+      "httpChecks": 50,
+      "assetDigests": 29
+    }
+  },
+  "retention": {
+    "marketingSealAndApply": true,
+    "marketingRemovedImage": "marketing-dashboard:corners-89baa24",
+    "marketingRemovedPaths": 3,
+    "consoleRetentionOwnedByConcurrentOpenstockRelease": true,
+    "consoleCurrentPlusThreeVerified": true
+  },
+  "recovery": {
+    "baselines": {
+      "marketing": "/home/ubuntu/oci-recovery/marketing/20261030T025151Z",
+      "console": "/home/ubuntu/oci-recovery/console/20261030T025815Z"
+    },
+    "offhost": "~/.local/share/oci-recovery/20261030-marketing-echarts/",
+    "baselinesAndArtifactsVerified": true,
+    "privatePermissions": "0700/0600",
+    "encrypted": false,
+    "fullRestoreDrill": false
+  },
+  "limitations": [
+    "Physical touchscreen, other engines, native screen reader and full isolated restore startup not newly verified."
+  ],
+  "evidence": "/Users/hinaw/marketing-dashboard/outputs/release-control-20261030 (ignored)"
+}

@@ -5,6 +5,9 @@ updated: 2026-10-22
 
 [Project Authority](../agent.md)
 
+- [营销ECharts与全盘筛选发布](guides/marketing-echarts-release-20261030.json) - 双入口、生产验收及并行版本保留。
+
+
 # Architecture
 
 - [System Overview](architecture/overview.md) - Host and independent project boundaries.
