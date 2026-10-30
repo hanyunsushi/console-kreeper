@@ -20,6 +20,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [Console自选股紧凑菜单](guides/openstock-menu-release-20261030.json) - 32px菜单、16pxLogo、单行名称与静态发布验收。
+
 - [OpenStock圆形Logo与自选折叠](guides/openstock-circle-release-20261030.json) - 资产品牌满铺、当前页重复点击折叠与双入口验收。
 
 - [OpenStock导航与资产标识](guides/openstock-details-release-20261030.json) - 嵌套导航、品牌图像、来源修正与并行发布保留。
