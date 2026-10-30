@@ -65,6 +65,10 @@
 .motion-sidebar-menu .console-navigation-snapshot-icon { display: block; width: 1em; height: 1em; color: inherit; }
 .motion-sidebar-menu .console-navigation-svg-icon svg,
 .motion-sidebar-menu .console-navigation-snapshot-icon svg { display: block; width: 100%; height: 100%; }
+/* 侧边栏 / 品牌标识：资产入口沿普通32px菜单行，只放16px圆形Logo与单行名称。 */
+.motion-sidebar-menu .console-navigation-image-icon { box-sizing: border-box; display: block; width: 16px; height: 16px; min-width: 16px; max-width: 16px; min-height: 16px; max-height: 16px; padding: 0; border-radius: 50%; object-fit: cover; }
+.motion-sidebar-menu .n-menu-item-content:has(.console-navigation-image-icon) { align-items: center; grid-template-columns: 24px minmax(0, 1fr); }
+.motion-sidebar-menu .n-menu-item-content:has(.console-navigation-image-icon) .n-menu-item-content-header { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .motion-sidebar-menu .sidebar-project-route[aria-current="location"] .sidebar-project-icon { color: var(--accent); }
 /* 多项目路由导航：裁切边界留出字形笔画余量；字形越出排版框不等于SVG遮挡。 */
 .sidebar-menu .motion-sidebar-menu .sidebar-project-copy { display: grid; align-content: center; min-width: 0; width: 100%; max-width: 100%; max-height: 36px; overflow: clip; overflow-clip-margin: 4px; }

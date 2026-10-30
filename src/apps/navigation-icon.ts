@@ -33,5 +33,5 @@ export function normalizeNavigationImage(value: unknown): string | undefined {
 }
 export function navigationImageIcon(value: unknown): MenuOption['icon'] | undefined {
   const src = normalizeNavigationImage(value)
-  return src ? () => h('img', { src, alt: '', width: 16, height: 16, style: 'display:block;object-fit:cover;border-radius:50%;padding:0', 'aria-hidden': 'true' }) : undefined
+  return src ? () => h('img', { class: 'console-navigation-image-icon', src, alt: '', width: 16, height: 16, style: 'display:block;width:16px;height:16px;object-fit:cover;border-radius:50%;padding:0', 'aria-hidden': 'true' }) : undefined
 }
