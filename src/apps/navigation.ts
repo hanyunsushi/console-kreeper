@@ -1,7 +1,7 @@
 import type { ConsoleNavigationItem, ProjectKey } from '../contracts/microfrontend'
 import type { MenuOption } from 'naive-ui'
 import { hostPathFromChild } from './routes.ts'
-import { navigationSvgIcon } from './navigation-icon.ts'
+import { navigationSvgIcon, navigationImageIcon, normalizeNavigationImage } from './navigation-icon.ts'
 
 // 多项目路由导航：仅接收应用内路径；权限和功能开关的结果由子应用发布。
 export function navigationForHost(project: ProjectKey, items: ConsoleNavigationItem[], authenticated = true): ConsoleNavigationItem[] {
@@ -14,7 +14,7 @@ export function navigationForHost(project: ProjectKey, items: ConsoleNavigationI
       ...(item.sidebar !== undefined ? { sidebar: item.sidebar } : {}),
       ...(item.expanded !== undefined ? { expanded: item.expanded } : {}),
       ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
-      ...(item.iconSvg ? { iconSvg: item.iconSvg } : {}),
+      ...(item.iconSvg ? { iconSvg: item.iconSvg } : {}), ...(normalizeNavigationImage(item.iconImage) ? { iconImage: normalizeNavigationImage(item.iconImage) } : {}),
     }]
   })
 }
@@ -29,12 +29,12 @@ export function publicNavigation(items: ConsoleNavigationItem[]): ConsoleNavigat
 }
 
 // 多项目路由导航：匿名只显示首页，登录后复用应用发布的权限树；首页不重复。
-export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: string, authenticated: boolean): MenuOption[] {
+export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: string, authenticated: boolean, usePublishedHome = false): MenuOption[] {
   const convert = (entries: ConsoleNavigationItem[]): MenuOption[] => entries.flatMap(item => {
     if (item.sidebar === false) return []
     const children = item.children ? convert(item.children) : undefined
     if (item.path === homePath || (!item.path && !children?.length)) return []
-    const icon = item.icon ?? navigationSvgIcon(item.iconSvg)
+    const icon = item.icon ?? navigationImageIcon(item.iconImage) ?? navigationSvgIcon(item.iconSvg)
     return [{ key: item.key, label: item.label,
       ...(item.path ? { sidebarRouteKey: item.path } : {}),
       ...(item.expanded !== undefined ? { sidebarExpanded: item.expanded } : {}),
@@ -43,7 +43,8 @@ export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: str
       ...(children?.length ? { children } : {}),
     }]
   })
-  return [{ key: homePath, label: '首页' }, ...(authenticated ? convert(items) : [])]
+  const home = authenticated && usePublishedHome ? items.find(item => item.path === homePath) : undefined
+  return [{ key: homePath, label: home?.label ?? '首页' }, ...(authenticated ? convert(items) : [])]
 }
 
 export function navigationTitle(items: ConsoleNavigationItem[], path: string): string | undefined {

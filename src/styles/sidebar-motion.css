@@ -96,3 +96,11 @@
 .motion-sidebar-menu .n-menu-item-content:is(:hover,:focus-visible):not(:disabled) .n-menu-item-content__icon svg { color: var(--accent) !important; }
 /* 折叠按钮 / 卡片SVG：功能图标同样悬浮变蓝，真实折叠状态仍负责Fill。 */
 .sidebar-collapse-button:is(:hover, :focus-visible) svg { color: var(--accent); }
+
+/* 侧边栏：有实际页面的OpenStock父入口保留跳转，右侧披露独立控制子菜单。 */
+.sidebar-route-parent { position:relative; }
+.sidebar-route-parent > .n-menu-item-content { padding-right:36px; }
+.sidebar-parent-disclosure { position:absolute; right:4px; top:0; z-index:3; width:32px; height:32px; display:grid; place-items:center; padding:0; border:0; border-radius:8px; color:var(--sidebar-muted); background:transparent; }
+.sidebar-parent-disclosure .sidebar-motion-arrow { position:static; opacity:.5; display:grid; place-items:center; }
+.sidebar-parent-disclosure:hover { color:var(--accent); }
+.sidebar-parent-disclosure:focus-visible { outline:2px solid var(--sidebar-ring); outline-offset:-2px; }

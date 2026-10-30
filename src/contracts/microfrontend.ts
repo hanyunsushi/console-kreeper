@@ -58,6 +58,8 @@ export interface ConsoleNavigationItem {
   expanded?: boolean
   /** Static SVG published by a trusted child app; the Host owns its slot and color. */
   iconSvg?: string
+  /** Bundled PNG asset logo only; external URLs are not accepted by the Host. */
+  iconImage?: string
   icon?: MenuOption['icon']
   disabled?: boolean
   children?: ConsoleNavigationItem[]

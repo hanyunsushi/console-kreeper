@@ -111,3 +111,29 @@ test('distinct application entries retain unique identity when they share a lice
   assert.equal(new Set(menu.map(item=>item.key)).size, 3)
   assert.equal(menu[1].sidebarRouteKey, '/authentik/if/admin/enterprise/licenses')
 })
+
+
+test('OpenStock can align its authenticated overview while anonymous and other projects retain home', () => {
+  const items = navigationForHost('openstock', [
+    {key:'dashboard',label:'总览',path:'/dashboard',public:true},
+    {key:'watchlist',label:'自选股',path:'/watchlist',expanded:true,children:[{key:'aapl',label:'Apple',path:'/stocks/AAPL'}]},
+    {key:'help',label:'帮助',path:'/help',public:true,sidebar:false},
+  ])
+  const menu = sidebarMenuOptions(items, '/openstock/dashboard', true, true)
+  assert.equal(menu[0].label, '总览')
+  assert.equal(menu[1].children[0].sidebarRouteKey, '/openstock/stocks/AAPL')
+  assert.equal(menu.length, 2)
+  assert.equal(sidebarMenuOptions(items, '/openstock/dashboard', false, true)[0].label, '首页')
+  assert.equal(sidebarMenuOptions(items, '/openstock/dashboard', true)[0].label, '首页')
+})
+
+
+test('asset logo bridge only accepts bounded PNG data and preserves the stock route', async () => {
+  const {normalizeNavigationImage} = await import('../src/apps/navigation-icon.ts')
+  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB'
+  assert.equal(normalizeNavigationImage(png), png)
+  for(const bad of ['https://example.test/logo.png','data:image/svg+xml;base64,PHN2Zz4=','data:image/png;base64,notpng',png+'A'.repeat(32768)]) assert.equal(normalizeNavigationImage(bad), undefined)
+  const items=navigationForHost('openstock',[{key:'aapl',label:'Apple',path:'/stocks/AAPL',iconImage:png}])
+  assert.equal(items[0].iconImage,png)
+  assert.equal(typeof sidebarMenuOptions(items,'/openstock/dashboard',true)[1].icon,'function')
+})

@@ -1,6 +1,6 @@
 import { h, render } from 'vue'
 import type { ConsoleNavigationItem, ProjectKey } from '../contracts/microfrontend'
-import { normalizeNavigationSvg } from './navigation-icon.ts'
+import { normalizeNavigationSvg, normalizeNavigationImage, navigationImageIcon } from './navigation-icon.ts'
 
 const storageKey = (project: ProjectKey) => `console-navigation:${project}:1`
 type SnapshotItem = Omit<ConsoleNavigationItem, 'icon' | 'children'> & { svg?: string; children?: SnapshotItem[] }
@@ -20,7 +20,7 @@ export function saveNavigationSnapshot(storage: Storage | undefined, project: Pr
   if (!storage) return
   const pack = (items: ConsoleNavigationItem[]): SnapshotItem[] => items.map(item => ({
     key: item.key, label: item.label, path: item.path, group: item.group, public: item.public,
-    sidebar: item.sidebar, expanded: item.expanded, disabled: item.disabled,
+    iconImage: normalizeNavigationImage(item.iconImage), sidebar: item.sidebar, expanded: item.expanded, disabled: item.disabled,
     svg: iconSvg(item.icon) ?? normalizeNavigationSvg(item.iconSvg), children: item.children && pack(item.children),
   }))
   try { storage.setItem(storageKey(project), JSON.stringify({ authenticated: snapshot.authenticated, items: pack(snapshot.items) })) }
@@ -47,6 +47,7 @@ export function restoreNavigationSnapshot(storage: Storage | undefined, project:
         return [{ key: item.key, label: item.label, path: snapshot.authenticated || item.public === true ? path : undefined,
           group: item.group === true, public: item.public === true, sidebar: item.sidebar !== false,
           expanded: item.expanded === true, disabled: item.disabled === true, children,
+          ...(normalizeNavigationImage(item.iconImage) ? { iconImage: normalizeNavigationImage(item.iconImage), icon: navigationImageIcon(item.iconImage) } : {}),
           ...(svg ? { icon: () => h('span', { class: 'console-navigation-snapshot-icon', innerHTML: svg }), iconSvg: svg } : {}),
         }]
       })
