@@ -20,6 +20,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [OpenStock圆形Logo与自选折叠](guides/openstock-circle-release-20261030.json) - 资产品牌满铺、当前页重复点击折叠与双入口验收。
+
 - [OpenStock导航与资产标识](guides/openstock-details-release-20261030.json) - 嵌套导航、品牌图像、来源修正与并行发布保留。
 
 - [OpenStock显示货币发布](guides/openstock-currency-release-20261030.json) - 账户偏好、参考换算、双入口验收与恢复。
