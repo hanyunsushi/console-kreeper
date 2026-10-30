@@ -5,6 +5,9 @@ updated: 2026-10-22
 
 [Project Authority](../agent.md)
 
+- [营销金额与目标表发布](guides/marketing-targets-release-20261030.json) - 双入口、目标隐私及生产验证。
+
+
 - [营销ECharts与全盘筛选发布](guides/marketing-echarts-release-20261030.json) - 双入口、生产验收及并行版本保留。
 
 

@@ -1,0 +1,121 @@
+{
+  "releaseId": "console-20261030-marketing-targets-a",
+  "previous": "console-20261030-openstock-menu-a",
+  "source": "0eb04af9b2b01f441624b70682b258ca46d832ba",
+  "image": "marketing-dashboard:targets-0eb04af",
+  "imageId": "sha256:fcaae8c02d623270f8c9ccca7a17bcdc072107a0c6da2a3a94c88e735eec8972",
+  "manifestEntries": 1220,
+  "manifestSha256": "0fd21161c50046331720fab0e4083ebbf545e6f19bec373f4f2298d67ca29386",
+  "healthyContainers": 12,
+  "otherContainersUnchanged": 9,
+  "concurrentOpenStockContainersChanged": [
+    "/openstock-market-adapter-1",
+    "/openstock-openstock-1"
+  ],
+  "servicesUnchanged": true,
+  "protectedExistingFilesUnchanged": 13,
+  "targetOnlyAdditiveBusinessData": true,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261030-marketing-targets-a",
+    "console-20261030-openstock-change-a",
+    "console-20261030-openstock-etf-a",
+    "console-20261030-openstock-menu-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:targets-0eb04af",
+    "marketing-dashboard:echarts-a6052b7",
+    "marketing-dashboard:zoom-339073b",
+    "marketing-dashboard:controls-6fee5c2"
+  ],
+  "baseline": "console-20261030-openstock-menu-a",
+  "preservedHostAndOtherAppFiles": 1192,
+  "scope": {
+    "sourceFiles": [
+      "config/sales-products.json",
+      "src/salesProducts.ts",
+      "src/salesTargets.ts",
+      "src/dashboardAggregation.ts",
+      "src/App.tsx",
+      "src/data.ts",
+      "server/sales-targets.mjs",
+      "server/result-dictionary-server.mjs",
+      "deploy/Dockerfile",
+      "scripts/import_sales_targets.mjs",
+      "scripts/import_wps_result_tables.py",
+      "scripts/package-production.mjs",
+      "scripts/sales-targets.test.mjs",
+      "scripts/fixtures/sales-targets.mjs",
+      "scripts/dashboard-scope.test.mjs",
+      "scripts/production-web.test.mjs",
+      "package.json"
+    ],
+    "cleanGitArchive": true,
+    "privateTargetAdded": true,
+    "existingSalesIncomeStateAndConfigPreserved": true,
+    "unrelatedDirtyWorkPreserved": true,
+    "stockTransferFeatureExcluded": true
+  },
+  "validation": {
+    "cleanSourceTests": 91,
+    "standaloneAndMfeBuilds": true,
+    "productionData": {
+      "salesRows": 1578,
+      "incomeRows": 4975,
+      "projectDateComparisons": 12,
+      "independentTransactionAmountAndScreenshotTargetCheck": true
+    },
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261030-marketing-targets-a",
+      "httpChecks": 53,
+      "assetDigests": 29
+    },
+    "realAuthenticatedBrowser": {
+      "allPassed": true,
+      "annualRows": 6,
+      "months": 12,
+      "inventoryRows": 5,
+      "twoEntrancesAndThreeProjects": true,
+      "360pxBothEntrances": true,
+      "consoleErrors": 0,
+      "controlSvgAndFormulaSmoke": true
+    }
+  },
+  "recovery": {
+    "baselines": {
+      "marketing": "/home/ubuntu/oci-recovery/marketing/20261030T074129Z",
+      "console": "/home/ubuntu/oci-recovery/console/20261030T074215Z"
+    },
+    "offhost": "~/.local/share/oci-recovery/20261030-marketing-targets/",
+    "baselinesAndFullArtifactsVerified": true,
+    "privateTargetSnapshotVerified": true,
+    "privatePermissions": "0700/0600",
+    "encrypted": false,
+    "fullRestoreDrill": false,
+    "artifactContentVerification": {
+      "consoleFiles": 1220,
+      "ociManifestConfigAnd12Layers": true
+    }
+  },
+  "retention": {
+    "sealAndApply": true,
+    "retainedCurrentPlusThree": true,
+    "manifestFilesVerified": 4880,
+    "staticReferencesVerified": 1226,
+    "aliasReferenceFilesMatched": 1079,
+    "removedPaths": 4,
+    "removedImage": "marketing-dashboard:pagination-2bc9620"
+  },
+  "limitations": [
+    "A signed source room lacks subscription date; source date is not fabricated.",
+    "Physical touchscreen, other browser engines and full restore startup not newly verified."
+  ],
+  "evidence": "/Users/hinaw/marketing-dashboard/outputs/release-targets-20261030 (ignored)",
+  "documentation": {
+    "scopedBrokenLinks": 0,
+    "scopedBrokenAnchors": 0,
+    "orphans": 0,
+    "consoleUnrelatedUntrackedPagesWithExistingAnchorWarnings": 2
+  }
+}
