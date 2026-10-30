@@ -27,11 +27,11 @@ export function navigationSvgIcon(value: unknown): MenuOption['icon'] | undefine
   return () => h('span', { class: 'console-navigation-svg-icon', innerHTML: svg })
 }
 
-// 品牌标识：仅接受体积受限的PNG数据，不扩展SVG脚本或外部资源白名单。
+// 品牌标识：受限PNG数据以正圆无内距满铺，不扩展SVG脚本或外部资源白名单。
 export function normalizeNavigationImage(value: unknown): string | undefined {
   return typeof value === 'string' && value.length <= 32768 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(value) ? value : undefined
 }
 export function navigationImageIcon(value: unknown): MenuOption['icon'] | undefined {
   const src = normalizeNavigationImage(value)
-  return src ? () => h('img', { src, alt: '', width: 16, height: 16, style: 'object-fit:contain;border-radius:4px', 'aria-hidden': 'true' }) : undefined
+  return src ? () => h('img', { src, alt: '', width: 16, height: 16, style: 'display:block;object-fit:cover;border-radius:50%;padding:0', 'aria-hidden': 'true' }) : undefined
 }
