@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-02",
+  "hostCommit": "032997678b3049bf9ce6182546191815de8444ca",
+  "openstockCommit": "132e1ab142ae99067b79ee963ad672bff2ecdc99",
+  "console": "console-20261102-openstock-pages-a",
+  "previousConsole": "console-20261101-openstock-assets-b",
+  "consoleFiles": 1221,
+  "retainedOtherAppsFiles": 1151,
+  "hostTestsPassed": 49,
+  "typecheckAndBuildPassed": true,
+  "actualSidebarAndSettingsVerified": true,
+  "retention": {
+    "kept": [
+      "console-20261102-openstock-pages-a",
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a",
+      "console-20261101-openstock-logo-system-a"
+    ],
+    "manifestFilesVerified": 4881,
+    "recursiveReferences": 582,
+    "aliasFilesVerified": 464,
+    "pathsRemoved": 2,
+    "imageTagsRemoved": 1,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T171206Z",
+      "openstock-openstock:rollback-20261101T142320Z",
+      "openstock-openstock:rollback-20261101T135132Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "receipt": "/home/ubuntu/oci-recovery/receipts/openstock-pages-20261102",
+  "businessAndRecoveryOwner": "/Users/hinaw/openstock/.llm-wiki/guides/portfolio-pages-release-20261102.json",
+  "unrelatedLocalChangesExcluded": true
+}

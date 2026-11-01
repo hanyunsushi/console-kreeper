@@ -199,7 +199,7 @@ Navigation descriptors keep stable identity separate from destination: multiple 
 
 ## OpenStock nested watchlist and image descriptors
 
-OpenStock publishes overview, a watchlist parent with stock children, and portfolio. Resource links remain in the application topbar. Only OpenStock uses the published home label and its watchlist parent is route-selectable: the text navigates to and opens the list from other pages, then toggles expansion on repeated clicks while already on that list. A separate sibling disclosure button always changes expansion without navigation. Generic project/category behavior stays unchanged. The three primary entries use actual SF outline/fill pairs.
+OpenStock publishes overview, a portfolio parent with three page children, and a watchlist parent with stock children. Resource links remain in the application topbar. Only OpenStock uses the published home label and its watchlist parent is route-selectable: the text navigates to and opens the list from other pages, then toggles expansion on repeated clicks while already on that list. A separate sibling disclosure button always changes expansion without navigation. Generic project/category behavior stays unchanged. The three primary entries use actual SF outline/fill pairs.
 
 `MicrofrontendNavigationItem.iconImage` carries a known stock logo through `navigationForHost`, `sidebarMenuOptions`, and navigation snapshot serialization. `navigation-icon.ts` accepts only a PNG data URL with strict base64 syntax and a32768-character bound; external URLs and SVG image data are rejected. Stock images render in the original16px icon slot as a50% circle with zero padding and object-fit:cover, matching OpenStock asset imagery. Image dimensions are explicitly bounded to16px, vertically centered in the normal32px menu row, with a single company name and ellipsis for long labels. No second ticker line is rendered. Menu/image presentation does not authorize any application action. Regression tests cover OpenStock home labeling and bounded image snapshot roundtrips.
 
@@ -212,3 +212,5 @@ Motion普通子列表使用flex column/gap:2px，清除旧Naive内行1px margin�
 ## OpenStock资产分区
 
 OpenStock发布总览、我的资产（资产数据/股票行情/个人设置）、自选股（公司叶子）的真实菜单树。Host保留该顺序、路径和子菜单，资产父项使用sidebarRouteSelectable，余额和凭据归属由子应用负责。总览使用GridCircle/GridCircleFill；项目图标不变。三个嵌套路径有独立fallback标题，个人设置不再从应用账户下拉菜单进入。真实权限和API校验继续属于OpenStock，菜单可见性不授权。
+
+验证见[资产分区发布回执](../guides/openstock-portfolio-pages-release-20261102.json)。
