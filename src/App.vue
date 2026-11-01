@@ -93,8 +93,8 @@ function menuOptions(key: ProjectKey): MenuOption[] {
   const decorate = (items: MenuOption[]): MenuOption[] => items.map(item => ({
     ...item,
     ...(key === 'openstock' && item.key === 'openstock:watchlist' ? { sidebarRouteSelectable: true, sidebarSymbol: 'Bookmark', sidebarSelectedSymbol: 'BookmarkFill' } : {}),
-    ...(key === 'openstock' && item.key === 'openstock:portfolio' ? { sidebarSymbol: 'WalletBifold', sidebarSelectedSymbol: 'WalletBifoldFill' } : {}),
-    ...(item.key === homePath ? key === 'openstock' && (sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated) ? { sidebarSymbol: 'ChartLineUptrendXyaxisCircle', sidebarSelectedSymbol: 'ChartLineUptrendXyaxisCircleFill' } : { sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' } : {}),
+    ...(key === 'openstock' && item.key === 'openstock:portfolio' ? { sidebarRouteSelectable: true, sidebarSymbol: 'WalletBifold', sidebarSelectedSymbol: 'WalletBifoldFill' } : {}),
+    ...(item.key === homePath ? key === 'openstock' && (sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated) ? { sidebarSymbol: 'GridCircle', sidebarSelectedSymbol: 'GridCircleFill' } : { sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' } : {}),
     ...(item.children ? { children: decorate(item.children) } : {}),
   }))
   return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated ?? false, key === 'openstock'))

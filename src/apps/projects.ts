@@ -42,7 +42,9 @@ export const projects: ConsoleProject[] = [
     icon: icon('openstock'), pages: {
       dashboard: { title: '市场', description: 'OpenStock 行情与市场研究。' },
       watchlist: { title: '自选股', description: '个人关注列表、新闻与提醒。' },
-      portfolio: { title: '我的资产', description: '个人 Binance 只读现货资产。' },
+      portfolio: { title: '资产数据', description: '现金、持仓资产占比与总资产历史。' },
+      'portfolio/stocks': {title:'股票行情',description:'持仓涨跌、价值变化、自定义持仓和币安账户。'},
+      'portfolio/settings': {title:'个人设置',description:'个人资料、显示偏好与币安凭据。'},
       profile: { title: '个人设置', description: '个人资料与 Binance 绑定。' },
     }, options: [],
   },

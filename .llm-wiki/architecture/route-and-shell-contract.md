@@ -208,3 +208,7 @@ OpenStock publishes overview, a watchlist parent with stock children, and portfo
 桌面body[data-scroll-locked]仍保留16px自绘滚动轨道，margin-right为0，避免Radix锁滚动清除padding或双重补偿；移动端原有零padding!important继续覆盖。普通动作菜单由子应用保留非模态交互，真正模态编辑器仍锁滚动。
 
 Motion普通子列表使用flex column/gap:2px，清除旧Naive内行1px margin；子树首部2px保留，末部margin-bottom为0，下一同级行由父列表gap提供2px。项目48px行、普通32px行与触摸命中合同保持。与canonical设计系统assets/styles及sidebar-motion/scrollbars专页同步。
+
+## OpenStock资产分区
+
+OpenStock发布总览、我的资产（资产数据/股票行情/个人设置）、自选股（公司叶子）的真实菜单树。Host保留该顺序、路径和子菜单，资产父项使用sidebarRouteSelectable，余额和凭据归属由子应用负责。总览使用GridCircle/GridCircleFill；项目图标不变。三个嵌套路径有独立fallback标题，个人设置不再从应用账户下拉菜单进入。真实权限和API校验继续属于OpenStock，菜单可见性不授权。
