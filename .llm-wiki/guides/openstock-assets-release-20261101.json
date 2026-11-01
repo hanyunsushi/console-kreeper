@@ -1,0 +1,43 @@
+{
+  "release": "console-20261101-openstock-assets-b",
+  "hostCommit": "9777b82aab5572f5ad0d61375c496fe7f1206781",
+  "openstockCommit": "ff0a81faa17b103a096656dc5e29ec2d1a49dec6",
+  "tests": 49,
+  "cleanBuild": true,
+  "otherApplicationFilesPreserved": 1151,
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:8fd405e1e6aa580711bad95c035c139f1cdf6880a3de60e391644ad3cde8e00e",
+    "revision": "ff0a81faa17b103a096656dc5e29ec2d1a49dec6",
+    "console": "console-20261101-openstock-assets-b",
+    "adapterUnchanged": true
+  },
+  "recovery": {
+    "path": "/home/ubuntu/oci-recovery/console/20261101T142201Z",
+    "validation": "no database in this project"
+  },
+  "retention": {
+    "kept": [
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a",
+      "console-20261101-openstock-logo-system-a",
+      "console-20261101-openstock-logo-fit-a"
+    ],
+    "manifestFilesVerified": 4880,
+    "recursiveReferences": 561,
+    "aliasFilesVerified": 464,
+    "pathsRemoved": 4,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T142320Z",
+      "openstock-openstock:rollback-20261101T135132Z",
+      "openstock-openstock:rollback-20261031T195704Z"
+    ],
+    "adapterRollbackUnchanged": true
+  },
+  "businessEvidence": "/Users/hinaw/openstock/.llm-wiki/guides/assets-release-20261101.json"
+}

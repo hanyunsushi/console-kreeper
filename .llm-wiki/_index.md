@@ -67,3 +67,5 @@ updated: 2026-10-22
 - [Logo and route scrolling release](guides/logo-scroll-release-20261024.json) - Scoped overlay cause, runtime acceptance and recovery.
 
 - [Heju AI frontend publication](guides/heju-release-20261024.json) - Native/API integration, synchronized Kreepai artifact, verification and recovery boundary.
+
+- [OpenStock现金、历史与数据源发布](guides/openstock-assets-release-20261101.json)
