@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-02",
+  "hostCommit": "0367fa5229f7d6679ecd7285fe6383e8557749a7",
+  "sourceCommit": "f02da14fc89c83b3a518683ac7cc0c3315033213",
+  "console": "console-20261102-openstock-sidebar-a",
+  "previousConsole": "console-20261102-openstock-pages-a",
+  "consoleFiles": 1221,
+  "retainedOtherAppsFiles": 1151,
+  "retention": {
+    "kept": [
+      "console-20261102-openstock-sidebar-a",
+      "console-20261102-openstock-pages-a",
+      "console-20261101-openstock-assets-b",
+      "console-20261101-openstock-assets-a"
+    ],
+    "manifestFilesVerified": 4882,
+    "recursiveReferences": 579,
+    "aliasFilesVerified": 451,
+    "pathsRemoved": 2,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261101T185508Z",
+      "openstock-openstock:rollback-20261101T171206Z",
+      "openstock-openstock:rollback-20261101T142320Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "businessAndRecoveryOwner": "/Users/hinaw/openstock/.llm-wiki/guides/sidebar-navigation-release-20261102.json",
+  "actualSelectedSymbolsVerified": true
+}

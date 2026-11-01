@@ -216,3 +216,5 @@ OpenStock发布总览、我的资产（资产数据/股票行情/个人设置）
 验证见[资产分区发布回执](../guides/openstock-portfolio-pages-release-20261102.json)。
 
 资产三子页使用SF Regular GaugeWithNeedle、ChartLineUptrendXyaxisCircle、Gearshape及其真实Fill，16px原图标槽与32px菜单行保持。实际选中才Fill；OpenStock不重复提供页内三项导航或独立站历史页签。
+
+对应生产与恢复证据见[导航修正回执](../guides/openstock-sidebar-navigation-release-20261102.json)。
