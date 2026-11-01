@@ -202,3 +202,9 @@ Navigation descriptors keep stable identity separate from destination: multiple 
 OpenStock publishes overview, a watchlist parent with stock children, and portfolio. Resource links remain in the application topbar. Only OpenStock uses the published home label and its watchlist parent is route-selectable: the text navigates to and opens the list from other pages, then toggles expansion on repeated clicks while already on that list. A separate sibling disclosure button always changes expansion without navigation. Generic project/category behavior stays unchanged. The three primary entries use actual SF outline/fill pairs.
 
 `MicrofrontendNavigationItem.iconImage` carries a known stock logo through `navigationForHost`, `sidebarMenuOptions`, and navigation snapshot serialization. `navigation-icon.ts` accepts only a PNG data URL with strict base64 syntax and a32768-character bound; external URLs and SVG image data are rejected. Stock images render in the original16px icon slot as a50% circle with zero padding and object-fit:cover, matching OpenStock asset imagery. Image dimensions are explicitly bounded to16px, vertically centered in the normal32px menu row, with a single company name and ellipsis for long labels. No second ticker line is rendered. Menu/image presentation does not authorize any application action. Regression tests cover OpenStock home labeling and bounded image snapshot roundtrips.
+
+## 模态滚动锁与普通菜单间距
+
+桌面body[data-scroll-locked]仍保留16px自绘滚动轨道，margin-right为0，避免Radix锁滚动清除padding或双重补偿；移动端原有零padding!important继续覆盖。普通动作菜单由子应用保留非模态交互，真正模态编辑器仍锁滚动。
+
+Motion普通子列表使用flex column/gap:2px，清除旧Naive内行1px margin；子树首部2px保留，末部margin-bottom为0，下一同级行由父列表gap提供2px。项目48px行、普通32px行与触摸命中合同保持。与canonical设计系统assets/styles及sidebar-motion/scrollbars专页同步。

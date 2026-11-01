@@ -108,3 +108,11 @@
 .sidebar-parent-disclosure .sidebar-motion-arrow { position:static; opacity:.5; display:grid; place-items:center; }
 .sidebar-parent-disclosure:hover { color:var(--accent); }
 .sidebar-parent-disclosure:focus-visible { outline:2px solid var(--sidebar-ring); outline-offset:-2px; }
+
+/* 侧边栏：Motion子菜单由单一gap负责2px间距，移除旧Naive内行的重复margin。 */
+.sidebar-menu .motion-sidebar-menu .n-submenu-children .n-menu-item,
+.sidebar-menu .motion-sidebar-menu .n-submenu-children .n-submenu { margin:0 !important; }
+
+/* 侧边栏：普通子树与顶层共用2px节奏；尾部不叠加子树margin与父列表gap。 */
+.motion-sidebar-menu .sidebar-submenu-motion-list { display:flex;flex-direction:column;gap:2px; }
+.sidebar-menu .motion-sidebar-menu .n-submenu-children:not([data-motion-pop-id]) { margin-bottom:0 !important; }
