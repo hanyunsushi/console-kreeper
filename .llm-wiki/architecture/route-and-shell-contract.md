@@ -214,3 +214,5 @@ Motion普通子列表使用flex column/gap:2px，清除旧Naive内行1px margin�
 OpenStock发布总览、我的资产（资产数据/股票行情/个人设置）、自选股（公司叶子）的真实菜单树。Host保留该顺序、路径和子菜单，资产父项使用sidebarRouteSelectable，余额和凭据归属由子应用负责。总览使用GridCircle/GridCircleFill；项目图标不变。三个嵌套路径有独立fallback标题，个人设置不再从应用账户下拉菜单进入。真实权限和API校验继续属于OpenStock，菜单可见性不授权。
 
 验证见[资产分区发布回执](../guides/openstock-portfolio-pages-release-20261102.json)。
+
+资产三子页使用SF Regular GaugeWithNeedle、ChartLineUptrendXyaxisCircle、Gearshape及其真实Fill，16px原图标槽与32px菜单行保持。实际选中才Fill；OpenStock不重复提供页内三项导航或独立站历史页签。

@@ -94,6 +94,10 @@ function menuOptions(key: ProjectKey): MenuOption[] {
     ...item,
     ...(key === 'openstock' && item.key === 'openstock:watchlist' ? { sidebarRouteSelectable: true, sidebarSymbol: 'Bookmark', sidebarSelectedSymbol: 'BookmarkFill' } : {}),
     ...(key === 'openstock' && item.key === 'openstock:portfolio' ? { sidebarRouteSelectable: true, sidebarSymbol: 'WalletBifold', sidebarSelectedSymbol: 'WalletBifoldFill' } : {}),
+    // 侧边栏 / 卡片SVG：资产子页与独立站同一语义配对，真实选中才Fill。
+    ...(key === 'openstock' && item.key === 'openstock:portfolio-assets' ? { sidebarSymbol: 'GaugeWithNeedle', sidebarSelectedSymbol: 'GaugeWithNeedleFill' } : {}),
+    ...(key === 'openstock' && item.key === 'openstock:portfolio-stocks' ? { sidebarSymbol: 'ChartLineUptrendXyaxisCircle', sidebarSelectedSymbol: 'ChartLineUptrendXyaxisCircleFill' } : {}),
+    ...(key === 'openstock' && item.key === 'openstock:portfolio-settings' ? { sidebarSymbol: 'Gearshape', sidebarSelectedSymbol: 'GearshapeFill' } : {}),
     ...(item.key === homePath ? key === 'openstock' && (sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated) ? { sidebarSymbol: 'GridCircle', sidebarSelectedSymbol: 'GridCircleFill' } : { sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' } : {}),
     ...(item.children ? { children: decorate(item.children) } : {}),
   }))
