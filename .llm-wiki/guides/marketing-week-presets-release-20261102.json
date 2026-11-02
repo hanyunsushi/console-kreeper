@@ -1,0 +1,119 @@
+{
+  "releaseId": "console-20261102-marketing-week-dates-a",
+  "previous": "console-20261102-sub2api-v0219-a",
+  "source": "5d6854a0a4c936c42fe0d167a71461f8b7bb60d2",
+  "image": "marketing-dashboard:week-dates-5d6854a",
+  "imageId": "sha256:857dcc535f99d3783cc52eda62040c25da568fb23137cd746696dfa155600022",
+  "manifestEntries": 1224,
+  "manifestSha256": "d450335a266d8d683f8ece855f393076874ad9dbbb6b003c1b79c5f528ac0a0e",
+  "healthyContainers": 12,
+  "otherContainersUnchanged": 11,
+  "concurrentOpenStockContainersChanged": [],
+  "servicesUnchanged": true,
+  "protectedExistingFilesUnchanged": 15,
+  "businessDataUnchanged": true,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261102-marketing-stock-transfer-a",
+    "console-20261102-marketing-week-dates-a",
+    "console-20261102-openstock-sidebar-a",
+    "console-20261102-sub2api-v0219-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:week-dates-5d6854a",
+    "marketing-dashboard:stock-transfer-8c53d21",
+    "marketing-dashboard:targets-0eb04af",
+    "marketing-dashboard:echarts-a6052b7"
+  ],
+  "baseline": "console-20261102-sub2api-v0219-a",
+  "preservedHostAndOtherAppFiles": 1196,
+  "change": {
+    "function": "src/datePeriods.ts::getPresetRange",
+    "problem": "Week end day was applied in the current month instead of the computed Monday month.",
+    "beforeOn20261102": {
+      "start": "2026-10-26",
+      "end": "2026-12-02"
+    },
+    "afterOn20261102": {
+      "start": "2026-10-26",
+      "end": "2026-11-01"
+    },
+    "semantics": "Complete local Monday-to-Sunday weeks; Apply/Cancel and quarter/year ranges preserved.",
+    "scope": [
+      "scripts/date-periods.test.mjs",
+      "src/datePeriods.ts"
+    ],
+    "businessDataUnchanged": true
+  },
+  "validation": {
+    "tests": 109,
+    "dateRegressionCases": 4,
+    "timezones": [
+      "Asia/Shanghai",
+      "America/New_York"
+    ],
+    "preFixRegressionFailed": true,
+    "standaloneAndMfeTypeBuildsPassed": true,
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261102-marketing-week-dates-a",
+      "httpChecks": 56,
+      "assetDigests": 29
+    },
+    "productionBrowser": {
+      "realSSO": true,
+      "console": {
+        "cutoff": "2026-11-01",
+        "open": true,
+        "periodNote": "当前期 2026-10-01 至 2027-03-31，计入 32/182 天；此前各期及公式固定项全额计入。",
+        "rows": 4
+      },
+      "standalone": {
+        "label": "统计日期范围: 2026/10/26 – 2026/11/1",
+        "cutoff": "2026-11-01"
+      },
+      "lastWeekDays": 7,
+      "thisWeek": "2026-11-02 through 2026-11-08",
+      "cancelPreservesCommittedRange": true,
+      "nativeBrowserErrors": 0
+    },
+    "docs": {
+      "changedScopeErrors": 0,
+      "authoritySymlinksValid": true,
+      "existingUnrelatedWarningsPreserved": true
+    }
+  },
+  "recovery": {
+    "baselines": {
+      "marketing": "/home/ubuntu/oci-recovery/marketing/20261102T082205Z",
+      "console": "/home/ubuntu/oci-recovery/console/20261102T082252Z"
+    },
+    "offhost": "~/.local/share/oci-recovery/20261102-marketing-week-dates/",
+    "verification": {
+      "consoleFilesVerified": 1224,
+      "imageConfigDigest": "sha256:4de1beb262213a74a310fe652688ca2b57efabaf9a76b8f5fa9d042886fa8082",
+      "imageManifestDigest": "sha256:857dcc535f99d3783cc52eda62040c25da568fb23137cd746696dfa155600022",
+      "runtimeImageIdIsManifestDigest": true,
+      "imageManifestAndLayersVerified": true,
+      "architecture": "arm64",
+      "layers": 12,
+      "sourceBundleVerified": true,
+      "privatePermissions": "0700/0600",
+      "encrypted": false,
+      "fullRestoreDrill": false
+    }
+  },
+  "retention": {
+    "currentPlusThree": true,
+    "manifestFilesVerified": 4890,
+    "staticReferencesVerified": 1364,
+    "sealAndApply": true,
+    "removedPaths": 3,
+    "removedImage": "marketing-dashboard:zoom-339073b",
+    "concurrentSub2apiCloseoutPreserved": true
+  },
+  "limitations": [
+    "Physical touch, other engines, new sidebar/menu geometry and full startup recovery not tested."
+  ],
+  "evidence": "/Users/hinaw/marketing-dashboard/outputs/release-week-presets-20261102 (ignored)"
+}

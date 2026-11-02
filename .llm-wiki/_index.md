@@ -5,6 +5,9 @@ updated: 2026-10-22
 
 [Project Authority](../agent.md)
 
+- [周快捷跨月修复](guides/marketing-week-presets-release-20261102.json) - 上周/本周完整七天、生产验收与恢复保留。
+
+
 - [股转对比双入口发布](guides/marketing-stock-transfer-release-20261102.json) - 独立条形、生产数据、恢复及保留验收。
 
 
