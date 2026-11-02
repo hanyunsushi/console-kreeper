@@ -5,6 +5,9 @@ updated: 2026-10-22
 
 [Project Authority](../agent.md)
 
+- [股转对比双入口发布](guides/marketing-stock-transfer-release-20261102.json) - 独立条形、生产数据、恢复及保留验收。
+
+
 - [营销金额与目标表发布](guides/marketing-targets-release-20261030.json) - 双入口、目标隐私及生产验证。
 
 

@@ -1,0 +1,151 @@
+{
+  "releaseId": "console-20261102-marketing-stock-transfer-a",
+  "previous": "console-20261102-openstock-sidebar-a",
+  "source": "8c53d21dd48e685c03014d6b278587c3c3072995",
+  "image": "marketing-dashboard:stock-transfer-8c53d21",
+  "imageId": "sha256:35698832b76be5499fe5582dd84deb276505a29b0b4a29539a5035f461dc6079",
+  "manifestEntries": 1221,
+  "manifestSha256": "549dd1d6719594bf52399290b4ca6de775ddbf34fafe80cbf10acf4ef7f099db",
+  "healthyContainers": 12,
+  "otherContainersUnchanged": 11,
+  "concurrentOpenStockContainersChanged": [],
+  "servicesUnchanged": true,
+  "protectedExistingFilesUnchanged": 14,
+  "stockTransferOnlyAdditiveBusinessData": true,
+  "mountsUnchanged": true,
+  "retainedConsole": [
+    "console-20261101-openstock-assets-b",
+    "console-20261102-marketing-stock-transfer-a",
+    "console-20261102-openstock-pages-a",
+    "console-20261102-openstock-sidebar-a"
+  ],
+  "retainedMarketingImages": [
+    "marketing-dashboard:stock-transfer-8c53d21",
+    "marketing-dashboard:targets-0eb04af",
+    "marketing-dashboard:echarts-a6052b7",
+    "marketing-dashboard:zoom-339073b"
+  ],
+  "baseline": "console-20261102-openstock-sidebar-a",
+  "preservedHostAndOtherAppFiles": 1193,
+  "scope": {
+    "sourceFiles": [
+      "src/App.tsx",
+      "src/styles.css",
+      "src/data.ts",
+      "src/stockTransfer.ts",
+      "server/result-dictionary-server.mjs",
+      "scripts/package-production.mjs",
+      "scripts/production-web.test.mjs",
+      "scripts/import_stock_transfer.py",
+      "scripts/stock-transfer.test.mjs",
+      "scripts/stock-transfer-api.test.mjs",
+      "package.json",
+      ".llm-wiki/architecture/overview.md",
+      ".llm-wiki/guides/design-system-audit.md",
+      ".llm-wiki/guides/stock-transfer-comparison.md",
+      "config/data-sources.json",
+      ".llm-wiki/_index.md",
+      ".llm-wiki/architecture/data-flow.md",
+      ".llm-wiki/_sync-state.md"
+    ],
+    "cleanCommittedWorktree": true,
+    "stockTransferOnlyAdditiveBusinessData": true,
+    "existingSalesIncomeStateTargetsAndConfigPreserved": true,
+    "unrelatedDirtyWorkPreserved": true
+  },
+  "validation": {
+    "cleanSourceTests": 105,
+    "standaloneAndMfeTypeBuilds": true,
+    "productionData": {
+      "salesRows": 1578,
+      "projectDateReconciliations": 21,
+      "currentPeriod20of182": true,
+      "fixedFormulaTermsPreserved": true,
+      "sourceWorkbookHashVerified": true
+    },
+    "origin": {
+      "httpChecks": 42,
+      "assetDigests": 18
+    },
+    "public": {
+      "allPassed": true,
+      "releaseId": "console-20261102-marketing-stock-transfer-a",
+      "httpChecks": 56,
+      "assetDigests": 29
+    },
+    "realAuthenticatedBrowser": {
+      "realAuthenticatedProduction": true,
+      "entrypoints": [
+        "standalone",
+        "Console"
+      ],
+      "desktopWidth": 1280,
+      "mobileWidth": 360,
+      "independentTableCellsChecked": 160,
+      "barPairsMeasured": 48,
+      "tableRows": 4,
+      "tableColumns": 12,
+      "separateBarsHeight": 14,
+      "barGap": 6,
+      "blueOrangeMapped": true,
+      "defaultExpandedTable": true,
+      "date20of182": true,
+      "projectsChecked": 3,
+      "noDocumentHorizontalOverflow": true,
+      "mobileTableKeyboardHorizontalScroll": {
+        "client": 260,
+        "scroll": 1210,
+        "scrollLeftAfterKeys": 11
+      },
+      "browserErrors": 0,
+      "limitations": [
+        "Physical touchscreen, other engines and full startup restore not newly tested."
+      ]
+    },
+    "documentation": {
+      "changedScopeErrors": 0,
+      "authoritySymlinksValid": true,
+      "indexCoveragePassed": true,
+      "existingOutOfScopeWarnings": {
+        "marketingStagedExternalLinks": 3,
+        "consoleUntrackedAnchors": 2
+      },
+      "existingWarningsPreserved": true
+    }
+  },
+  "recovery": {
+    "baselines": {
+      "marketing": "/home/ubuntu/oci-recovery/marketing/20261102T070857Z",
+      "console": "/home/ubuntu/oci-recovery/console/20261102T070944Z"
+    },
+    "offhost": "~/.local/share/oci-recovery/20261102-marketing-stock-transfer/",
+    "offhostVerification": {
+      "consoleFilesVerified": 1221,
+      "imageConfigDigest": "sha256:c7b13af81aad4566f9a8f9ac045897253fb1d91acfa463a3d4d0ea0bb73e0f3c",
+      "imageManifestDigest": "sha256:35698832b76be5499fe5582dd84deb276505a29b0b4a29539a5035f461dc6079",
+      "runtimeImageIdIsManifestDigest": true,
+      "imageManifestAndLayersVerified": true,
+      "architecture": "arm64",
+      "layers": 12,
+      "sourceBundleVerified": true,
+      "stockTransferSnapshotVerified": true,
+      "privatePermissions": "0700/0600",
+      "encrypted": false,
+      "fullRestoreDrill": false
+    }
+  },
+  "retention": {
+    "sealAndApply": true,
+    "currentPlusThree": true,
+    "manifestFilesVerified": 4883,
+    "staticReferencesVerified": 1244,
+    "aliasReferenceFilesMatched": 1079,
+    "removedPaths": 4,
+    "removedImage": "marketing-dashboard:controls-6fee5c2"
+  },
+  "limitations": [
+    "Source room without subscription date remains unresolved; no date fabricated.",
+    "Physical touchscreen, other browser engines and full startup restore not newly tested."
+  ],
+  "evidence": "/Users/hinaw/marketing-dashboard/outputs/release-stock-transfer-20261102 (ignored)"
+}
