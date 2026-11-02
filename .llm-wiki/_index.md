@@ -26,6 +26,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [Sub2API 0.2.19 发布回执](guides/sub2api-upstream-v0219-release-20261102.json) - 双入口、迁移、恢复及验证边界
+
 - [Console自选股紧凑菜单](guides/openstock-menu-release-20261030.json) - 32px菜单、16pxLogo、单行名称与静态发布验收。
 
 - [OpenStock圆形Logo与自选折叠](guides/openstock-circle-release-20261030.json) - 资产品牌满铺、当前页重复点击折叠与双入口验收。
