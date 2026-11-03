@@ -1,13 +1,9 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-02
-baseline_commit: 97d9eda9b4c2d7f14474f16eafe5d76870aabfff
+updated: 2026-11-03
+baseline_commit: a82ac73
 ---
 
-# Current scope
+Local sticky MotionRail now defines layoutRoot while the existing MotionScroll targets the real navigation element. Ownership: [Shell contract](architecture/route-and-shell-contract.md); local scope and production boundary: [authority](../agent.md). Original intermittent bounce was not consistently reproduced;277 sampled post-change frames showed zero vertical sidebar movement.49 Host tests and typecheck passed. This patch is not deployed; existing unrelated audits, schema/index/runtime documentation and demos remain separate.
 
-OpenStock-only immutable static release, derived from the actual marketing-week-dates release. Host source0367fa5 is unchanged; only bootstrap paths relocated. Ownership: [authority](../agent.md) and [receipt](guides/openstock-golden-card-release-20261102.json); financial behavior and native runtime stay in OpenStock authority.
-
-1224manifest,1191unchanged Host/other-app files,86public full checks,8large-font ranges and read-only authenticated desktop black-card checks passed. Current plus three complete rollback trees,4893manifest/583recursive references/466alias resources verified, precise seal/apply cleanup and subsequent runtime/data checks passed. Private complete artifact and recovery manifests verified; no full startup recovery drill. No new production mobile/physical-touch/OS reduced-motion/other-engine acceptance.
-
-Authority symlink and changed-document links verified. Existing index/schema/runtime audit, untracked audits/demos and all concurrent source work remain outside this documentation commit.
+OpenStock系统设置新增Gearshape/GearshapeFill叶子映射，复用现有静态group导航合同；页面、有效管理员声明过滤和账户按钮/标签由OpenStock负责。Host类型/测试/构建及本地编译Shell+MFE静态后台标题、路由和选中图形通过，未部署。实施和合成配置验证归OpenStock权威；既有并行审计与MotionRail修改保留。

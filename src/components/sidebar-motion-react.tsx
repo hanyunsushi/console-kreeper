@@ -162,6 +162,7 @@ function RailLabel({item,collapsed,reduce,projectChild}:{item:MenuOption;collaps
  // 项目披露的y/blur仍由物理父行执行；文字回接整栏祖先，避免open/closed同名状态串用。
  return projectChild?<MotionContext.Provider value={rail}>{label}</MotionContext.Provider>:label
 }
+// 侧边栏 / 组件绘制动画：sticky壳层是投影坐标根，正文滚动或短页回顶不补偿到整栏；nav独立layoutScroll。
 // 附件2的根motion直接驱动现有aside，React菜单树仍在此真实DOM祖先内；不再跨两套动画引擎。
 const ExistingRail=forwardRef<HTMLElement,{target:HTMLElement;children?:ReactNode}>(function ExistingRail({target,children},ref){useImperativeHandle(ref,()=>target,[target]);return <>{children}</>})
 const MotionRail=motion.create(ExistingRail)
@@ -170,7 +171,7 @@ export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value
 export function SidebarMotion(props:SidebarMotionProps){
  const reduce=useReducedMotion(),uid=useId(),rail=props.host.closest<HTMLElement>('.app-sider')
  const groups=groupItems(props.options)
- return <MotionRail target={rail??props.host} initial={false} animate={props.collapsed?'closed':'open'} variants={rail?{open:{width:'264px'},closed:{width:'72px'}}:{open:{},closed:{}}} transition={reduce?{duration:0}:RAIL_TRANSITION}>
+ return <MotionRail target={rail??props.host} layoutRoot initial={false} animate={props.collapsed?'closed':'open'} variants={rail?{open:{width:'264px'},closed:{width:'72px'}}:{open:{},closed:{}}} transition={reduce?{duration:0}:RAIL_TRANSITION}>
   <motion.div variants={RAIL_CONTENT_VARIANTS}>
    <MotionScroll target={props.host.closest<HTMLElement>('nav')??props.host} layoutScroll>
    <motion.div className="n-menu motion-sidebar-menu" role="menu" variants={RAIL_STAGGER_VARIANTS}>

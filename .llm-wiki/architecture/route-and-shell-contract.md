@@ -217,4 +217,8 @@ OpenStock发布总览、我的资产（资产数据/股票行情/个人设置）
 
 资产三子页使用SF Regular GaugeWithNeedle、ChartLineUptrendXyaxisCircle、Gearshape及其真实Fill，16px原图标槽与32px菜单行保持。实际选中才Fill；OpenStock不重复提供页内三项导航或独立站历史页签。
 
+OpenStock可按有效管理员声明发布独立`group:true`“后台”及`admin-system-settings`“系统设置”叶子；复用现有静态group渲染，不生成标题按钮、图标、箭头或折叠状态。Host为新叶子映射Gearshape/GearshapeFill，保留原路径`/openstock/admin/data-sources`；普通/匿名/过期声明不由Host补造后台。账户身份和设置控件属于子应用，实施与本地验证见[OpenStock权威](/Users/hinaw/openstock/agent.md)。
+
 对应生产与恢复证据见[导航修正回执](../guides/openstock-sidebar-navigation-release-20261102.json)。
+
+侧栏组件绘制动画以真实sticky aside（MotionRail layoutRoot）作为独立投影坐标根，nav上的layoutScroll仅补偿导航自身滚动；正文滚动和短页回顶不应驱动整栏纵向补偿。原layoutId共享面、宽度与子项variants保持。

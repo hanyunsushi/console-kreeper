@@ -1,7 +1,7 @@
 ---
 title: Wiki Schema
-updated: 2026-10-30
-last_synced_commit: 0775a32bae64634dc822f5d0e3190624494deae0
+updated: 2026-11-03
+last_synced_commit: a82ac73c63b44ab916e1bd6094028daf6b191d4d
 commit_policy: committed
 authority_entry: ../agent.md
 ---
@@ -35,6 +35,7 @@ authority_entry: ../agent.md
 - `src/contracts/`: microfrontend and contextual topbar contracts.
 - `src/router/`: host-owned browser routes.
 - `src/styles/`: first design system and host-only styles.
+- `demos/apple-svg-motion/`: launcher for the canonical shared SVG showcase (full5191 #svg / standalone5192); no Host product route. Formal SVG contracts/assets belong to kreeper-first-design-system.
 
 # Wiki Conventions
 

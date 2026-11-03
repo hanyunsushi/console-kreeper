@@ -97,7 +97,7 @@ function menuOptions(key: ProjectKey): MenuOption[] {
     // 侧边栏 / 卡片SVG：资产子页与独立站同一语义配对，真实选中才Fill。
     ...(key === 'openstock' && item.key === 'openstock:portfolio-assets' ? { sidebarSymbol: 'GaugeWithNeedle', sidebarSelectedSymbol: 'GaugeWithNeedleFill' } : {}),
     ...(key === 'openstock' && item.key === 'openstock:portfolio-stocks' ? { sidebarSymbol: 'ChartLineUptrendXyaxisCircle', sidebarSelectedSymbol: 'ChartLineUptrendXyaxisCircleFill' } : {}),
-    ...(key === 'openstock' && item.key === 'openstock:portfolio-settings' ? { sidebarSymbol: 'Gearshape', sidebarSelectedSymbol: 'GearshapeFill' } : {}),
+    ...(key === 'openstock' && (item.key === 'openstock:portfolio-settings' || item.key === 'openstock:admin-system-settings') ? { sidebarSymbol: 'Gearshape', sidebarSelectedSymbol: 'GearshapeFill' } : {}),
     ...(item.key === homePath ? key === 'openstock' && (sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated) ? { sidebarSymbol: 'GridCircle', sidebarSelectedSymbol: 'GridCircleFill' } : { sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' } : {}),
     ...(item.children ? { children: decorate(item.children) } : {}),
   }))
