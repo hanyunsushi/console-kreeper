@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-03",
+  "openstockSourceCommit": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+  "hostSourceCommit": "8c840bd9489280fbddf2cc2d1663340f4cdfcbd5",
+  "hostRebuilt": false,
+  "consoleRelease": "console-20261103-openstock-select-a",
+  "activeConsole": "console-20261103-ai-sidebar-style-a",
+  "openstockFilesPreserved": 30,
+  "canonicalAuthority": "/Users/hinaw/openstock/agent.md",
+  "canonicalReceipt": "/Users/hinaw/openstock/.llm-wiki/guides/source-selector-release-20261103.json",
+  "unrelatedWorktreeChangesPreserved": true
+}

@@ -20,3 +20,8 @@ OpenStock系统设置新增Gearshape/GearshapeFill叶子映射，复用现有静
 ## OpenStock后台发布同步（2026-11-03）
 
 Doc Impact Map：Host静态分组/SF叶子与投影根归Shell；OpenStock控件、有效管理员身份及业务权限归其Wiki；双入口实际运行、并行AI保留和恢复/retention归权威及[脱敏回执](guides/openstock-admin-workspace-release-20261103.json)。本批1226文件、其他应用1156文件保留，清理后4900manifest/595递归引用/466兼容资源通过。原有AI发布文档保留，不回退其192文件；本机审计/示范和runtime指南dirty内容不纳入本次。生产管理员声明过期，正向验收待重新登录；侧栏原偶发问题未稳定复现，未宣称根除。last_synced为收尾前HEAD985d785，agent.md仍有效，链接/JSON/diff lint通过（22页/351本地链接）。
+
+
+## OpenStock来源选择器发布同步（2026-11-03）
+
+Doc Impact Map：控件实现归OpenStock前端设计，双入口发布/恢复/Web清理归其权威；Host只登记[发布入口](guides/openstock-source-selector-release-20261103.json)。a4ecce8股票源码和30文件在并行ai-sidebar-style-a中保持，Host8c840bd未重建。管理员过期阻止正向线上菜单验收，未绕过期限。既有审计/示范、runtime指南和索引dirty内容保留，文档-only提交不重建。

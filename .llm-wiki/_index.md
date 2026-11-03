@@ -83,3 +83,5 @@ updated: 2026-10-22
 - [Heju AI frontend publication](guides/heju-release-20261024.json) - Native/API integration, synchronized Kreepai artifact, verification and recovery boundary.
 
 - [OpenStock现金、历史与数据源发布](guides/openstock-assets-release-20261101.json)
+
+- [OpenStock来源选择器发布](guides/openstock-source-selector-release-20261103.json)
