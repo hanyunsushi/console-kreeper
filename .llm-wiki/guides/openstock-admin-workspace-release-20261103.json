@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-03",
+  "sourceCommit": "b592edc2380cb32ac8a67c5c3c46525b0062fe88",
+  "hostCommit": "8c840bd9489280fbddf2cc2d1663340f4cdfcbd5",
+  "console": "console-20261103-openstock-admin-a",
+  "previousConsole": "console-20261103-sub2api-sf-a",
+  "consoleFiles": 1226,
+  "retainedOtherAppsFiles": 1156,
+  "preservedAICommit": "528cffcedf9b442c999941915e4f83eeef2a758a",
+  "runtime": {
+    "containersHealthy": 12,
+    "unrelatedContainersUnchanged": 11,
+    "servicesUnchanged": 3,
+    "envUnchanged": true,
+    "mongoVolumesUnchanged": true,
+    "image": "sha256:eab0219d60012a720c8234ca1ee31277375e11ee6cd905165d2f5baa5f3fa88a",
+    "revision": "b592edc2380cb32ac8a67c5c3c46525b0062fe88",
+    "console": "console-20261103-openstock-admin-a",
+    "adapterUnchanged": true
+  },
+  "retention": {
+    "kept": [
+      "console-20261103-openstock-admin-a",
+      "console-20261103-sub2api-sf-a",
+      "console-20261102-openstock-golden-a",
+      "console-20261102-marketing-week-dates-a"
+    ],
+    "manifestFilesVerified": 4900,
+    "recursiveReferences": 595,
+    "aliasFilesVerified": 466,
+    "pathsRemoved": 3,
+    "imageTagsRemoved": 2,
+    "webRollbackTags": [
+      "openstock-openstock:rollback-20261103T030051Z",
+      "openstock-openstock:rollback-20261102T091424Z",
+      "openstock-openstock:rollback-20261101T185508Z"
+    ],
+    "adapterRollbackUnchanged": true,
+    "postCleanupRuntimeAndQuotesPassed": true
+  },
+  "limits": [
+    "Original intermittent sidebar bounce was not consistently reproduced; layoutRoot/layoutScroll mitigation is not a proven root-cause resolution.",
+    "Positive production administrator UI acceptance remains pending a fresh trusted Authentik login; role expiry was not bypassed.",
+    "Responsive admin acceptance used local compiled fixtures, not production physical mobile devices.",
+    "No new physical touch, OS reduced-motion or cross-engine acceptance.",
+    "Full startup recovery was not rehearsed.",
+    "No real financial, preference or provider-key writes were performed.",
+    "Existing unrelated design-source hashes and worktree edits were preserved."
+  ],
+  "openstockAuthority": "/Users/hinaw/openstock/agent.md",
+  "openstockReceipt": "/Users/hinaw/openstock/.llm-wiki/guides/admin-workspace-release-20261103.json",
+  "recovery": {
+    "path": "/home/ubuntu/oci-recovery/console/20261103T025805Z",
+    "validation": "no database in this project"
+  },
+  "privateCopy": "/Users/hinaw/.local/share/oci-recovery/20261103-openstock-admin"
+}
