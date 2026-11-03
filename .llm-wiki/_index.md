@@ -29,6 +29,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [AI设计系统与SF双入口发布](guides/sub2api-design-system-release-20261103.json) - AI定向产物、并行current保留、恢复及验收边界
+
 - [Sub2API 0.2.19 发布回执](guides/sub2api-upstream-v0219-release-20261102.json) - 双入口、迁移、恢复及验证边界
 
 - [Console自选股紧凑菜单](guides/openstock-menu-release-20261030.json) - 32px菜单、16pxLogo、单行名称与静态发布验收。
