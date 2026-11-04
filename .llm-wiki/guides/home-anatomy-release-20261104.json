@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "date": "2026-11-04",
+  "status": "published",
+  "release_id": "console-20261104-home-anatomy-a",
+  "previous": "console-20261104-ai-nav-svg-a",
+  "source_commit": "ff30f1fe666ec46a858e7186db814a03106886ac",
+  "source_clean": true,
+  "product_version": "0.1.0",
+  "scope": "Console root homepage only: interactive anatomy, fixed black content and selector, five manifest-owned application-title links, continuous tour; persistent Host chrome and child business contracts retained",
+  "preservation": {
+    "child_files_byte_identical": 1186,
+    "child_provenance_retained": true,
+    "ai_source": "8a12fa2856573984857f923754ac674c8180e3bd",
+    "openstock_source": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82",
+    "containers_unchanged": 12,
+    "services_and_formal_mounts_unchanged": true,
+    "configuration_and_restarts_unchanged": true,
+    "concurrent_release": "Baseline advanced from ai-sidebar-style-a to ai-nav-svg-a; runtime guard refused stale installation; candidate rederived before activation"
+  },
+  "artifact": {
+    "manifest_files": 1231,
+    "manifest_sha256": "abbddefb7c3b47c9470d2948ec4f360bf601c11815969a00e72b0353d9055165",
+    "archive_sha256": "a9dc5f9d43128bf72442dcd36469529a5c4a20cd41438117952fef94d393c709",
+    "archive_bytes": 185571747,
+    "source_sha256": "56361267e414457810e7056659253fa0c0e825c7c7dab0bdf044fd3f5137ce3c"
+  },
+  "validation": {
+    "host_tests": 49,
+    "typecheck_and_clean_archive_build": "passed",
+    "source_fingerprint_unchanged_during_build": true,
+    "origin_routes": 9,
+    "origin_resource_digests": 24,
+    "public_checks": 36,
+    "public_resource_digests": 29,
+    "production_browser": {
+      "browser": "Codex in-app browser",
+      "desktop": {
+        "width": 1280,
+        "height": 720
+      },
+      "phone": {
+        "width": 390,
+        "height": 844
+      },
+      "black_content_and_track": true,
+      "no_theme_button": true,
+      "five_tabs": true,
+      "no_document_overflow": true,
+      "tour_and_motion": true,
+      "title_link_round_trip": "Kreeproxy title -> actual server monitor -> Console home",
+      "console_errors": 0
+    },
+    "local_browser": "1167/768/390px; 15 title href checks; five fixture route round-trips and stopped detached animation; reduced-motion selection preserved",
+    "build_warnings": [
+      "existing Motion use-client notices",
+      "large Host and lazy homepage chunks"
+    ],
+    "vendor_license_whitespace": "Original OFL texts retained verbatim"
+  },
+  "recovery": {
+    "baseline": "/home/ubuntu/oci-recovery/console/20261104T094436Z",
+    "offhost_directory": "~/.local/share/oci-recovery/20261104-console-home-anatomy/",
+    "backup_files_verified": 5,
+    "full_release_files_verified": 1231,
+    "source_archive_retained": true,
+    "permissions": "0700/0600",
+    "restore_drill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261104-home-anatomy-a",
+      "console-20261104-ai-nav-svg-a",
+      "console-20261103-ai-sidebar-style-a",
+      "console-20261103-openstock-select-a"
+    ],
+    "verified_manifest_files": 4909,
+    "static_file_references": 31901,
+    "compatibility_files_compared": 1084,
+    "retired_release": "console-20261103-ai-sidebar-a",
+    "replacement": "console-20261103-openstock-select-a",
+    "sealed_and_applied": true,
+    "removed_paths": 2,
+    "removed_images": 0,
+    "runtime_unchanged": true,
+    "post_cleanup_manifests_and_routes_verified": true
+  },
+  "documentation": {
+    "authority_symlink": "valid",
+    "owner_guide": "architecture-anatomy.md"
+  },
+  "limits": [
+    "No new production sign-in or business writes",
+    "No all-application business workflow acceptance",
+    "No physical touch hardware or other browser engines",
+    "No full restore drill"
+  ],
+  "authority": "../../agent.md#交互架构首页发布2026-11-04",
+  "wiki_index": "../_index.md"
+}

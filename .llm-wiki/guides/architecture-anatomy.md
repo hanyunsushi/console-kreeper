@@ -1,6 +1,6 @@
 ---
 title: Console 交互架构解剖图
-updated: 2026-11-03
+updated: 2026-11-04
 sources:
   - src/views/ConsoleHomeView.vue
   - src/features/console-anatomy/interaction.mjs
@@ -34,7 +34,7 @@ Console根首页`/`由`ConsoleHomeView.vue`直接挂载Anatomy交互图。标题
 
 首页使用局部`@scope (.console-anatomy)`与独立Atlas字体别名，保留原Shift5/字体门控。动画控制器只查询自己的根节点；Vue卸载时abort全部监听，断开ResizeObserver/IntersectionObserver并取消rAF。返回首页重新挂载，不改变子应用身份或菜单。低动态保留页签与真实链接。
 
-图形素材与许可证在功能目录，原离线方案的设计依据与历史截图在交付目录。实现与验证同步到[项目权威](../../agent.md)；这是本地首页迁移，没有生产发布或业务数据写入。
+图形素材与许可证在功能目录，原离线方案的设计依据与历史截图在交付目录。实现与验证同步到[项目权威](../../agent.md)；首页已随定向Host版本发布；完整摘要、恢复与保留结果见[发布回执](home-anatomy-release-20261104.json)。图中演示不写业务数据。
 
 # 架构阅读边界
 
@@ -44,7 +44,7 @@ Console根首页`/`由`ConsoleHomeView.vue`直接挂载Anatomy交互图。标题
 - MFE 集成不使用 iframe；OpenStock 内部 TradingView 图表的 iframe 是另一层功能。
 - 同源模块相互信任，CSS scope 只负责视觉隔离。
 
-成品未连接生产 API，没有导入真实业务数据；复用Console原根路由，未发布到生产。验证结论与未测范围见 [项目权威](../../agent.md) 对应条目。
+成品未连接生产 API，没有导入真实业务数据；复用Console原根路由，生产发布状态见上述回执。验证结论与未测范围见 [项目权威](../../agent.md) 对应条目。
 
 ## See Also
 

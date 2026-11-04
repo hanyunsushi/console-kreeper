@@ -29,6 +29,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [Console交互首页发布](guides/home-anatomy-release-20261104.json) - 黑色动态首页、真实入口、并行AI保留及恢复验证。
+
 - [AI仅导航保留SF发布](guides/nav-svg-scope-release-20261104.json) - 业务SVG复原、双入口源码/运行与恢复边界
 
 - [Console 交互架构首页](guides/architecture-anatomy.md) - 五应用动态结构、真实项目入口与首页维护。
