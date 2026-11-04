@@ -29,6 +29,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [AI仅导航保留SF发布](guides/nav-svg-scope-release-20261104.json) - 业务SVG复原、双入口源码/运行与恢复边界
+
 - [Console 交互架构首页](guides/architecture-anatomy.md) - 五应用动态结构、真实项目入口与首页维护。
 
 - [AI侧栏设计样式修正](guides/ai-sidebar-style-fix-20261103.json) - 16px图标、状态继承、正式桌面/手机实测与发布边界
