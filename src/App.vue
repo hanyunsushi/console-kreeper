@@ -24,7 +24,7 @@
           :topbar-actions="remoteActions"
           :topbar-ready="topbarReady && remoteHeader.ready !== false"
           :application-header="remoteHeader.mounted"
-          :content-layout="contentLayout === 'page' ? 'page' : project?.key === 'kreepai' || project?.key === 'marketing' ? 'application' : 'content'"
+          :content-layout="!project || contentLayout === 'page' ? 'page' : project?.key === 'kreepai' || project?.key === 'marketing' ? 'application' : 'content'"
           @navigate="navigate"
           @project-select="selectProject"
           @account-select="handleAccountSelect"

@@ -5,7 +5,7 @@ updated: 2026-10-22
 
 # Project Manifests
 
-The Console root is owned by `src/views/ConsoleHomeView.vue`, which links to the existing `defaultPath` values below. It is not a third business application and does not select the first project implicitly. Brand links return to `/`; project disclosure still only expands navigation. Application version is an optional mount publication, not manifest/package metadata; see [home and version ownership](../architecture/route-and-shell-contract.md#console-home-brand-links-and-application-version).
+The Console root is owned by `src/views/ConsoleHomeView.vue`, whose right-hand application title links to the existing `defaultPath` values below; its illustration tabs and automatic tour only select explanatory content. It is not a third business application and does not select the first project implicitly. Brand links return to `/`; project disclosure still only expands navigation. Application version is an optional mount publication, not manifest/package metadata; see [home and version ownership](../architecture/route-and-shell-contract.md#console-home-brand-links-and-application-version).
 
 `src/apps/projects.ts` supplies product labels, default entry paths and initial loading titles, not a duplicated business menu. Each mounted child publishes its original permission/feature-filtered menu through `onNavigation`, plus a credential-free `{ authenticated, isAdmin, username }` snapshot through `onSession`.
 

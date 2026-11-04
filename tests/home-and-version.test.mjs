@@ -4,6 +4,7 @@ import { createServer } from 'vite'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
+import anatomyData from '../src/features/console-anatomy/generated/data.json' with { type: 'json' }
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { brandVersion, publishedVersion, mergeProjectVersion, restoreProjectVersion, saveProjectVersion } from '../src/apps/version.ts'
@@ -52,22 +53,25 @@ test('the real home and brand version render project links, an escaped actual ve
   const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: Home }, { path: '/:project(kreeproxy|kreepai|marketing|authentik|openstock)/:pathMatch(.*)*', component: { render: () => null } }] })
   await router.push('/')
   const home = await renderToString(createSSRApp({ render: () => h(RouterView) }).use(router))
-  assert.match(home, /id="console-home-title"[^>]*>Kreeper Console/)
-  assert.match(home, /href="\/kreeproxy\/"/)
-  assert.match(home, /href="\/kreepai\/home"/)
+  assert.match(home, /id="console-home-title"[^>]*>Console精妙架构，<br>直面日常痛点/)
+  assert.match(home, /id="detail-name"[^>]*href="\/openstock\/dashboard"/)
+  assert.match(home, /data-theme="dark"/)
+  assert.doesNotMatch(home, /id="theme"|data-app="all"|console-home-projects|<iframe/)
   assert.equal(router.currentRoute.value.fullPath, '/')
   assert.doesNotMatch(home, /服务器监控|正在加载/)
-  // 卡片SVG：真实首页和侧栏两条渲染路径共用同一图形，避免入口迁移遗漏。
+  // 多项目路由导航：五个讲解页签保留原卡片的真实defaultPath；讲解不挂载业务应用。
+  for (const project of projects) {
+    assert.match(home, new RegExp(`data-app="${project.key}"`))
+    assert.equal(anatomyData.apps.find(app => app.key === project.key)?.route, project.defaultPath)
+  }
+  // 侧栏图形和真实选中Fill沿用原有Shell合同。
   for (const project of projects.filter(item => item.key !== 'authentik')) {
     const pair = sidebarSymbolsForProject(project.key)
-    const card = [...home.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].find(match => match[1] === project.defaultPath)?.[2]
-    assert.ok(card?.includes(`data-icon-export="sf${pair.sidebarSymbol}"`), `${project.key} home card matches sidebar`)
     const sidebar = renderToStaticMarkup(React.createElement(SidebarMotion, {
       host: { closest: () => null }, options: [{ key: project.key, label: project.label, sidebarProject: true, ...pair }],
       collapsed: false, expandedKeys: [project.key], select() {}, toggle() {},
     }))
     assert.ok(sidebar.includes(`data-icon-export="sf${pair.sidebarSelectedSymbol}"`))
-    assert.doesNotMatch(card, /data-icon-variant="filled"/)
   }
   const shell = version => renderToString(createSSRApp({ render: () => h(Shell, {
     brandName: 'Kreeper Console', brandIcon: '/kreeper-logo.png', username: '', currentTitle: 'Console 首页', activeKey: '/',

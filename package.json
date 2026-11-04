@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "vue-tsc --noEmit",
+    "prebuild": "node scripts/build-console-anatomy.mjs",
     "build": "vue-tsc -b && vite build",
+    "anatomy:build": "node scripts/build-console-anatomy.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "index:build": "node scripts/build-frontend-index.mjs",

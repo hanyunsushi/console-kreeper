@@ -1,0 +1,42 @@
+[
+  {
+    "source": "brand/Fraunces-Variable.ttf",
+    "output": "Fraunces.woff2",
+    "source_sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+    "output_sha256": "b516d6880527634d1708d0df7accb5f1b9308e54dcd5adf7b164510e7f1b6901",
+    "bytes": 78260,
+    "derivative_family": "Kreeper Atlas Display"
+  },
+  {
+    "source": "source-han/SourceHanSerifCN-VF.woff2",
+    "output": "SerifCN.woff2",
+    "source_sha256": "42bede5723db215c274093aea98d138b3245fd742280d3313d14475ea24ce5e7",
+    "output_sha256": "39cff8d00c9a8bdd1a526c3abd0b7f8e9805e7dcf1f2e3707ccac152117ab39f",
+    "bytes": 247924,
+    "derivative_family": "Kreeper Atlas Serif"
+  },
+  {
+    "source": "inter/Inter-Variable.ttf",
+    "output": "Inter.woff2",
+    "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "output_sha256": "3a0ebcbd51ab5d52a30f4b22cfd20da29139f19a477313287bbba68ce73ccf53",
+    "bytes": 42872,
+    "derivative_family": "Kreeper Atlas Latin"
+  },
+  {
+    "source": "brand/ResourceHanRoundedCN-Regular.woff2",
+    "output": "RoundedCN.woff2",
+    "source_sha256": "d7586249f9ff627d96cf7989cdb6313c620fccd2b22b280733b75afc6225e871",
+    "output_sha256": "03b9644eb53a8611713e7bf023f36e53b4ce558998d66c6e3281b5f0d2b2958b",
+    "bytes": 110960,
+    "derivative_family": "Kreeper Atlas CJK Body"
+  },
+  {
+    "source": "roboto/Roboto-Latin.woff2",
+    "output": "Roboto.woff2",
+    "source_sha256": "6fc2179650dca25b6bd921418f353e62082da1f8b52025ed24e85088a84d9e52",
+    "output_sha256": "87b24d98114c81e0de6ba58d97eddd9061f1db63b2f6c6d878e211c8996ed01e",
+    "bytes": 38768,
+    "derivative_family": "Kreeper Atlas Numeric"
+  }
+]

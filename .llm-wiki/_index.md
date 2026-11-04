@@ -29,6 +29,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [Console 交互架构首页](guides/architecture-anatomy.md) - 五应用动态结构、真实项目入口与首页维护。
+
 - [AI侧栏设计样式修正](guides/ai-sidebar-style-fix-20261103.json) - 16px图标、状态继承、正式桌面/手机实测与发布边界
 
 - [AI侧栏跨Vue运行时修复](guides/ai-sidebar-runtime-fix-20261103.json) - 空白菜单根因、桌面真实交互、备份与保留
