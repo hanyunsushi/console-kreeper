@@ -89,6 +89,15 @@ function opticalMaps(width: number, height: number, radius: number, slab: boolea
   return {map:mapCanvas.toDataURL(), light:lightCanvas.toDataURL(), shadow:shadowCanvas.toDataURL(), scale};
 }
 
+// 顶栏：平面光学图的水平位移恒为零。保留原垂直采样，只裁去高斯核以外的水平中间面。
+function updateSamplingBounds(filter: SVGFilterElement, width: number, height: number) {
+  const halo = Math.max(32, Math.ceil(controls.blurRadius / devicePixelRatio) + 4);
+  for (const primitive of filter.children) {
+    if (!['shadowed-background', 'blurred'].includes(primitive.getAttribute('result') ?? '')) continue;
+    for (const [name, value] of Object.entries({x:-halo, y:-height, width:width + 2 * halo, height:height * 3})) primitive.setAttribute(name, String(value));
+  }
+}
+
 function makeFilter(id: string, width: number, height: number, map: string, scale: number, shadow: string) {
   const filter = svgNode('filter', {
     id, x:'-100%', y:'-100%', width:'300%', height:'300%',
@@ -137,6 +146,7 @@ function makeFilter(id: string, width: number, height: number, map: string, scal
     if (['surface-shadow', 'shadowed-background', 'blurred', 'map', 'lens'].includes(primitive.getAttribute('result') ?? '')) continue;
     for (const [name, value] of Object.entries({x:0, y:0, width, height})) primitive.setAttribute(name, String(value));
   }
+  updateSamplingBounds(filter, width, height);
   return filter;
 }
 
@@ -163,10 +173,13 @@ export function mountTopbarLiquidGlass(element: HTMLElement): () => void {
     const key = [width, height, thickness, devicePixelRatio, innerHeight].join(':');
     if (surfaceKey === key) return;
     const style = getComputedStyle(element);
-    let material = cache.get(key);
+    // 顶栏：横向每行像素相同，保留至少视口宽的完整纹理；侧栏收放复用同一光学图。
+    const textureWidth = Math.max(width, innerWidth);
+    const textureKey = [textureWidth, height, thickness, devicePixelRatio, innerHeight].join(':');
+    let material = cache.get(textureKey);
     if (!material) {
-      material = opticalMaps(width, height, 0, true, thickness);
-      cache.set(key, material);
+      material = opticalMaps(textureWidth, height, 0, true, thickness);
+      cache.set(textureKey, material);
     }
     if (!filter) {
       filter = makeFilter(`kreeper-topbar-glass-${++filterSequence}`, width, height, material.map, material.scale, material.shadow);
@@ -182,13 +195,13 @@ export function mountTopbarLiquidGlass(element: HTMLElement): () => void {
         primitive.setAttribute('width', String(width));
         primitive.setAttribute('height', String(height));
       }
+      updateSamplingBounds(filter, width, height);
     }
     surfaceKey = key;
     element.style.setProperty('--liquid-glass-filter', `url("#${filter.id}")`);
     element.style.setProperty('--liquid-glass-light', `url("${material.light}")`);
     element.style.setProperty('--liquid-glass-height', `${height}px`);
     element.style.setProperty('--liquid-glass-tint', `rgba(${controls.tint.r},${controls.tint.g},${controls.tint.b},${controls.tint.a * 0.8})`);
-    element.style.setProperty('--liquid-glass-shadow', `${controls.shadowPosition.x}px ${-controls.shadowPosition.y}px ${controls.shadowExpand}px rgba(0,0,0,${0.6 * controls.shadowFactor / 100})`);
     for (const side of ['top', 'right', 'bottom', 'left']) element.style.setProperty(`--liquid-border-${side}`, style.getPropertyValue(`border-${side}-width`));
     element.dataset.liquidGlass = 'live';
     element.dataset.glassThickness = String(thickness);

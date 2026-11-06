@@ -27,11 +27,11 @@
   -webkit-backdrop-filter: var(--liquid-glass-filter);
 }
 
-/* 顶栏：以真实折射/高光/阴影形成边缘，原高度和前景保持。 */
+/* 顶栏：保留折射与高光边缘，不向正文绘制外投影；原高度和前景保持。 */
 .layout-header[data-liquid-glass="live"] {
   border-bottom-color: transparent !important;
 }
 .layout-header[data-liquid-glass="live"]::before {
-  box-shadow: var(--liquid-glass-shadow);
+  box-shadow: none;
   clip-path: inset(0 0 -80px 0);
 }

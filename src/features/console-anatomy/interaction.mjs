@@ -1,4 +1,4 @@
-import {translateAlong,lineOnTop,onTop,cylinder,solidSvg,iso} from './kit/iso-kit.mjs';
+import {translateAlong,lineOnTop,onTop,circleRing,prepareExtrusion,solidSvg,iso} from './kit/iso-kit.mjs';
 import {demonstration,fanPath,piePaths,useProjection} from './motion.mjs';
 export function mountAnatomy(rootElement,{apps,geometry,projectProfiles,onNavigate}){
 const abort=new AbortController();let disposed=false;
@@ -12,8 +12,17 @@ let active=keys.includes(params.get('app'))?params.get('app'):keys[0];
 let running=!still.matches&&params.get('run')!=='0',touring=!still.matches&&params.get('tour')!=='0',visible=true,frame=0,last=0,tourClock=0;
 let phase=Math.max(0,Math.min(1,params.has('phase')?(Number(params.get('phase'))||0):(still.matches?.55:.35))),direction=1,flowClock=phase;
 const stage=$('.iso-stage'),root=$('[data-machine]'),nodes=new Map($$('[data-id]').map(n=>[Number(n.dataset.id),n]));
-const live=new Map($$('[data-live]').map(n=>[n.dataset.live,n])),pulses=$$('[data-wire]');let lastOrder='',hovered=null;
-const needle=({name,x,y,r,z,angle})=>live.get(name)?.setAttribute('d',lineOnTop([x,y],[x+Math.cos(angle)*r,y+Math.sin(angle)*r],z,geometry.P));
+const live=new Map($$('[data-live]').map(n=>[n.dataset.live,n])),pulses=$$('[data-wire]');let hovered=null;
+const set=(node,name,value)=>{if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
+const needle=({name,x,y,r,z,angle})=>set(live.get(name),'d',lineOnTop([x,y],[x+Math.cos(angle)*r,y+Math.sin(angle)*r],z,geometry.P));
+// 组件绘制动画：静态部件只初始化一次；伸缩部件保留同一组SVG节点和原几何精度。
+const items=geometry.items.map((item,index)=>({...item,index,node:nodes.get(item.id),sort:item.key,
+ extrusion:item.stretch?prepareExtrusion(circleRing(item.stretch.x,item.stretch.y,item.stretch.r,24),geometry.P,{convex:true,bevel:.2}):null,paths:null}));
+const moving=items.filter(item=>item.stretch||item.fade||item.move.some(Boolean));
+items.filter(item=>!moving.includes(item)).forEach(item=>item.node.setAttribute('transform',translateAlong(geometry.P,[0,0,0])));
+const nodeGroups=Array.from({length:3},(_,i)=>$$(`[data-part="proxy.node-led${i}"], [data-part^="proxy.node-cable${i}:"]`));
+const channelGroups=Array.from({length:3},(_,i)=>$$(`[data-part="gpu.upstream-io${i}"]`));
+const wheelA=iso([-221,122,29],geometry.P);let needsSort=true,lastNode=-1,lastChannel=-1,lastPie='';
 // 路由切换组件：单一跟随面按按钮实测，悬浮/键盘聚焦不改变真实选中。
 function followTab(button){
  if(!button)return;
@@ -43,19 +52,40 @@ function panel(){
 }
 function select(key,user=true){active=key;tourClock=0;panel();stage.dataset.active=active;if(user)$('#announce').textContent=projectProfiles[key].name+'，'+projectProfiles[key].kind;run();}
 function place(){
- const demoState=demonstration(phase,'all',flowClock),values=demoState.s,current=geometry.items.map(item=>({...item,value:values[item.ride]||0})).map(item=>({...item,sort:item.key+item.lift*item.value})).sort((a,b)=>a.sort-b.sort);
- current.forEach(item=>{const n=nodes.get(item.id);if(item.fade)n.style.opacity=demoState.noteAlpha[Number(item.fade.at(-1))].toFixed(4);if(item.stretch){const r=item.stretch;const h=r.h+r.travel*item.value;if(n.dataset.height!==h.toFixed(3)){n.innerHTML=solidSvg(cylinder(r.x,r.y,r.r,r.down?r.z-r.travel*item.value:r.z,h,geometry.P,24,.2),{tone:'hi'});n.dataset.height=h.toFixed(3);}n.removeAttribute('transform');}else n.setAttribute('transform',translateAlong(geometry.P,item.move.map(v=>v*item.value)));});
- const order=current.map(i=>i.id).join(',');if(order!==lastOrder){const f=document.createDocumentFragment();current.forEach(i=>f.append(nodes.get(i.id)));root.append(f);lastOrder=order;}
- pulses.forEach(n=>n.setAttribute('stroke-dashoffset',String(-demoState.wireOffset+Number(n.dataset.wire.at(-1))*4)));
- const wheelA=iso([-221,122,29],geometry.P),wheelB=iso([-221,122+Math.cos(demoState.printerAngle)*6.6,29+Math.sin(demoState.printerAngle)*6.6],geometry.P);
- live.get('printer-wheel').setAttribute('d',`M${wheelA.join(' ')}L${wheelB.join(' ')}`);
- live.get('ai-count').textContent=demoState.completed+' / 5';
- for(let i=0;i<2;i++)live.get('gpu-fan'+i).setAttribute('d',fanPath([140,194][i],-36,18,demoState.fanAngle*(i?-.9:1),40.1,geometry.P));
- piePaths(demoState.pieSweeps).forEach((points,i)=>{const n=live.get('marketing-pie'+i);n.setAttribute('d',points.length?onTop(points.map(([x,y])=>[210+x*15.3,136+y*15.3]),35.1,geometry.P)+'Z':'');n.style.opacity=demoState.pieAlpha[i].toFixed(5);});
- for(let i=0;i<3;i++){
-  $$(`[data-part="proxy.node-led${i}"], [data-part^="proxy.node-cable${i}:"]`).forEach(n=>n.toggleAttribute('data-working',demoState.node===i));
-  $$(`[data-part="gpu.upstream-io${i}"]`).forEach(n=>n.toggleAttribute('data-working',demoState.channel===i));
+ const demoState=demonstration(phase,'all',flowClock),values=demoState.s;
+ moving.forEach(item=>{
+  const n=item.node,value=values[item.ride]||0,sort=item.key+item.lift*value;
+  if(sort!==item.sort){item.sort=sort;needsSort=true;}
+  if(item.fade){const opacity=demoState.noteAlpha[Number(item.fade.at(-1))].toFixed(4);if(n.style.opacity!==String(Number(opacity)))n.style.opacity=opacity;}
+  if(item.stretch){
+   const r=item.stretch,h=r.h+r.travel*value;
+   if(n.dataset.height!==h.toFixed(3)){
+    const paths=item.extrusion(r.down?r.z-r.travel*value:r.z,h);
+    if(!item.paths){
+     n.innerHTML=solidSvg(paths,{tone:'hi'});
+     item.paths=[['fill','.iso-fill'],['top','.iso-top'],['crease','.iso-crease'],['bevel','.iso-bevel'],['outline','.iso-edge']]
+      .map(([key,selector])=>({key,node:n.querySelector(selector)})).filter(path=>path.node);
+     n.querySelectorAll('.iso-shade').forEach(node=>item.paths.push({key:'shades',shade:Number(node.dataset.shade),node}));
+    }else item.paths.forEach(path=>set(path.node,'d',path.shade===undefined?paths[path.key]:paths.shades[path.shade]));
+    n.dataset.height=h.toFixed(3);
+   }
+   if(n.hasAttribute('transform'))n.removeAttribute('transform');
+  }else set(n,'transform',translateAlong(geometry.P,item.move.map(v=>v*value)));
+ });
+ // 组件绘制动画：保留原深度排序和同深度顺序，只移动实际换位的节点。
+ if(needsSort){
+  const current=items.slice().sort((a,b)=>a.sort-b.sort||a.index-b.index);let cursor=root.firstElementChild;
+  current.forEach(item=>{if(item.node===cursor)cursor=cursor.nextElementSibling;else root.insertBefore(item.node,cursor);});
+  needsSort=false;
  }
+ pulses.forEach(n=>n.setAttribute('stroke-dashoffset',String(-demoState.wireOffset+Number(n.dataset.wire.at(-1))*4)));
+ const wheelB=iso([-221,122+Math.cos(demoState.printerAngle)*6.6,29+Math.sin(demoState.printerAngle)*6.6],geometry.P);
+ live.get('printer-wheel').setAttribute('d',`M${wheelA.join(' ')}L${wheelB.join(' ')}`);
+ const count=demoState.completed+' / 5';if(live.get('ai-count').textContent!==count)live.get('ai-count').textContent=count;
+ for(let i=0;i<2;i++)live.get('gpu-fan'+i).setAttribute('d',fanPath([140,194][i],-36,18,demoState.fanAngle*(i?-.9:1),40.1,geometry.P));
+ const pie=demoState.pieSweeps.join(',');if(pie!==lastPie){piePaths(demoState.pieSweeps).forEach((points,i)=>{const n=live.get('marketing-pie'+i);set(n,'d',points.length?onTop(points.map(([x,y])=>[210+x*15.3,136+y*15.3]),35.1,geometry.P)+'Z':'');n.style.opacity=demoState.pieAlpha[i].toFixed(5);});lastPie=pie;}
+ if(demoState.node!==lastNode){nodeGroups.forEach((group,i)=>group.forEach(n=>n.toggleAttribute('data-working',demoState.node===i)));lastNode=demoState.node;}
+ if(demoState.channel!==lastChannel){channelGroups.forEach((group,i)=>group.forEach(n=>n.toggleAttribute('data-working',demoState.channel===i)));lastChannel=demoState.channel;}
 
  const selected=keys.indexOf(active);
  needle({name:'host',x:-2,y:20,r:16,z:33.1,angle:Math.PI*(-.8+selected*.4)});

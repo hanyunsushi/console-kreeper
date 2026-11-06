@@ -102,7 +102,9 @@ function runsOf(flags, want) {
         runs.push(run);
     return runs;
 }
-export function extrude(ring, z, height, projection, options = {}) {
+// The prepared ring, camera and options must remain fixed. Recreate this renderer when they change.
+// Heights keep the original arithmetic, painter order and path precision.
+export function prepareExtrusion(ring, projection, options = {}) {
     const convex = options.convex ?? true;
     const count = ring.length;
     const counter = signedArea(ring) > 0;
@@ -116,75 +118,95 @@ export function extrude(ring, z, height, projection, options = {}) {
         return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
     });
     const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
-    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
-    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
-    const outline = [];
-    const crease = [];
-    for (const run of runsOf(facing, false))
-        outline.push(pathOf(run.map((index) => top[index])));
-    for (const run of runsOf(facing, true)) {
-        crease.push(pathOf(run.map((index) => top[index])));
-        if (height > 0)
-            outline.push(pathOf(run.map((index) => bottom[index])));
-    }
-    if (height > 0) {
-        for (let index = 0; index < count; index++) {
-            if (facing[(index + count - 1) % count] !== facing[index])
-                outline.push(pathOf([top[index], bottom[index]]));
+    const backRuns = runsOf(facing, false);
+    const frontRuns = runsOf(facing, true);
+    const { sinE, cosE, k } = cameraOf(projection);
+    const { origin } = projection;
+    const project = ([x, y], z) => [origin[0] + (x * sinA - y * cosA) * k,
+        origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+    const inset = options.bevel && options.bevel > 0 ? ring.map(([x, y], index) => {
+        const [ax, ay] = normals[(index + count - 1) % count];
+        const [bx, by] = normals[index];
+        const mx = ax + bx, my = ay + by;
+        const length = Math.hypot(mx, my) || 1;
+        return [x - (mx / length) * options.bevel, y - (my / length) * options.bevel];
+    }) : null;
+    return (z, height) => {
+        // Faces share their projected vertices. Format each vertex once per frame.
+        const formatted = new Map();
+        const pathOf = (points, closed = false) => points.map((point, at) => {
+            let text = formatted.get(point);
+            if (text === undefined) {
+                text = `${tenth(point[0])} ${tenth(point[1])}`;
+                formatted.set(point, text);
+            }
+            return (at ? "L" : "M") + text;
+        }).join("") + (points.length && closed ? "Z" : "");
+        const top = ring.map(point => project(point, z + height));
+        const bottom = ring.map(point => project(point, z));
+        const outline = [];
+        const crease = [];
+        for (const run of backRuns)
+            outline.push(pathOf(run.map((index) => top[index])));
+        for (const run of frontRuns) {
+            crease.push(pathOf(run.map((index) => top[index])));
+            if (height > 0)
+                outline.push(pathOf(run.map((index) => bottom[index])));
         }
-    }
-    let fill;
-    if (convex) {
-        fill = pathOf(convexHull([...top, ...bottom]), true);
-    }
-    else {
-        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
-        for (let index = 0; index < count; index++) {
-            if (!facing[index])
-                continue;
-            const next = (index + 1) % count;
-            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        if (height > 0) {
+            for (let index = 0; index < count; index++) {
+                if (facing[(index + count - 1) % count] !== facing[index])
+                    outline.push(pathOf([top[index], bottom[index]]));
+            }
         }
-        fill = parts.join("");
-    }
-    const buckets = Array.from({ length: SHADES }, () => []);
-    if (height > 0) {
-        const [lx, ly] = [-sinA, cosA];
-        for (let index = 0; index < count; index++) {
-            if (!facing[index])
-                continue;
-            const [nx, ny] = normals[index];
-            const lit = (nx * lx + ny * ly + 1) / 2;
-            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
-            const next = (index + 1) % count;
-            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        let fill;
+        if (convex) {
+            fill = pathOf(convexHull([...top, ...bottom]), true);
         }
-    }
-    let bevel;
-    if (options.bevel && options.bevel > 0) {
-        const by = options.bevel;
-        const inset = ring.map(([x, y], index) => {
-            const [ax, ay] = normals[(index + count - 1) % count];
-            const [bx, by2] = normals[index];
-            const mx = ax + bx;
-            const my = ay + by2;
-            const length = Math.hypot(mx, my) || 1;
-            return [x - (mx / length) * by, y - (my / length) * by];
-        });
-        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
-        bevel = runsOf(facing, true)
-            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
-            .join("");
-    }
-    return {
-        fill,
-        outline: outline.join(""),
-        crease: crease.join(""),
-        top: pathOf(oriented(top), true),
-        shades: buckets.map((paths) => paths.join("")),
-        bevel,
+        else {
+            const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+            for (let index = 0; index < count; index++) {
+                if (!facing[index])
+                    continue;
+                const next = (index + 1) % count;
+                parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+            }
+            fill = parts.join("");
+        }
+        const buckets = Array.from({ length: SHADES }, () => []);
+        if (height > 0) {
+            const [lx, ly] = [-sinA, cosA];
+            for (let index = 0; index < count; index++) {
+                if (!facing[index])
+                    continue;
+                const [nx, ny] = normals[index];
+                const lit = (nx * lx + ny * ly + 1) / 2;
+                const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+                const next = (index + 1) % count;
+                buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+            }
+        }
+        let bevel;
+        if (inset) {
+            const insetTop = inset.map(point => project(point, z + height));
+            bevel = frontRuns
+                .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+                .join("");
+        }
+        return {
+            fill,
+            outline: outline.join(""),
+            crease: crease.join(""),
+            top: pathOf(oriented(top), true),
+            shades: buckets.map((paths) => paths.join("")),
+            bevel,
+        };
     };
 }
+export function extrude(ring, z, height, projection, options = {}) {
+    return prepareExtrusion(ring, projection, options)(z, height);
+}
+
 export const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
 export function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
     return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });

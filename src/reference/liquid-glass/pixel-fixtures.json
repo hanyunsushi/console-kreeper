@@ -1,0 +1,50 @@
+{
+  "source": "Original unoptimized Console liquid glass renderer before row/output optimization",
+  "sourceSHA256": "cb14a413908172e692eac488b54fe296a5445ece6dce1c82427fab25582d5822",
+  "presetSHA256": "a03eb646ecb125cf7a39214c410c62f9bb20b17e15a252da1b0166e3cd560ff2",
+  "encoding": "Concatenated map, light, shadow RGBA ImageData bytes; original full dimensions",
+  "cases": [
+    {
+      "width": 1,
+      "height": 64,
+      "viewportHeight": 816,
+      "dpr": 2,
+      "rgbaSHA256": "b29d6f4423a8f4d787158017e3a0ce81c644fd2028c69b5977413f83b3f99d6e"
+    },
+    {
+      "width": 360,
+      "height": 64,
+      "viewportHeight": 800,
+      "dpr": 1,
+      "rgbaSHA256": "a72121bfefff176aab3f5ffee47b043f10c5c5fcf9796a8590367e96b76b52d1"
+    },
+    {
+      "width": 390,
+      "height": 64,
+      "viewportHeight": 844,
+      "dpr": 2,
+      "rgbaSHA256": "2c41026226599a124c1d001e5d79816d0f41ac436649199d0e0005359a7d2a0b"
+    },
+    {
+      "width": 1167,
+      "height": 64,
+      "viewportHeight": 816,
+      "dpr": 3,
+      "rgbaSHA256": "b2f5dbe5a1b3a83e4879f2f7188510ec9417a1f07222875e4b2f3aa66ef50b86"
+    },
+    {
+      "width": 1217,
+      "height": 64,
+      "viewportHeight": 816,
+      "dpr": 2,
+      "rgbaSHA256": "e83ff83a1596125aeb64465ed1ce6393f26befa9e5a981746cf956b8dcf887f6"
+    },
+    {
+      "width": 1920,
+      "height": 65,
+      "viewportHeight": 1080,
+      "dpr": 2,
+      "rgbaSHA256": "10a772f03c543c5e19a1833aa0f0f18843653fb5252d227cc8a8c6b7683aaa51"
+    }
+  ]
+}
