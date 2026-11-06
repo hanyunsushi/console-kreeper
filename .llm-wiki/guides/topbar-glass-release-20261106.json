@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "date": "2026-11-06",
+  "status": "published",
+  "release_id": "console-20261106-topbar-glass-a",
+  "previous": "console-20261104-home-anatomy-a",
+  "source_commit": "bdbf2e20300b713d1a9de0e2c53cfee691b72c3a",
+  "source_clean": true,
+  "product_version": "0.1.0",
+  "scope": "Console Host content-topbar Liquid Glass and previously committed SVG hover/click states; five child artifacts and all backend/configuration/data preserved",
+  "source_publication_branch": "codex/openstock-sidebar-navigation",
+  "artifact": {
+    "manifest_files": 1231,
+    "manifest_sha256": "008576402edce5a658c5926f16c8aa0c7da85c087ecaacdece1559a07aaed5ef",
+    "archive_sha256": "d1803827458b17fc85c122b19c8e2efe4bff22b639529158120bbe5b9c584a1c",
+    "archive_bytes": 185571404,
+    "source_sha256": "b2db29ce00a932ddb9750a5f87691a6870ccbf84b9ad6415cdfb0964ea4782f3"
+  },
+  "preservation": {
+    "child_files_byte_identical": 1186,
+    "child_provenance_retained": true,
+    "child_source_heads": {
+      "kreeproxy": "2103dbce9d373e60150d54153c7ba3cf6eb58eeb",
+      "kreepai": "8a12fa2856573984857f923754ac674c8180e3bd",
+      "marketing": "5d6854a0a4c936c42fe0d167a71461f8b7bb60d2",
+      "authentik": "eded900636913192a839d5b06e104bf585964a46",
+      "openstock": "a4ecce8da8cd5b06921cb7af08ee10b2fe272e82"
+    },
+    "containers_unchanged": 12,
+    "services_mounts_restarts_configuration_unchanged": true,
+    "unrelated_local_home_and_navigation_changes_excluded": true
+  },
+  "validation": {
+    "clean_archive_tests": 49,
+    "typecheck_and_release_build": "passed",
+    "origin_routes": 9,
+    "origin_resource_digests": 24,
+    "public_checks": 35,
+    "public_resource_digests": 24,
+    "public_cache_and_missing_404": "passed",
+    "production_browser": [
+      {
+        "kind": "desktop",
+        "definitions": 1,
+        "filter": "url(\"#kreeper-topbar-glass-1\")",
+        "height": 64,
+        "material": "live",
+        "overflow": false,
+        "script": "/releases/console-20261106-topbar-glass-a/runtime-config.js",
+        "sidebarMaterial": false,
+        "thickness": "12.67",
+        "top": 0,
+        "viewport": [
+          1280,
+          720
+        ]
+      },
+      {
+        "kind": "desktop-scroll",
+        "height": 64,
+        "material": "live",
+        "scroll": 526.5,
+        "top": 0
+      },
+      {
+        "kind": "collapsed",
+        "definitions": 1,
+        "filterWidth": "1192",
+        "headerWidth": 1192
+      },
+      {
+        "kind": "mobile",
+        "filterWidth": "390",
+        "height": 64,
+        "material": "live",
+        "overflow": false,
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      {
+        "kind": "drawer",
+        "materialElements": 1,
+        "open": true
+      },
+      {
+        "kind": "console-errors",
+        "logs": []
+      }
+    ],
+    "local_lifecycle": "Source fixture SVG counts 1 -> 0 -> 1; menus keep native material and clicked Fill; compiled 360/390px checked before release",
+    "existing_warnings": [
+      "Vite test dependency-scan shutdown warnings",
+      "Motion use-client directives",
+      "large chunks"
+    ]
+  },
+  "recovery": {
+    "baseline": "/home/ubuntu/oci-recovery/console/20261106T041409Z",
+    "offhost_directory": "~/.local/share/oci-recovery/20261106-console-topbar-glass/",
+    "backup_files_verified": 5,
+    "full_release_archive_and_source_verified": true,
+    "permissions": "0700/0600",
+    "restore_drill": false
+  },
+  "retention": {
+    "kept": [
+      "console-20261106-topbar-glass-a",
+      "console-20261104-home-anatomy-a",
+      "console-20261104-ai-nav-svg-a",
+      "console-20261103-ai-sidebar-style-a"
+    ],
+    "verified_manifest_files": 4914,
+    "static_file_references": 31906,
+    "compatibility_files_compared": 892,
+    "retired_release": "console-20261103-openstock-select-a",
+    "compatibility_replacement": "console-20261103-ai-sidebar-style-a",
+    "sealed_and_applied": true,
+    "removed_paths": 2,
+    "removed_images": 0,
+    "post_cleanup_checks": "four complete manifests, runtime, databases, health routes and public checks",
+    "build_cache": "docker builder du unavailable on legacy builder; no cache pruning performed",
+    "final_disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   74G   23G  77% /\n"
+  },
+  "evidence_directory": "output/topbar-release-20261106/",
+  "limits": [
+    "No new production sign-in or business writes",
+    "No authenticated all-application workflow acceptance",
+    "No physical-touch or other-engine acceptance",
+    "Unsupported-engine fallback and canonical pixel fixtures not rerun",
+    "No complete startup restore drill"
+  ],
+  "authority": "../../agent.md#console顶栏材质发布2026-11-06",
+  "wiki_index": "../_index.md"
+}

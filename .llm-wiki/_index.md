@@ -29,6 +29,8 @@ updated: 2026-11-06
 
 # Guides
 
+- [Console顶栏玻璃发布](guides/topbar-glass-release-20261106.json) - Host材质与SVG状态、五子应用保留、生产验证及恢复回滚。
+
 - [设计系统玻璃与SVG发布](guides/design-system-liquid-glass-release-20261106.json) - 标准Shell材质、性能/像素保真与仓库发布边界。
 
 - [Console交互首页发布](guides/home-anatomy-release-20261104.json) - 黑色动态首页、真实入口、并行AI保留及恢复验证。
