@@ -37,7 +37,7 @@ updated: 2026-11-06
 
 - [AI仅导航保留SF发布](guides/nav-svg-scope-release-20261104.json) - 业务SVG复原、双入口源码/运行与恢复边界
 
-- [Console 交互架构首页](guides/architecture-anatomy.md) - 五应用动态结构、真实项目入口、节点复用及固定几何缓存的本地性能验证。
+- [Console 交互架构首页](guides/architecture-anatomy.md) - 五应用动态结构、真实项目入口、节点复用及固定几何缓存的性能验证与发布。
 
 - [AI侧栏设计样式修正](guides/ai-sidebar-style-fix-20261103.json) - 16px图标、状态继承、正式桌面/手机实测与发布边界
 
@@ -97,3 +97,5 @@ updated: 2026-11-06
 - [OpenStock来源选择器发布](guides/openstock-source-selector-release-20261103.json)
 
 - [Authentik导航双入口发布回执](guides/authentik-navigation-release-20261106.json)
+
+- [首页与顶栏性能发布](guides/home-topbar-performance-release-20261106.json) - 首页节点/几何缓存、顶栏采样/纹理复用及移除外投影，含生产验证与恢复保留。

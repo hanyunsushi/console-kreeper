@@ -1,0 +1,83 @@
+{
+  "status": "published",
+  "date": "2026-11-06",
+  "releaseId": "console-20261106-home-topbar-performance-a",
+  "previous": "console-20261106-authentik-navigation-a",
+  "sourceCommit": "9fe40089dcd23e6990a84e3e294b59383c89bdda",
+  "sourceSha256": "f1c96bc0896c3b6c9999a1c13661c3289bb08d11323a94334e45205272514525",
+  "sourceArchiveSha256": "49eeb8ce54035456666b4b6ec0b7acc39747b073ce957bda5eda09481f37bf9e",
+  "builtFromCleanCommit": true,
+  "productVersion": "0.1.0",
+  "scope": [
+    "homepage static and SVG-node reuse",
+    "homepage prepared extrusion and shared vertex formatting",
+    "topbar intermediate sampling bounds and viewport texture reuse",
+    "content topbar CSS outer shadow removed"
+  ],
+  "manifestFiles": 1703,
+  "manifestSha256": "d0375e056ebaec7da81664c7344a82b56acd8b807eef5c37c534c26b6dbca3b1",
+  "archiveSha256": "112cf6fb5c8ef2c19a742cbc9dc2d54188d289dfe47412c85a6088a800c87e8e",
+  "childFilesByteIdentical": 1658,
+  "childProvenancePreserved": true,
+  "validation": {
+    "cleanCommitTests": 57,
+    "typecheckBuild": "passed",
+    "originRoutes": 9,
+    "originResourcesVerified": 24,
+    "publicHTTPChecks": 35,
+    "publicResourcesVerified": 24,
+    "desktopViewport": [
+      1280,
+      720
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "machineParts": 265,
+    "contentHeaderHeight": 64,
+    "headerAndPseudoShadow": "none",
+    "liveMaterial": true,
+    "keyboardAndSelection": true,
+    "sidebarResizeAndMobileDrawer": true,
+    "capturedBrowserErrors": 0,
+    "presentedFPSOrTotalCPUImprovementProven": false,
+    "authenticatedBusinessWritesPhysicalTouchOtherEnginesFullRestoreTested": false,
+    "publicPostCleanupRepeated": true
+  },
+  "runtime": {
+    "containersUnchanged": 12,
+    "servicesUnchanged": true,
+    "restartsConfigurationAndMountsUnchanged": true,
+    "allHealthyAfterCleanup": true
+  },
+  "retention": {
+    "kept": [
+      "console-20261106-home-topbar-performance-a",
+      "console-20261106-authentik-navigation-a",
+      "console-20261106-topbar-glass-a",
+      "console-20261104-home-anatomy-a"
+    ],
+    "verifiedManifestFiles": 5868,
+    "staticFileReferences": 45112,
+    "compatibilityFilesCompared": 1047,
+    "compatibilityAliasesRepointed": 51,
+    "volumesRemoved": 0,
+    "imagesRemoved": 0,
+    "cleanupApplied": true,
+    "removedPaths": [
+      "/srv/kreeper-console/releases/console-20261104-ai-nav-svg-a.retired-home-topbar-performance",
+      "/home/ubuntu/console-closeout-home-topbar-performance-20261106-a"
+    ],
+    "databaseConnectivityPassed": true,
+    "catalogMatches": true
+  },
+  "recovery": {
+    "baseline": "/home/ubuntu/oci-recovery/console/20261106T081848Z",
+    "offhostDirectory": "~/.local/share/oci-recovery/20261106-home-topbar-performance/",
+    "offhostReleaseSourceRecoveryAndReceiptHashesVerified": true,
+    "permissions": "directories 0700; files 0600",
+    "fullRestoreDrill": false
+  },
+  "localEvidence": "output/home-topbar-release-20261106/"
+}
