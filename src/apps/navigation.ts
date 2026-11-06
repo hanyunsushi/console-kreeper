@@ -9,10 +9,13 @@ export function navigationForHost(project: ProjectKey, items: ConsoleNavigationI
     const children = item.children ? navigationForHost(project, item.children, authenticated) : undefined
     const path = (authenticated || item.public === true) && item.path?.startsWith('/') && !item.path.startsWith('//') && !/[\\\u0000-\u001f]/.test(item.path)
       ? hostPathFromChild(project, item.path) : undefined
+    const activePath = authenticated && path && item.activePath?.startsWith('/') && !item.activePath.startsWith('//') && !/[\\\u0000-\u001f]/.test(item.activePath)
+      ? hostPathFromChild(project, item.activePath) : undefined
     if (!path && !children?.length) return []
     return [{ key: `${project}:${item.key}`, label: item.label, path, group: item.group, public: item.public, children,
       ...(item.sidebar !== undefined ? { sidebar: item.sidebar } : {}),
       ...(item.expanded !== undefined ? { expanded: item.expanded } : {}),
+      ...(activePath ? { activePath } : {}),
       ...(item.icon ? { icon: item.icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
       ...(item.iconSvg ? { iconSvg: item.iconSvg } : {}), ...(normalizeNavigationImage(item.iconImage) ? { iconImage: normalizeNavigationImage(item.iconImage) } : {}),
     }]
@@ -24,7 +27,10 @@ export function publicNavigation(items: ConsoleNavigationItem[]): ConsoleNavigat
   return items.flatMap(item => {
     const children = item.children ? publicNavigation(item.children) : undefined
     const path = item.public === true ? item.path : undefined
-    return path || children?.length ? [{ ...item, path, children }] : []
+    if (!path && !children?.length) return []
+    const visible = { ...item, path, children }
+    delete visible.activePath
+    return [visible]
   })
 }
 
@@ -37,6 +43,7 @@ export function sidebarMenuOptions(items: ConsoleNavigationItem[], homePath: str
     const icon = item.icon ?? navigationImageIcon(item.iconImage) ?? navigationSvgIcon(item.iconSvg)
     return [{ key: item.key, label: item.label,
       ...(item.path ? { sidebarRouteKey: item.path } : {}),
+      ...(item.activePath ? { sidebarActivePath: item.activePath } : {}),
       ...(item.expanded !== undefined ? { sidebarExpanded: item.expanded } : {}),
       ...(icon ? { icon } : {}), ...(item.disabled !== undefined ? { disabled: item.disabled } : {}),
       ...(item.group ? { type: 'group' as const } : {}),

@@ -19,7 +19,7 @@ function iconSvg(icon: ConsoleNavigationItem['icon']): string | undefined {
 export function saveNavigationSnapshot(storage: Storage | undefined, project: ProjectKey, snapshot: NavigationSnapshot) {
   if (!storage) return
   const pack = (items: ConsoleNavigationItem[]): SnapshotItem[] => items.map(item => ({
-    key: item.key, label: item.label, path: item.path, group: item.group, public: item.public,
+    key: item.key, label: item.label, path: item.path, activePath: item.activePath, group: item.group, public: item.public,
     iconImage: normalizeNavigationImage(item.iconImage), sidebar: item.sidebar, expanded: item.expanded, disabled: item.disabled,
     svg: iconSvg(item.icon) ?? normalizeNavigationSvg(item.iconSvg), children: item.children && pack(item.children),
   }))
@@ -41,12 +41,14 @@ export function restoreNavigationSnapshot(storage: Storage | undefined, project:
         const item = value as SnapshotItem
         if (typeof item.key !== 'string' || typeof item.label !== 'string') return []
         const path = typeof item.path === 'string' && item.path.startsWith(`/${project}/`) && !/[\\\u0000-\u001f]/.test(item.path) ? item.path : undefined
+        const activePath = snapshot.authenticated && path && typeof item.activePath === 'string' && item.activePath.startsWith(`/${project}/`) && !/[\\\u0000-\u001f]/.test(item.activePath) ? item.activePath : undefined
         const children = Array.isArray(item.children) ? unpack(item.children, depth + 1) : undefined
         if ((!path && !children?.length) || (!snapshot.authenticated && item.public !== true && !children?.length)) return []
         const svg = normalizeNavigationSvg(item.svg)
         return [{ key: item.key, label: item.label, path: snapshot.authenticated || item.public === true ? path : undefined,
           group: item.group === true, public: item.public === true, sidebar: item.sidebar !== false,
           expanded: item.expanded === true, disabled: item.disabled === true, children,
+          ...(activePath ? { activePath } : {}),
           ...(normalizeNavigationImage(item.iconImage) ? { iconImage: normalizeNavigationImage(item.iconImage), icon: navigationImageIcon(item.iconImage) } : {}),
           ...(svg ? { icon: () => h('span', { class: 'console-navigation-snapshot-icon', innerHTML: svg }), iconSvg: svg } : {}),
         }]

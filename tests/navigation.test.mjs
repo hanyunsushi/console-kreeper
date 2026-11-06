@@ -137,3 +137,19 @@ test('asset logo bridge only accepts bounded PNG data and preserves the stock ro
   assert.equal(items[0].iconImage,png)
   assert.equal(typeof sidebarMenuOptions(items,'/openstock/dashboard',true)[1].icon,'function')
 })
+
+// 侧边栏：详情归属只影响选中面，不把列表入口改成当前详情页。
+test('native detail ownership preserves the list destination and stays authenticated', () => {
+  const source = [{ key: 'users', label: 'Users', path: '/if/admin/identity/users', activePath: '/if/admin/identity/users/42' }]
+  const published = navigationForHost('authentik', source)
+  assert.equal(published[0].path, '/authentik/if/admin/identity/users')
+  assert.equal(published[0].activePath, '/authentik/if/admin/identity/users/42')
+  const row = sidebarMenuOptions(published, '/authentik/', true)[1]
+  assert.equal(row.sidebarRouteKey, published[0].path)
+  assert.equal(row.sidebarActivePath, published[0].activePath)
+  assert.deepEqual(navigationForHost('authentik', source, false), [])
+  assert.equal(publicNavigation([{...published[0], public:true}])[0].activePath, undefined)
+  for (const activePath of ['//example.test', 'https://example.test', '/bad\\path', '/bad\u0001path']) {
+    assert.equal(navigationForHost('authentik', [{...source[0], activePath}])[0].activePath, undefined)
+  }
+})

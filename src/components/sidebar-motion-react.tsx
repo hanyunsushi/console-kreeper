@@ -220,7 +220,7 @@ function renderGroups(groups:ReturnType<typeof groupItems>,props:SidebarMotionPr
 function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=false,...props}:SidebarMotionProps&{item:MenuOption;activeId:string;reduce:boolean;nested?:boolean;projectChild?:boolean;late?:boolean}){
  const children=item.children?.filter(child=>child.show!==false).map(child=>item.disabled?{...child,disabled:true}:child)
  const project=!!item.sidebarProject,expandable=project||!!children?.length,open=(project||!props.collapsed)&&props.expandedKeys.includes(item.key as string|number)
- const contains=(it:MenuOption):boolean=>(String(it.sidebarRouteKey??it.key)===String(props.value)&&(!it.sidebarProjectOwner||it.sidebarProjectOwner===props.projectKey))||!!it.children?.some(contains)
+ const contains=(it:MenuOption):boolean=>((String(it.sidebarRouteKey??it.key)===String(props.value)||it.sidebarActivePath===props.value)&&(!it.sidebarProjectOwner||it.sidebarProjectOwner===props.projectKey))||!!it.children?.some(contains)
  const active=project?item.sidebarProjectKey===props.projectKey:contains(item),label=String(item.sidebarLabel??(typeof item.label==='string'?item.label:item.key))
  // 侧边栏：已在父菜单页面时整行切换展开；从其他页面点击则展开并导航，箭头只控制披露。
  const choose=()=>{if(item.disabled)return;if(expandable&&item.sidebarRouteSelectable&&item.sidebarRouteKey){if(String(item.sidebarRouteKey)===String(props.value)){props.toggle(item)}else{if(!open)props.toggle(item);props.select(item)}}else(expandable?props.toggle:props.select)(item)}

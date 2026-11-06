@@ -51,3 +51,17 @@ test('host SF home entry keeps route metadata and switches only on selection', a
   assert.doesNotMatch(render('/other'), /data-export="sfHouseFill"/)
   assert.match(render('/'), /data-console-route="\/"/)
 })
+
+test('a detail route selects the native list entry only in its owning project', async t => {
+  const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom' })
+  t.after(() => server.close())
+  const { SidebarMotion } = await server.ssrLoadModule('/src/components/sidebar-motion-react.tsx')
+  const render = projectKey => renderToStaticMarkup(React.createElement(SidebarMotion, {
+    host: {closest: () => null}, projectKey, collapsed:false, expandedKeys:[],
+    value:'/authentik/if/admin/identity/users/42', select() {}, toggle() {},
+    options:[{key:'authentik:users',label:'Users',sidebarRouteKey:'/authentik/if/admin/identity/users',sidebarActivePath:'/authentik/if/admin/identity/users/42',sidebarProjectOwner:'authentik'}],
+  }))
+  assert.match(render('authentik'), /aria-current="page"/)
+  assert.match(render('authentik'), /data-console-route="\/authentik\/if\/admin\/identity\/users"/)
+  assert.doesNotMatch(render('kreepai'), /aria-current="page"/)
+})

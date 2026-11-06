@@ -59,3 +59,15 @@ test('a stored menu cannot introduce external, foreign-project or anonymous prot
   ] }))
   assert.deepEqual(restoreNavigationSnapshot(saved, 'kreepai').items.map(item => item.path), ['/kreepai/home'])
 })
+
+test('detail selection survives a safe snapshot and rejects foreign ownership', () => {
+  const saved = storage()
+  const items = navigationForHost('authentik', [{key:'users',label:'Users',path:'/if/admin/identity/users',activePath:'/if/admin/identity/users/42'}])
+  saveNavigationSnapshot(saved, 'authentik', {authenticated:true, items})
+  assert.equal(restoreNavigationSnapshot(saved, 'authentik').items[0].activePath, items[0].activePath)
+  items[0].activePath = '/kreepai/admin/users'
+  saveNavigationSnapshot(saved, 'authentik', {authenticated:true, items})
+  assert.equal(restoreNavigationSnapshot(saved, 'authentik').items[0].activePath, undefined)
+  saveNavigationSnapshot(saved, 'authentik', {authenticated:false, items:[{...items[0], public:true, activePath:'/authentik/if/admin/identity/users/42'}]})
+  assert.equal(restoreNavigationSnapshot(saved, 'authentik').items[0].activePath, undefined)
+})
