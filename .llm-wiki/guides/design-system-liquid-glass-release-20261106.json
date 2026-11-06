@@ -1,11 +1,11 @@
 {
-  "status": "canonical-published",
+  "status": "published",
   "date": "2026-11-06",
   "scope": "Canonical design-system package and standard showcase, plus existing Host SVG source fixes; repository publication only",
   "productVersionUnchanged": true,
   "canonicalBase": "283bad4",
   "canonicalCommit": "2b9aeaab62d266182faa1a3d6c819811c48f4926",
-  "consoleSourceCommit": null,
+  "consoleSourceCommit": "e1c83675d504e2459fda6d79bf886a7a0e21e138",
   "changes": [
     "component-owned content-topbar liquid glass lifecycle; no DOM mutation observer",
     "original Studio preset and full resolution optical maps",
@@ -68,5 +68,6 @@
     "consumer application migrations",
     "cross-engine or physical-device acceptance"
   ],
-  "canonicalRemote": "https://github.com/hanyunsushi/agent-skills/commit/2b9aeaab62d266182faa1a3d6c819811c48f4926"
+  "canonicalRemote": "https://github.com/hanyunsushi/agent-skills/commit/2b9aeaab62d266182faa1a3d6c819811c48f4926",
+  "consoleRemote": "https://github.com/hanyunsushi/console-kreeper/commit/e1c83675d504e2459fda6d79bf886a7a0e21e138"
 }
