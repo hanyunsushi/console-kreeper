@@ -95,3 +95,5 @@ updated: 2026-11-06
 - [OpenStock现金、历史与数据源发布](guides/openstock-assets-release-20261101.json)
 
 - [OpenStock来源选择器发布](guides/openstock-source-selector-release-20261103.json)
+
+- [Authentik导航双入口发布回执](guides/authentik-navigation-release-20261106.json)

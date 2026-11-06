@@ -23,6 +23,10 @@ One Console release contains the Host and its declared Kreeproxy, Kreepai, marke
 
 The Host owns root Web History (`/kreeproxy/...`, `/kreepai/...`, `/marketing/...`). Vite's asset base only pins static files; it must never become the Host router base. Child embedded histories keep their product href bases.
 
+## Targeted Host and Authentik derivative
+
+For a paired navigation change, replace only clean committed `host/` and `apps/authentik/microfrontend/` in the verified current copy. Preserve the four other app trees and their exact provenance, then seal, verify, install and atomically activate. Native Authentik is a separate same-image server/worker deployment with backend/migration equality and complete data/configuration backup; a frontend failure restores code and override only. Current validation and recovery pointers are in the [paired release receipt](authentik-navigation-release-20261106.json) and [authority](../../agent.md).
+
 ## Targeted Host derivative
 
 For a Host-only change, verify the live current manifest, build Host from the committed archive with the new immutable asset base, and replace only `host/` in a separate copy of that verified release. Preserve every child's exact file bytes and source provenance, including any inherited dirty/documentation-only annotation. Seal runtime/version/manifest with the standard library, verify, install and activate serially after another pointer/runtime check. If another deployment advances current, derive again from that current release before activation. Product version stays separate from the release id.

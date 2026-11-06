@@ -1,6 +1,6 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-03
+updated: 2026-11-06
 baseline_commit: 985d785
 ---
 
@@ -25,3 +25,9 @@ Doc Impact Map：Host静态分组/SF叶子与投影根归Shell；OpenStock控件
 ## OpenStock来源选择器发布同步（2026-11-03）
 
 Doc Impact Map：控件实现归OpenStock前端设计，双入口发布/恢复/Web清理归其权威；Host只登记[发布入口](guides/openstock-source-selector-release-20261103.json)。a4ecce8股票源码和30文件在并行ai-sidebar-style-a中保持，Host8c840bd未重建。管理员过期阻止正向线上菜单验收，未绕过期限。既有审计/示范、runtime指南和索引dirty内容保留，文档-only提交不重建。
+
+## Authentik双入口发布同步
+
+Doc Impact Map：activePath契约归Shell合同，定向双入口构建/切换归发布指南；实际产物、恢复、精确保留和边界归authority及[脱敏回执](guides/authentik-navigation-release-20261106.json)。干净Host归档52项测试及类型/构建通过，Authentik380项和同镜像本地/OCI验证通过。其他四应用347文件逐字节保持，静态激活时12容器/配置/挂载不变；独立站后续仅替换server/worker。5391manifest/38509引用/892兼容文件及封存计划核对，当前+三个完整回滚，异机恢复与产物SHA256通过。Chrome公网版本和匿名入口通过；未使用生产密码验收完整菜单/业务，实体触摸/其他引擎/完整恢复未验收。既有首页性能和审计dirty内容保留，文档/运维收尾不重建产品。
+
+文档lint：23份Markdown、398处本地引用，0断链；JSON、authority软链和diff空白检查通过。
