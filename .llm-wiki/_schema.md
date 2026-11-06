@@ -1,7 +1,7 @@
 ---
 title: Wiki Schema
-updated: 2026-11-04
-last_synced_commit: e1c83675d504e2459fda6d79bf886a7a0e21e138
+updated: 2026-11-06
+last_synced_commit: 79678df96dd221b49a7a651a7afefac323ee6f4c
 commit_policy: committed
 authority_entry: ../agent.md
 ---
@@ -35,7 +35,10 @@ authority_entry: ../agent.md
 - `src/contracts/`: microfrontend and contextual topbar contracts.
 - `src/router/`: host-owned browser routes.
 - `src/styles/`: first design system and host-only styles.
+- `src/reference/liquid-glass/`: original Studio preset and optical-source/MIT license records for the Host content topbar; implementation belongs to the topbar module.
 - `demos/apple-svg-motion/`: launcher for the canonical shared SVG showcase (full5191 #svg / standalone5192); no Host product route. Formal SVG contracts/assets belong to kreeper-first-design-system.
+
+- `demos/liquid-glass/`: retained local Studio material experiment; the standard showcase and Host now use their component-owned canonical material runtime. Production adoption remains separate.
 
 # Wiki Conventions
 

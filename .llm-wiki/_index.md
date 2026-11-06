@@ -1,6 +1,6 @@
 ---
 title: Kreeper Console Wiki
-updated: 2026-10-22
+updated: 2026-11-06
 ---
 
 [Project Authority](../agent.md)
@@ -25,7 +25,7 @@ updated: 2026-10-22
 # Modules
 
 - [Project Manifests](modules/project-manifests.md) - Kreeproxy, Kreepai and marketing navigation/page descriptors.
-- [Host Topbar Hover](modules/topbar-hover.md) - Shared inner-light animation, text and publication boundaries.
+- [Host Topbar Hover](modules/topbar-hover.md) - Liquid Glass material, component lifecycle, SVG feedback and application style boundaries.
 
 # Guides
 

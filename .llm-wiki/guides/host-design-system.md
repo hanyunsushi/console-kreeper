@@ -1,12 +1,14 @@
 ---
 title: Console自身前端设计系统接入
-updated: 2026-10-28
+updated: 2026-11-06
 scope: Console Host源码、构建与生产接入
 ---
 
 # 实现所有权
 
 `src/styles/kreeper.css`复用canonical的loading→fonts→tokens→base→buttons→components公开加载顺序。基础颜色、按钮反馈、提示/状态与占位图来自设计系统现行合同；四字族、版本辅助私有字体及Courier Prime角色保持，Host没有新增图表或迁移子应用数字字体。
+
+正文顶栏在上述原顺序后加载canonical的`topbar-liquid-glass.css`，由Shell自身ref挂载光学运行时，保留原始预设与MIT来源。材质、生命周期、范围和本地验收统一归[顶栏模块](../modules/topbar-hover.md#local-scope)；此接入尚未部署到生产。
 
 `src/utils/theme.ts`从同一Apple色表取Naive主题。`KreeperShell.vue`保留原动作协议、顶栏挂载目标、品牌版本槽、匿名/权限菜单、page/application正文适配。`SidebarSymbol.tsx`只渲染显式SF元数据；Host首页/项目首页用House配对，项目入口由`src/apps/projects.ts`的`projectSymbolRoles`统一登记，首页的`project.icon`和侧栏的`sidebarSymbolsForProject`共用：股票ChartLineUptrendXyaxisCircle、青舟LockShield、AI BrainHeadProfile、营销ChartLineTextClipboard，均有真实Fill配对。关闭时默认轮廓，hover/focus仅Apple蓝，展开才Fill；18px项目/16px普通菜单及footer尺寸保持。Authentik保留官方品牌，原应用发布的业务菜单图标继续使用真实资源。原SharedLayoutBg、项目连续悬浮分组、路由key与Motion参数保持；其他方向箭头沿原式。
 

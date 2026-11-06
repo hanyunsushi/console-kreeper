@@ -101,8 +101,8 @@
 
     <!-- 主区 -->
     <div class="app-main">
-      <!-- 顶栏：64px玻璃表面；桌面品牌底线贯通，菜单与搜索各自分类。 -->
-      <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
+      <!-- 顶栏：64px Liquid Glass表面；品牌、菜单与搜索保留各自材质和分类。 -->
+      <header ref="topbarElement" class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
         <div class="header-left">
           <!-- 悬浮菜单按钮 / 卡片SVG：SF菜单默认/展开配对，保留原按钮命中与透明状态。 -->
           <button v-if="isMobile" class="icon-btn app-header-menu-toggle" @click="drawerShow = true" aria-label="菜单">
@@ -190,6 +190,7 @@ import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
 import { useMutualHoverMenu } from '../utils/topbar-menu'
 import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
 import { useTopbarScrollState } from '../utils/topbar-glass'
+import { mountTopbarLiquidGlass } from '../utils/topbar-liquid-glass'
 import type { TopbarAction } from '../contracts/microfrontend'
 import type { SvgSymbolName } from '../utils/svg-symbols'
 const sidebarFooterLabelTarget = ref<HTMLElement | null>(null)
@@ -209,6 +210,8 @@ const props = withDefaults(defineProps<{
 }>(), { brandHome:'/', projects:()=>[], projectKey:'', contentLayout:'content', headerSearch:true, topbarReady:true, isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
 const pressedAction=ref<string | null>(null)
+const topbarElement=ref<HTMLElement|null>(null)
+let disposeTopbarGlass: (() => void) | undefined
 const searchFocused=ref(false)
 const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(false), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
@@ -300,8 +303,10 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
 function checkMobile(){isMobile.value=window.matchMedia('(max-width: 768px)').matches;if(!isMobile.value)drawerShow.value=false}
 function focusSearch(event:KeyboardEvent){if(props.headerSearch&&(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
 function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const active=document.activeElement as HTMLElement|null;if(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable))return;event.preventDefault();document.querySelector<HTMLInputElement>('.sidebar-filter input')?.focus()}
+// 顶栏：按组件挂载/卸载材质，正文、菜单及侧栏不参与扫描或材质替换。
+onMounted(()=>{if(topbarElement.value)disposeTopbarGlass=mountTopbarLiquidGlass(topbarElement.value)})
 onMounted(()=>{checkMobile();window.addEventListener('resize',checkMobile);window.addEventListener('keydown',focusSearch);window.addEventListener('keydown',focusSidebarFilter)})
-onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
+onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
 </script>
 <style src="../styles/sidebar-motion.css"></style>
 <style scoped>
