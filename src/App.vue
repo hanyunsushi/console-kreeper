@@ -16,7 +16,7 @@
           :project-key="project?.key ?? ''"
           :application-key="project?.key ?? ''"
           :options="activeOptions"
-          :home-option="consoleHomeOption"
+          :home-option="consoleHomeOptions"
           :search-items="searchItems"
           :header-search="project?.key === 'kreeproxy'"
           :user-menu="userMenu"
@@ -40,13 +40,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount, h } from 'vue'
 import { NConfigProvider, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
 import type { MenuOption } from 'naive-ui'
 import { useRoute, useRouter } from 'vue-router'
 import { themeOverrides } from '@/utils/theme'
 import KreeperShell from '@/components/KreeperShell.vue'
 import PageScrollbar from '@/components/PageScrollbar.vue'
+import companyLogo from '@/assets/navigation/kreeper-logo-trans.png'
 import { childPathFromRoute, pageFor, pageKeyFromRoute, projectFor, projects, sidebarSymbolsForProject } from '@/apps/projects'
 import ProjectVersion from '@/components/ProjectVersion.vue'
 import appMetadata from '../package.json'
@@ -60,7 +61,13 @@ const route = useRoute()
 // 品牌标识：逐字节使用第一设计系统的kreeper-logo-white.png；Web App图标也从同一原图派生，标签页使用圆形K。
 const brandIcon = `${import.meta.env.BASE_URL}kreeper-logo.png`
 const router = useRouter()
-const consoleHomeOption: MenuOption = { key: '/', label: '控制台首页', sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' }
+// 侧边栏：官网入口置于控制台首页上方，直接离开Console，不加入项目权限菜单。
+const companyWebsite = 'https://www.kreeper.cc/'
+const consoleHomeOptions: MenuOption[] = [
+  // 品牌标识：官网使用原透明Logo，保持16px图标槽，不随菜单状态改色。
+  { key: companyWebsite, label: '公司官网', icon: () => h('img', { src: companyLogo, alt: '', 'aria-hidden': 'true', width: 16, height: 16, style: { display: 'block', objectFit: 'contain' } }) },
+  { key: '/', label: '控制台首页', sidebarSymbol: 'House', sidebarSelectedSymbol: 'HouseFill' },
+]
 const sessions = ref<Partial<Record<ProjectKey, ConsoleSession>>>({})
 const sidebarStorage = navigationStorage()
 // 侧边栏：刷新同步恢复原应用上次确认的菜单；真正身份仍由本次子应用独立核验。
@@ -170,7 +177,8 @@ watch(() => project.value?.key, key => {
 watch(() => page.value.title, title => { document.title = `${title} · Kreeper Console` }, { immediate: true })
 
 function navigate(path: string) {
-  if (path.startsWith('/')) void router.push(path)
+  if (path === companyWebsite) window.location.assign(companyWebsite)
+  else if (path.startsWith('/')) void router.push(path)
 }
 
 function selectProject(_key: string) {

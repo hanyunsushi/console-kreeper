@@ -199,7 +199,7 @@ export interface KreeperShellProject { key: string; label: string; caption?: str
 const props = withDefaults(defineProps<{
  brandName: string; brandIcon: string; username: string; currentTitle: string; activeKey: string;
  brandHome?: string; brandVersion?: string; brandVersionLabel?: string;
- isAdmin?: boolean; options: MenuOption[]; expandedKeys?: string[]; homeOption?: MenuOption;
+ isAdmin?: boolean; options: MenuOption[]; expandedKeys?: string[]; homeOption?: MenuOption | MenuOption[];
  projects?: KreeperShellProject[]; projectKey?: string;
  contentLayout?: 'page' | 'content' | 'application';
  topbarReady?: boolean;
@@ -254,8 +254,9 @@ const menuOptions=computed(()=>{
   sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,sidebarProjectLoading:project.loading,icon:project.icon,sidebarSymbol:project.sidebarSymbol,sidebarSelectedSymbol:project.sidebarSelectedSymbol,
   children:decorateOptions(project.options??(project.key===activeProjectKey.value?props.options:[]),project.key)
  })):decorateOptions(props.options)
- // 侧边栏：宿主首页是搜索框下首个普通路由，独立于各项目业务首页和权限树。
- return filterMenuOptions([...(props.homeOption?[props.homeOption]:[]),...options],sidebarQuery.value.trim().toLowerCase())
+ // 侧边栏：宿主入口按传入顺序位于项目树前，沿用普通叶子筛选与交互。
+ const homeOptions=props.homeOption?(Array.isArray(props.homeOption)?props.homeOption:[props.homeOption]):[]
+ return filterMenuOptions([...homeOptions,...options],sidebarQuery.value.trim().toLowerCase())
 })
 const searchOptions=computed(()=>{
  const query=searchQuery.value.trim().toLowerCase()

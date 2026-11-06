@@ -37,7 +37,7 @@ Version/update status is an optional live child publication, not static project 
 
 ## Console root versus project home routes
 
-The global “控制台首页” leaf is Host-owned `/`, placed before project parents through Shell.homeOption. It remains independent of each original project's “首页”, original permission tree and per-tab display snapshot; it is not another project or protected business route. Both desktop and mobile use the same combined filter/menu data. Labels, icon and path are opt-in Host configuration rather than mandatory design-system project metadata.
+The Host-owned “公司官网” (`https://www.kreeper.cc/`) and “控制台首页” (`/`) leaves precede project parents in that order through Shell.homeOption. The website opens directly in the current tab; the routing and local Shell compatibility are owned by the [global entry contract](../architecture/route-and-shell-contract.md#global-console-homepage-entry). It remains independent of each original project's “首页”, original permission tree and per-tab display snapshot; it is not another project or protected business route. Both desktop and mobile use the same combined filter/menu data. Labels, icon and path are opt-in Host configuration rather than mandatory design-system project metadata.
 
 
 ## Marketing project

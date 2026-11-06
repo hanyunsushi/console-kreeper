@@ -3,7 +3,8 @@
 .motion-sidebar-menu .sidebar-motion-item { position: relative; overflow: visible !important; }
 .motion-sidebar-menu .sidebar-leaf { height: 32px !important; }
 .motion-sidebar-menu .sidebar-row-track { position: relative; overflow: visible !important; }
-.motion-sidebar-menu .n-menu-item-content { border: 0; cursor: pointer; text-align: left; font-family: inherit; outline: none; }
+/* 侧边栏：16px图标与20px文字行框共用中心线，避免图标贴齐网格顶部而高出2px。 */
+.motion-sidebar-menu .n-menu-item-content { align-items: center; border: 0; cursor: pointer; text-align: left; font-family: inherit; outline: none; }
 .motion-sidebar-menu .n-menu-item-content:disabled { cursor: not-allowed; opacity: .4; }
 .motion-sidebar-menu .sidebar-hover-container { position: absolute; inset-inline: 0; top: 0; height: 32px; pointer-events: none; }
 .motion-sidebar-menu .sidebar-hover-projection,
@@ -116,3 +117,6 @@
 /* 侧边栏：普通子树与顶层共用2px节奏；尾部不叠加子树margin与父列表gap。 */
 .motion-sidebar-menu .sidebar-submenu-motion-list { display:flex;flex-direction:column;gap:2px; }
 .sidebar-menu .motion-sidebar-menu .n-submenu-children:not([data-motion-pop-id]) { margin-bottom:0 !important; }
+
+/* 侧边栏：收起时箭头保留原Motion淡出，但不占网格第二行挤偏父项图标。 */
+.app-sider.is-collapsed .motion-sidebar-menu .sidebar-motion-arrow { position: absolute; inset-inline-end: 12px; top: 8px; }
