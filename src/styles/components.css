@@ -269,6 +269,12 @@
   background: var(--card-hover) !important;
   background-color: var(--card-hover) !important;
 }
+/* 顶栏 / 卡片SVG：悬浮与焦点为蓝色轮廓，真实点击/激活切Fill；不改文字、箭头或品牌。 */
+:is(.app-header, .layout-header) :is(.topbar-language-reference-trigger, .app-header-menu-toggle):not(:disabled):not(.n-button--disabled):is(:hover, :focus-visible, :active, [aria-expanded="true"]) svg[data-icon-library="SF Symbols"],
+:is(.app-header, .layout-header) .header-search:is(:hover, :focus-within) svg[data-icon-library="SF Symbols"],
+:is(.app-header, .layout-header) svg[data-icon-library="SF Symbols"][data-icon-variant="filled"] {
+  color: var(--accent);
+}
 .n-button.topbar-language-reference-trigger .n-button__content {
   display: inline-flex !important;
   align-items: center !important;

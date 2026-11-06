@@ -1,0 +1,6 @@
+{
+  "name": "kreeper-liquid-glass-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {"attach": "node scripts/attach.mjs"}
+}

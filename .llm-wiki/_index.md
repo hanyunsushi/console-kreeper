@@ -29,6 +29,8 @@ updated: 2026-10-22
 
 # Guides
 
+- [设计系统玻璃与SVG发布](guides/design-system-liquid-glass-release-20261106.json) - 标准Shell材质、性能/像素保真与仓库发布边界。
+
 - [Console交互首页发布](guides/home-anatomy-release-20261104.json) - 黑色动态首页、真实入口、并行AI保留及恢复验证。
 
 - [AI仅导航保留SF发布](guides/nav-svg-scope-release-20261104.json) - 业务SVG复原、双入口源码/运行与恢复边界

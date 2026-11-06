@@ -111,8 +111,8 @@
           <span class="header-title">{{ currentTitle }}</span>
         </div>
         <!-- 填写框 -->
-        <div v-if="headerSearch && !isMobile" class="header-search">
-          <SfIcon name="search" :filled="!!searchQuery.trim()" :size="17" class="header-search-icon" />
+        <div v-if="headerSearch && !isMobile" class="header-search" @focusin="searchFocused = true" @focusout="searchFocused = false">
+          <SfIcon name="search" :filled="searchFocused || !!searchQuery.trim()" :size="17" class="header-search-icon" />
           <n-auto-complete
             :value="searchQuery"
             @update:value="searchQuery = $event ?? ''"
@@ -139,8 +139,10 @@
             :aria-label="action.label"
             :title="action.label"
             @click="emit('topbarAction', action.key)"
+            @pointerdown="pressedAction = action.key" @pointerup="pressedAction = null" @pointerleave="pressedAction = null" @pointercancel="pressedAction = null"
+            @keydown.enter="pressedAction = action.key" @keydown.space="pressedAction = action.key" @keyup="pressedAction = null" @blur="pressedAction = null"
           >
-            <SfIcon v-if="action.icon" :name="action.icon === 'language' ? 'dictionary' : 'document'" :size="18" :filled="action.loading" />
+            <SfIcon v-if="action.icon" :name="action.icon === 'language' ? 'dictionary' : 'document'" :size="18" :filled="action.loading || pressedAction === action.key" />
             <span class="console-topbar-action-label" :class="{ 'is-loading': action.loading }">{{ action.label }}</span>
             <span v-if="action.loading" class="console-topbar-action-loading dot-matrix-loader" aria-hidden="true" />
           </button>
@@ -156,9 +158,9 @@
           </template>
           <!-- 悬浮下拉菜单：控制台账户入口采用共享的触发器悬浮几何。 -->
           <TopbarHoverMenu v-if="!applicationHeader && userMenu.length" :open="openMenu === 'account'" :options="userMenu" @open="setMenuOpen('account', true)" @close="setMenuOpen('account', false)" @select="handleUserSelect">
-            <template #trigger>
+            <template #trigger="{ filled }">
             <n-button quaternary size="small" aria-label="账户菜单" title="账户菜单" class="account-button dashboard-dropdown-trigger topbar-language-reference-trigger topbar-account-trigger topbar-hover-trigger" :aria-expanded="openMenu === 'account'" aria-haspopup="menu">
-              <SfIcon name="account" :filled="openMenu === 'account'" :size="18" class="topbar-account-icon" />
+              <SfIcon name="account" :filled="filled" :size="18" class="topbar-account-icon" />
               <span v-if="!isMobile" class="account-name">{{ username }}</span>
               <span class="topbar-trigger-chevron" :class="{ 'is-open': openMenu === 'account' }" aria-hidden="true" />
             </n-button>
@@ -206,6 +208,8 @@ const props = withDefaults(defineProps<{
  searchItems?: { label: string; value: string }[]; adminQuickMenu?: TopbarHoverMenuOption[]; userMenu?: TopbarHoverMenuOption[]; topbarActions?: TopbarAction[];
 }>(), { brandHome:'/', projects:()=>[], projectKey:'', contentLayout:'content', headerSearch:true, topbarReady:true, isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
+const pressedAction=ref<string | null>(null)
+const searchFocused=ref(false)
 const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(false), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
 const routeShell=ref<HTMLElement|null>(null)

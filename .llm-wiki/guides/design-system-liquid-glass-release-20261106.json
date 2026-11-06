@@ -1,0 +1,72 @@
+{
+  "status": "canonical-published",
+  "date": "2026-11-06",
+  "scope": "Canonical design-system package and standard showcase, plus existing Host SVG source fixes; repository publication only",
+  "productVersionUnchanged": true,
+  "canonicalBase": "283bad4",
+  "canonicalCommit": "2b9aeaab62d266182faa1a3d6c819811c48f4926",
+  "consoleSourceCommit": null,
+  "changes": [
+    "component-owned content-topbar liquid glass lifecycle; no DOM mutation observer",
+    "original Studio preset and full resolution optical maps",
+    "row-wise byte-preserving map generation and bounded pointwise output regions",
+    "topbar hover blue outline and native click/key Fill states",
+    "fixed original-renderer golden pixel checks and MIT provenance"
+  ],
+  "validation": {
+    "tests": 84,
+    "typecheck": "passed",
+    "isolatedBuild": "passed",
+    "cssBaseline": "passed, five scoped glass rules appended; prior order/assets retained",
+    "packageAudit": "121 sources, 59 component/page patterns, 404 package hashes passed",
+    "browserPixels": {
+      "desktop": {
+        "differentPixels": 0,
+        "totalPixels": 184320,
+        "bounds": null
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "differentPixels": 0,
+        "totalPixels": 56160,
+        "bounds": null
+      }
+    },
+    "lifecycle": "public route removes all component filter definitions; Shell return installs exactly one",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "accountFillColor": "#0088FF"
+    },
+    "docsLint": {
+      "documents": 23,
+      "localTargets": 385,
+      "brokenLinks": [],
+      "authoritySymlink": "valid"
+    }
+  },
+  "agentInstall": {
+    "Codex": "missing=0 wrong=0 managed_extra=0",
+    "Claude Code": "missing=0 wrong=0 managed_extra=0",
+    "Hermes": "skipped, host not installed",
+    "DeepSeek Harness": "missing=0 wrong=0 managed_extra=0",
+    "Claude Code Desk / Claude-3p": "app-managed state unchanged; official host confirmation items retained",
+    "externalPlugins": "unchanged, existing host confirmation items retained",
+    "officialAudit": "0 failures, 4 warnings",
+    "localDirectoryAudit": "0 failures, 6 pre-existing unclassified non-registry warnings; preserved"
+  },
+  "evidenceDirectory": "output/design-system-liquid-glass-release-20261106/",
+  "productionDeployment": false,
+  "notIncluded": [
+    "unrelated homepage animation optimization and other existing dirty audit documents",
+    "consumer application migrations",
+    "cross-engine or physical-device acceptance"
+  ],
+  "canonicalRemote": "https://github.com/hanyunsushi/agent-skills/commit/2b9aeaab62d266182faa1a3d6c819811c48f4926"
+}

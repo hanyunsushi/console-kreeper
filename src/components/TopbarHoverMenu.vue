@@ -5,6 +5,7 @@
     @pointerenter="handleTriggerEnter"
     @pointerleave="handlePointerLeave"
     @focusin="handleTriggerEnter"
+    @click.capture="handleTriggerClick"
     @focusout="handleFocusOut"
     @keydown.esc="closeMenu"
   >
@@ -31,7 +32,7 @@
         <span class="topbar-trigger-chevron" :class="{ 'is-open': props.open && splitMode === 'click' }" aria-hidden="true" />
       </button>
     </div>
-    <slot v-else name="trigger" :open="props.open" />
+    <slot v-else name="trigger" :open="props.open" :filled="props.open && triggerActivated" />
     <span
       v-if="props.open"
       class="topbar-hover-menu-hit-bridge"
@@ -95,6 +96,7 @@ const panelRef = ref<HTMLElement | null>(null)
 const panelPositioned = ref(false)
 const panelStyle = ref<Record<string, string>>({})
 const splitMode = ref<'hover' | 'click' | null>(null)
+const triggerActivated = ref(false)
 const menuOptions = computed(() => props.splitLabel && splitMode.value === 'hover'
   ? props.hoverOptions ?? []
   : props.options)
@@ -154,6 +156,14 @@ function handleTriggerEnter() {
   if (!props.splitLabel) openMenu()
 }
 
+// 悬浮下拉菜单 / 卡片SVG：点击（含原生键盘激活）才填充；面板选项不重开触发器。
+function handleTriggerClick(event: MouseEvent) {
+  if (props.splitLabel || panelRef.value?.contains(event.target as Node)) return
+  if (!(event.target instanceof Element) || !event.target.closest('button, [role="button"]')) return
+  triggerActivated.value = true
+  openMenu()
+}
+
 function openSplitHover(event?: PointerEvent | FocusEvent | MouseEvent) {
   if (event && 'pointerType' in event && event.pointerType === 'touch') return
   splitMode.value = 'hover'
@@ -194,6 +204,7 @@ function selectOption(key: string) {
 
 watch(() => props.open, async (open) => {
   if (!open) {
+    triggerActivated.value = false
     splitMode.value = null
     resetPanelPosition()
     return

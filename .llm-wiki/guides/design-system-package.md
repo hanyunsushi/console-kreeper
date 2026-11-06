@@ -1,14 +1,14 @@
 ---
 title: 设计系统包维护与证据入口
-updated: 2026-10-29
+updated: 2026-11-06
 scope: canonical skill 与独立示范
 ---
 
 # 发布与安装
 
-canonical位于`agent-skills/custom/kreeper-first-design-system`，`c6e1876`已推送[仓库main](https://github.com/hanyunsushi/agent-skills/tree/main/custom/kreeper-first-design-system)。Codex/Claude Code链接均指向该目录，Hermes未安装，Desk/外部插件未改；不是独立npm服务。营销`1b64e80`双入口接入的运行事实由[发布回执](marketing-antv-release-20261029.json)维护。
+canonical位于`agent-skills/custom/kreeper-first-design-system`，通过[仓库main](https://github.com/hanyunsushi/agent-skills/tree/main/custom/kreeper-first-design-system)发布，不是独立npm服务。本轮提交`2b9aeaa`将用户原玻璃预设、无损性能优化、MIT来源、组件生命周期与SVG蓝色/真实Fill规则同步到包及标准示范；不等同Console业务应用部署。具体发布提交与验收见[本批回执](design-system-liquid-glass-release-20261106.json)。
 
-本次78项契约/类型/隔离构建及CSS保序通过，121源/59pattern/376包哈希对固定来源快照审计通过。当前青舟开发树已有后续消费者更改，直接对该开发树审计有source drift；未把消费者差异刷新为包基线。完整日志在`output/design-system-publish-20261029-*`，不把固定快照一致称为所有消费方源码一致。
+发布前完整类型/84项契约测试/CSS保序/隔离构建通过；121源/59pattern/404包哈希对固定包内来源快照审计通过。两条旧文档SHA元数据在逐字核对已提交内容后修正，没有刷新消费者源码或来源快照。Codex/Claude Code/DeepSeek Harness链接已安装，missing/wrong/managed_extra均0；Hermes宿主未安装而跳过，Desk/Claude-3p与外部插件状态未改，原有宿主确认项保持。
 
 # 当前入口
 
@@ -17,6 +17,10 @@ canonical位于`agent-skills/custom/kreeper-first-design-system`，`c6e1876`已�
 原优化方案已删除，已生效约束归[维护](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/maintenance.md)与[验收](/Users/hinaw/.codex/skills/kreeper-first-design-system/references/verification.md)。优化限于设计系统包、规范、检查脚本和本地示范；消费方/MFE/生产不是退出条件。
 
 当前方向/刷新专项：除侧栏footer外的方向箭头按原V形遮罩/CSS折线/Lucide保留，不切Fill；footer仍是SF配对，16px与菜单同大；刷新直接显示蓝色SF原轮廓，按钮无边框/底面，保留旋转、命中与焦点。规则所有者为[SVG](</Users/hinaw/.codex/skills/kreeper-first-design-system/references/svg.md>)及其专项入口；设计系统规范已发布，营销方向/刷新专项已随其独立部署发布。修正证据在营销项目`outputs/icon-refinements-20261028/`。
+
+# 顶栏功能SVG
+
+共享功能图标的悬浮/点击规则由[SVG专项](/Users/hinaw/agent-skills/custom/kreeper-first-design-system/references/svg.md#界面功能图标统一sf配对)维护。canonical公共顶栏/控制台Shell、5191本地示范与Host源码已补齐图标状态；具体状态绑定、验证和本地范围见[顶栏模块](../modules/topbar-hover.md)。本轮随设计系统仓库发布，未推广子应用或发布Console线上；标准示范采用同一玻璃预设，额外实验挂载已撤去。
 
 # 验收页的职责
 
