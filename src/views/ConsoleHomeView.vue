@@ -13,6 +13,7 @@ import DotMatrixLoader from '@/components/DotMatrixLoader.vue'
 import pageHtml from '@/features/console-anatomy/generated/page.html?raw'
 import anatomyData from '@/features/console-anatomy/generated/data.json'
 import { mountAnatomy } from '@/features/console-anatomy/interaction.mjs'
+import { mountHomeTopbarContrast } from '@/features/console-anatomy/topbar'
 import '@/features/console-anatomy/generated/style.css'
 import { beginPageLoad, cancelPageLoad, pageLoading, usePageLoadingPosition } from '@/utils/page-loading'
 import { prepareShift5Route, resetShift5Transition, runShift5Enter } from '@/utils/shift5'
@@ -20,6 +21,7 @@ import { prepareShift5Route, resetShift5Transition, runShift5Enter } from '@/uti
 defineEmits(['presentation', 'ready', 'navigation'])
 const router = useRouter()
 let disposeAnatomy: (() => void) | undefined
+let disposeTopbarContrast: (() => void) | undefined
 // 多项目路由导航：原跳转卡片的目标仍取Host清单，图中页签只选择讲解。
 const apps = anatomyData.apps.map(app => ({ ...app, route: projects.find(project => project.key === app.key)!.defaultPath }))
 const homeRoot = ref<HTMLElement | null>(null)
@@ -27,6 +29,7 @@ const loadingPosition = usePageLoadingPosition(() => homeRoot.value?.closest<HTM
 const preparing = ref(true)
 let loadToken = 0
 onMounted(() => {
+  if (homeRoot.value) disposeTopbarContrast = mountHomeTopbarContrast(homeRoot.value)
   if (homeRoot.value) disposeAnatomy = mountAnatomy(homeRoot.value, {
     ...anatomyData, apps, onNavigate: path => { void router.push(path) },
   })
@@ -39,6 +42,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   disposeAnatomy?.()
+  disposeTopbarContrast?.()
   resetShift5Transition()
   cancelPageLoad(loadToken)
 })

@@ -1,6 +1,6 @@
 ---
 title: Host Topbar Hover
-updated: 2026-11-06
+updated: 2026-11-13
 ---
 
 # Ownership
@@ -11,15 +11,15 @@ updated: 2026-11-06
 
 # Local scope
 
-Console Host and canonical Shell mount the content-topbar Liquid Glass material through their own header ref and component lifecycle. The original preset and MIT license match canonical assets byte for byte. The local Host runtime adds the sampling and texture-reuse optimization described below; the Host CSS also removes the content-topbar outer box shadow at the user's request. These Host adaptations are deployed in `console-20261106-home-topbar-performance-a`; the canonical design-system package remains unchanged. `src/reference/liquid-glass/PROVENANCE.md` retains the upstream commit and the adaptation boundary. `src/styles/kreeper.css` imports the material after the existing component rules, within the Host's five-application CSS boundary.
+Console Host uses the ordinary frosted content header at the user's request. `KreeperShell.vue` no longer imports or mounts `mountTopbarLiquidGlass`, and `src/styles/kreeper.css` no longer loads `topbar-liquid-glass.css`. The compiled Shell creates no optical SVG definitions, refraction texture, resize observer or Liquid Glass pseudo layer. The header locally sets `--topbar-surface:transparent` in every scroll/menu state, removing the former white gradient rather than replacing it with another tint. It retains `blur(22px) saturate(1.5)`, 64px height, sticky top0, bottom divider and neutral action feedback. The sidebar brand still uses its own original surface. No outer shadow is added.
 
-The material uses the confirmed Studio preset (thickness 12.67, distance 0.096, refraction 1.68, dispersion 6.71, blur radius 17), keeps the 64px header and original border geometry, and samples the backdrop with an SVG filter. Each Shell owns one SVG definition, geometry cache, ResizeObserver and window resize listener; unmount clears these and the element's material attributes/properties. Unsupported filter syntax leaves the original glass fallback. There is no document scan, scroll listener or application-root material mount.
+The sidebar brand, dropdown panels, route switches and application-provided controls keep their original surfaces and behavior. This is a Console-specific choice; the canonical design-system Shell continues to use its own Liquid Glass contract. No canonical assets, child-application styles or business APIs are changed. The homepage background is independently maintained by the [homepage guide](../guides/architecture-anatomy.md).
 
-The public header, sidebar brand, dropdown panels, route switches and application-provided controls retain their separate surfaces. The canonical Shell/PublicHeader/menu components and the complete preview on port 5191 share the SVG state implementation; the standard showcase no longer needs a separate experimental material mount. The Host adoption is deployed in `console-20261106-topbar-glass-a`; child-application migration remains outside this change.
+`src/features/console-anatomy/topbar.ts` owns homepage-only foreground contrast. It samples the underlying surface at the title and mobile menu positions on scroll/resize, uses the known page gradient when the page itself is underneath, and chooses black/white by luminance. Updates coalesce through one rAF and write only changed CSS variables; no continuous animation loop or optical texture is added. Vue unmount removes its listeners, pending frame and header variables, so other routes retain their original foreground. Gradient stops in this helper must remain synchronized with `page.css` (white0–20%, transition20–40%, black40–100%; visual balance3:7). The helper also sets foregrounds on transparent homepage text after mount, resize and project-description text mutations; its observer excludes the animated SVG and is disconnected at unmount.
 
-The deployed content-header and its material pseudo-element both compute `box-shadow:none`; the unused `--liquid-glass-shadow` assignment is removed. This removes the outer shadow cast onto the page. The optical filter's internal neutral shading, refraction and highlights retain their original preset. A local scrolled home check confirmed live material, top0 and64px height with both box shadows absent. Four topbar/style-boundary tests and documentation links pass; evidence is in `output/topbar-shadow-20261106/`. No performance improvement is inferred from this visual change alone.
+The unused local optical implementation, original Studio preset, pixel fixtures and MIT provenance remain available under `src/utils/topbar-liquid-glass.ts`, `src/styles/topbar-liquid-glass.css` and `src/reference/liquid-glass/`. They are retained reference material, not part of the active Host import graph. Earlier deployment and performance evidence below describes the retained implementation, not the current local frosted header. Production adoption remains as recorded in [Project Authority](../../agent.md).
 
-## Local performance adaptation
+## Retained Liquid Glass performance reference
 
 The slab optical map has zero horizontal displacement. The local Host runtime retains the full filter region and vertical sampling range but bounds `shadowed-background` and `blurred` to the header width plus a horizontal Gaussian halo of at least32px (expanded for small DPR). All three displacement channels, coverage composition, tint, blur, optical controls and output geometry remain. Resize restores those input bounds after updating output sizes. Optical maps are generated at least as wide as the viewport and keyed independently of the current header width; sidebar collapse/expansion changes filter geometry while reusing the same full-resolution, horizontally constant textures. Unmount retains the existing cache/listener cleanup.
 
@@ -28,6 +28,12 @@ The slab optical map has zero horizontal displacement. The local Host runtime re
 The frozen desktop comparison changed194/184320 pixels by at most2/255 per channel; the mobile result and raw samples are recorded in `output/topbar-performance-20261106/verification.json`. This is a small raster-rounding difference, not a byte-identical screenshot result. The55-test working-tree run and type-checked build pass. The native-blur control omits dynamic refraction and is diagnostic only; changing the application to that material would change its visual contract. Homepage optimizations are independently described in the [homepage guide](../guides/architecture-anatomy.md); both are published together in the [Host performance release](../guides/home-topbar-performance-release-20261106.json).
 
 # Verification
+
+The current white-to-black direction passes the production build and seven related tests. At the reported662px compiled preview, the root gradient uses a30% boundary center (white0–20%, transition20–40%, black40–100%) for a white/black visual balance of3:7, the title is dark and footer light, with no document overflow. The ratio correction is captured in `output/frosted-home-20261113/white-to-black-3-7.png`; the gradient midpoint and both foreground samplers are synchronized at30%. Earlier material/gradient and multi-width checks below describe earlier revisions.
+
+The follow-up compiled check at the reported662px width confirms `background-color:rgba(0,0,0,0)` and `background-image:none` on both the white and scrolled dark page. The22px blur remains; title/menu colors change from black to white, header height stays64px, optical definitions remain0 and no horizontal overflow is found. Build and the same seven related tests pass. Evidence: `output/frosted-home-20261113/transparent-{white,dark}.png` and `transparent-verification.json`. This removes the white overlay identified in the browser comment; it is still a local preview change.
+
+The 2026-11-13 local frosted-header/background revision passes the type check, production build and seven existing topbar/style-boundary/home-version checks. The compiled preview at `http://127.0.0.1:4326/` was checked at 1440×900, 1024×900 and 390×844: the header is64px with `blur(22px) saturate(1.5)`, no `data-liquid-glass` attribute and zero optical SVG definitions; all265 mechanical parts remain and no document overflow was found. Project tab click/ArrowRight, mobile drawer and desktop sidebar collapse/expand work. The sampled error log is empty. Evidence is in `output/frosted-home-20261113/`. No production deployment, authenticated business flow, other engine or physical-touch acceptance is implied. Earlier Liquid Glass acceptance below is historical.
 
 The committed archive `bdbf2e2` passed 49 Host tests and the type-checked release build; the extra uncommitted homepage geometry test was excluded. Production IAB verified the selected runtime bootstrap, 64px live material, a single filter definition, body scroll with top0, sidebar resize and the 390×844 drawer, with no document overflow or captured console errors. Public route/cache/digest and recovery/retention results belong to the [release receipt](../guides/topbar-glass-release-20261106.json); the deployment changes only Host artifacts and retains all five child trees. Evidence is in `output/topbar-release-20261106/`.
 
@@ -39,3 +45,7 @@ The Host material adoption passed 50 tests, the type-checked production build, f
 
 - [Route And Shell Contract](../architecture/route-and-shell-contract.md)
 - [Wiki Index](../_index.md)
+
+## 跨项目透明磨砂
+
+canonical Shell与公共Header默认使用透明磨砂，停止默认挂载Liquid Glass及导入活动光学CSS；可选运行时/预设/许可证保留。Console管理的青舟、AI、股票、营销和Authentik各自在原顶栏样式范围适配，不把顶栏透明值写回根级品牌/反馈变量。原有控件、菜单、路由、权限及Console首页约3:7上白下黑渐变保持。无滤镜时使用原可读主题后备面。项目实现与验证由各自`agent.md`负责，所有改动当前只在本地。

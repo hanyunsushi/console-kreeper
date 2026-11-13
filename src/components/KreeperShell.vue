@@ -5,7 +5,7 @@
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
       <div class="sidebar-motion-surface"><div class="sidebar-motion-rail-content">
-      <!-- 顶栏 / 品牌标识：桌面品牌区与右侧顶栏共享玻璃材质和滚动/菜单状态。 -->
+      <!-- 顶栏 / 品牌标识：桌面品牌区保留原材质和滚动/菜单状态。 -->
       <div class="sidebar-brand-region">
       <a :href="brandHome" class="sidebar-brand" :aria-label="brandName + ' 首页'" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null }" @click="handleBrandClick($event)">
         <!-- Logo -->
@@ -101,8 +101,8 @@
 
     <!-- 主区 -->
     <div class="app-main">
-      <!-- 顶栏：64px Liquid Glass表面；品牌、菜单与搜索保留各自材质和分类。 -->
-      <header ref="topbarElement" class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
+      <!-- 顶栏：64px普通磨砂表面，不挂载光学折射；品牌、菜单与搜索保留原样。 -->
+      <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
         <div class="header-left">
           <!-- 悬浮菜单按钮 / 卡片SVG：SF菜单默认/展开配对，保留原按钮命中与透明状态。 -->
           <button v-if="isMobile" class="icon-btn app-header-menu-toggle" @click="drawerShow = true" aria-label="菜单">
@@ -190,7 +190,6 @@ import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
 import { useMutualHoverMenu } from '../utils/topbar-menu'
 import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
 import { useTopbarScrollState } from '../utils/topbar-glass'
-import { mountTopbarLiquidGlass } from '../utils/topbar-liquid-glass'
 import type { TopbarAction } from '../contracts/microfrontend'
 import type { SvgSymbolName } from '../utils/svg-symbols'
 const sidebarFooterLabelTarget = ref<HTMLElement | null>(null)
@@ -210,8 +209,6 @@ const props = withDefaults(defineProps<{
 }>(), { brandHome:'/', projects:()=>[], projectKey:'', contentLayout:'content', headerSearch:true, topbarReady:true, isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
 const pressedAction=ref<string | null>(null)
-const topbarElement=ref<HTMLElement|null>(null)
-let disposeTopbarGlass: (() => void) | undefined
 const searchFocused=ref(false)
 const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(false), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
@@ -304,10 +301,8 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
 function checkMobile(){isMobile.value=window.matchMedia('(max-width: 768px)').matches;if(!isMobile.value)drawerShow.value=false}
 function focusSearch(event:KeyboardEvent){if(props.headerSearch&&(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
 function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const active=document.activeElement as HTMLElement|null;if(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable))return;event.preventDefault();document.querySelector<HTMLInputElement>('.sidebar-filter input')?.focus()}
-// 顶栏：按组件挂载/卸载材质，正文、菜单及侧栏不参与扫描或材质替换。
-onMounted(()=>{if(topbarElement.value)disposeTopbarGlass=mountTopbarLiquidGlass(topbarElement.value)})
 onMounted(()=>{checkMobile();window.addEventListener('resize',checkMobile);window.addEventListener('keydown',focusSearch);window.addEventListener('keydown',focusSidebarFilter)})
-onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
+onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
 </script>
 <style src="../styles/sidebar-motion.css"></style>
 <style scoped>
@@ -418,8 +413,9 @@ onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',chec
 .sidebar-menu::-webkit-scrollbar-thumb { background: revert; border: revert; background-clip: revert; border-radius: revert; }
 
 .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); }
-/* 顶栏：主区内64px玻璃与分界线，不使用100vw侵入滚动轨道。 */
+/* 顶栏：仅模糊实际背景，不叠加白色渐变；64px几何与分界线保持。 */
 .layout-header {
+  --topbar-surface: transparent;
   /* Dashboard chrome is nested beside the sidebar; keep it inside .app-main.
      A viewport width here hides the right-side account controls whenever the
      document has a scrollbar or Naive UI temporarily locks the page. */
@@ -454,7 +450,8 @@ onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',chec
   .layout-header, .app-sider .sidebar-brand, .mobile-sidebar .sidebar-brand { background: var(--topbar-surface); }
 }
 .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.header-title { font-weight: 650; font-size: 16px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 顶栏：首页按实际背景切换前景，其余路由沿用原文字色。 */
+.header-title { font-weight: 650; font-size: 16px; color: var(--console-topbar-title-color, var(--text)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 填写框 */
 .header-search { position: relative; width: min(100%, 400px); min-width: 0; justify-self: center; }
 .header-search-icon { position: absolute; left: 13px; top: 50%; z-index: 2; transform: translateY(-50%); color: var(--text-2); pointer-events: none; }
@@ -496,7 +493,7 @@ onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',chec
 .app-header-menu-toggle { border-color: transparent; background: transparent; box-shadow: none; }
 .app-header-menu-toggle:hover { border-color: transparent; background: transparent; box-shadow: none; color: var(--text); }
 .app-header-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; background: transparent; box-shadow: none; }
-.app-header-menu-toggle-icon { display: block; width: 22px; height: 22px; flex: 0 0 22px; }
+.app-header-menu-toggle-icon { color: var(--console-topbar-menu-color, var(--text-2)); display: block; width: 22px; height: 22px; flex: 0 0 22px; }
 
 .layout-content { flex: 1; min-height: calc(100dvh - 64px); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .route-page-shell { animation: none; }
@@ -658,4 +655,9 @@ onUnmounted(()=>{disposeTopbarGlass?.();window.removeEventListener('resize',chec
 
 <style scoped>
 @media (pointer:coarse) { .sidebar-brand-version { bottom:0; right:4px; } }
+
+/* 顶栏：无背景滤镜支持时保留可读后备面。 */
+@supports not ((backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px))) {
+  .layout-header { --topbar-surface: var(--topbar-scrim-background-fallback); }
+}
 </style>
