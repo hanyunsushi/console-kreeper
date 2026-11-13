@@ -102,3 +102,5 @@ updated: 2026-11-06
 
 - [Cloudflare SaaS 优选路由](guides/cloudflare-optimized-routing.md) - Console与管理项目的独立入口、DCV及回滚。
 - [透明磨砂发布回执](guides/frosted-release-20261113.json)
+
+- [三个独立站优选接入回执](guides/managed-edge-routing-20261113.json)

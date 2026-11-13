@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-13",
+  "hosts": [
+    "stock.kreeper.cc",
+    "marketing.kreeper.cc",
+    "oidc.kreeper.cc"
+  ],
+  "dns": {
+    "type": "CNAME",
+    "content": "edge.kreeper.cc.cd",
+    "proxied": false
+  },
+  "edgeChanged": false,
+  "saas": {
+    "stock.kreeper.cc": {
+      "hostnameStatus": "active",
+      "certificateStatus": "active",
+      "certificateExpires": "2027-02-11",
+      "customOrigin": "stock-oci.kreeper.cc.cd",
+      "minTLS": "1.2",
+      "source": "Observed Cloudflare dashboard; screenshot captured"
+    },
+    "marketing.kreeper.cc": {
+      "hostnameStatus": "active",
+      "certificateStatus": "active",
+      "certificateExpires": "2027-02-11",
+      "customOrigin": "marketing-oci.kreeper.cc.cd",
+      "minTLS": "1.2",
+      "source": "Observed Cloudflare dashboard; screenshot captured"
+    },
+    "oidc.kreeper.cc": {
+      "hostnameStatus": "active",
+      "certificateStatus": "active",
+      "certificateExpires": "2027-02-11",
+      "customOrigin": "oidc-oci.kreeper.cc.cd",
+      "minTLS": "1.2",
+      "source": "Observed Cloudflare dashboard; screenshot captured"
+    }
+  },
+  "fallbacks": {
+    "stock-oci.kreeper.cc.cd": "http://127.0.0.1:3010",
+    "marketing-oci.kreeper.cc.cd": "http://127.0.0.1:18087",
+    "oidc-oci.kreeper.cc.cd": "http://127.0.0.1:19000"
+  },
+  "fallbackOriginRequest": "httpHostHeader equals corresponding public application hostname",
+  "tunnel": {
+    "remoteVersionBefore": 12,
+    "remoteVersionAfter": 13,
+    "existingRulesPreserved": 13,
+    "addedRules": 3,
+    "localRoutesBefore": 7,
+    "localRoutesAfter": 11,
+    "localSelectedRoutesMatchedRemote": 6,
+    "otherLocalRoutesPreserved": true,
+    "connectorRestarted": false
+  },
+  "validationDns": {
+    "ownershipTxtRecords": 3,
+    "certificateDcvCnameDelegations": 3,
+    "providerFallbackProxiedCnames": 3,
+    "transition": "Proxied CNAME to per-app provider fallback before dual Active, then DNS-only shared edge"
+  },
+  "checks": {
+    "publicResolverChecks": 6,
+    "httpAndResourceContracts": 21,
+    "staticAssetHashComparisons": 6,
+    "oidcDiscoveryChecks": 4,
+    "allTwelveContainersAndThreeServicePidsPreserved": true,
+    "rollbackDryRun": true,
+    "additionalProviderJwksMatchChecks": 2,
+    "anonymousWebsocketOfficialAndEdgeStatus": 403
+  },
+  "timingSamples": [
+    {
+      "host": "stock.kreeper.cc",
+      "entry": "official",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 1.497
+    },
+    {
+      "host": "stock.kreeper.cc",
+      "entry": "edge",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 1.659
+    },
+    {
+      "host": "marketing.kreeper.cc",
+      "entry": "official",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 2.098
+    },
+    {
+      "host": "marketing.kreeper.cc",
+      "entry": "edge",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 1.428
+    },
+    {
+      "host": "oidc.kreeper.cc",
+      "entry": "official",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 1.331
+    },
+    {
+      "host": "oidc.kreeper.cc",
+      "entry": "edge",
+      "successes": 3,
+      "samples": 3,
+      "medianTtfbSeconds": 1.539
+    }
+  ],
+  "applicationArtifactsRebuilt": false,
+  "businessDataChanged": false,
+  "otherExistingDnsRecordsPreserved": true,
+  "websiteChanged": false,
+  "backup": "operator-private ~/.local/share/oci-recovery/20261113-managed-edge/; OCI /home/ubuntu/oci-recovery/receipts/managed-edge-20261113/",
+  "evidence": "output/managed-edge-20261113/",
+  "screenshot": "output/managed-edge-20261113/saas-three-active.jpg",
+  "limitations": [
+    "Eighteen matched local timing samples all succeeded; mixed speed results do not establish general improvement",
+    "No three-carrier or production authenticated business acceptance",
+    "Anonymous WebSocket boundary checked separately; full authenticated WebSocket flow unaccepted",
+    "Initial Authentik UI submission failed; list confirmed absent, retry succeeded"
+  ],
+  "docsLint": {
+    "markdownFiles": 118,
+    "localLinks": 1685,
+    "brokenLinks": 0,
+    "openstockOfficialCheck": true
+  }
+}

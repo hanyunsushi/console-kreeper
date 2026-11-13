@@ -28,6 +28,20 @@ SaaS provider zone 为 `kreeper.cc.cd`。Console 使用专用 custom origin，�
 
 切换后检查公共 DNS、正式 Host/SNI、版本、静态资源摘要与公共 API，并比较保存的旧配置。仅追加本项目回退规则，不改其他应用路由、shared edge 或应用发布指针。配置是否接入与是否提速分别验收，不能从本机或单次请求推断三网收益。
 
+# 独立股票、营销与身份入口
+
+`stock.kreeper.cc`、`marketing.kreeper.cc`、`oidc.kreeper.cc`均采用DNS-only CNAME到同一edge，分别使用独立SaaS custom origin：
+
+| 正式域名 | Proxied回退域名 | Tunnel源站 |
+| --- | --- | --- |
+| stock.kreeper.cc | stock-oci.kreeper.cc.cd | http://127.0.0.1:3010 |
+| marketing.kreeper.cc | marketing-oci.kreeper.cc.cd | http://127.0.0.1:18087 |
+| oidc.kreeper.cc | oidc-oci.kreeper.cc.cd | http://127.0.0.1:19000 |
+
+三个回退规则在`originRequest.httpHostHeader`保留对应正式域名，避免应用用回退域名生成认证跳转或issuer；正式Host规则继续保留。每站最低TLS1.2，ownership TXT与hostname-specific DCV CNAME委派分别维护。共享fallback origin及edge不因增加应用而改写。远端Tunnel配置是权威来源；本机恢复YAML仅同步这三站的正式/回退六条规则，其他已有本机规则保持，未批量修复其他路由历史差异，也不重启连接器。
+
+已有橙云站点按本页顺序先临时Proxied CNAME到专用回退域名，等待主机名/证书双Active，再切DNS-only edge。不要跳过预验证门禁。公共发现文档的issuer、授权/token/JWKS仍使用`oidc.kreeper.cc`；其他应用的回调/会话与权限保持。当前配置、HTTP/静态摘要、测量限制及私有回滚位置见[三站回执](managed-edge-routing-20261113.json)。
+
 # 域名覆盖快照
 
 以下是 2026-11-13 的 DNS、SaaS 和 Tunnel 配置盘点，不能替代各应用完整业务健康验收。Console 内的同源路径随 Console 域名走优选；独立站域名分别配置。
@@ -38,9 +52,9 @@ SaaS provider zone 为 `kreeper.cc.cd`。Console 使用专用 custom origin，�
 | 公司官网 | www.kreeper.cc | 是 |
 | Kreepai / Sub2API | ai.kreeper.cc | 是 |
 | Kreeproxy / 青舟 | proxy.kreeper.cc | 是 |
-| OpenStock | stock.kreeper.cc | 否，普通 Proxied OCI Tunnel |
-| 营销面板 | marketing.kreeper.cc | 否，普通 Proxied OCI Tunnel |
-| Authentik | oidc.kreeper.cc | 否，普通 Proxied OCI Tunnel |
+| OpenStock | stock.kreeper.cc | 是，专用 OCI custom origin |
+| 营销面板 | marketing.kreeper.cc | 是，专用 OCI custom origin |
+| Authentik | oidc.kreeper.cc | 是，专用 OCI custom origin |
 | ComfyUI | comfyui.kreeper.cc | 否，普通 Proxied pc4080 Tunnel |
 | Strata | strata.kreeper.cc | 否，普通 Proxied pc4080 Tunnel |
 | bai | bai.kreeper.cc | 否，DNS-only CNAME 直接指向 Tunnel；不是 SaaS 优选 |
@@ -50,9 +64,9 @@ SaaS provider zone 为 `kreeper.cc.cd`。Console 使用专用 custom origin，�
 
 # 回滚
 
-优先只恢复 Console 原 DNS：CNAME 指向保存的原 OCI Tunnel 目标、`proxied=true`、TTL 自动。原正式 Host 的 Tunnel 路由保留，可复用旧链路；先验证真实版本与 HTTPS，再考虑清退本项目新增的 SaaS/DCV/回退配置。不要整份覆盖共享 Tunnel 的后续并发变更，不修改 edge 或其他项目 DNS。
+按受影响域名恢复保存的原 DNS：CNAME 指向该批记录的原 OCI Tunnel 目标、`proxied=true`、TTL 自动。Console与三个独立站的私有原值分别保留，不交叉覆盖。原正式 Host 的 Tunnel 路由保留，可复用旧链路；先验证真实版本与 HTTPS，再考虑清退本项目新增的 SaaS/DCV/回退配置。不要整份覆盖共享 Tunnel 的后续并发变更，不修改 edge 或其他项目 DNS。
 
-配置备份、激活状态、实际验证与限制由[项目权威](../../agent.md)维护；脱敏字段见[接入回执](console-edge-routing-20261113.json)。
+配置备份、激活状态、实际验证与限制由[项目权威](../../agent.md)维护；脱敏字段见[Console接入回执](console-edge-routing-20261113.json)及[三个独立站回执](managed-edge-routing-20261113.json)。
 
 # See Also
 
