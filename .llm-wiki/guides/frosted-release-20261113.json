@@ -1,0 +1,156 @@
+{
+  "releaseId": "console-20261113-frosted-a",
+  "previousRelease": "console-20261106-sidebar-alignment-a",
+  "scope": [
+    "console",
+    "qingzhou",
+    "sub2api",
+    "openstock",
+    "marketing",
+    "authentik",
+    "canonical-design-system"
+  ],
+  "websiteChanged": false,
+  "sources": {
+    "console-kreeper": "7139674ef1aa5e824384c302438f9c8d3a4ec329",
+    "qing-zhou-fork": "af52f1bb8a5759d8af0e29a88b8e0b7e534e87e5",
+    "sub2api-src": "c7a46e879039ec58ab74d68f148c35208574ce48",
+    "openstock": "72690057a6e8754027f432f1583f62b68553261b",
+    "marketing-dashboard": "2be181d8912f31e2bb2134791477934259bb6abf",
+    "authentik": "20001ec06febd45c2a5f3db46234c51a4ad0ad12",
+    "agent-skills": "9abefeff11830d9012cd1c08076314288b927979"
+  },
+  "native": {
+    "console": {
+      "release": "console-20261113-frosted-a",
+      "manifestFiles": 1232,
+      "criticalResources": 11,
+      "status": "active"
+    },
+    "qingzhou": {
+      "sourceCommit": "af52f1bb8a5759d8af0e29a88b8e0b7e534e87e5",
+      "binarySha256": "e7abf293239afa86e9d1ab78948458f9046d78f590bf59040b3c250824a61d0b",
+      "previousBinarySha256": "e25b438dc3939b69445d75918ad90fe8fae0500fd966d7e21ad0b72f50b03700",
+      "version": "v0.2.80",
+      "health": "ok",
+      "protectedFiles": 2
+    },
+    "ai": {
+      "tag": "frosted-20261113:ai",
+      "image": "sha256:b37ce914f45162dee3d67ffc23d1926a48343a0445ba6a99a2ba7a3147bd9af0",
+      "previousImage": "sha256:06f67a781b48c159236a87de9a1053f466f62e2ff094b8cacd5ed72772ea416d",
+      "commit": "c7a46e879039ec58ab74d68f148c35208574ce48",
+      "container": "/sub2api",
+      "fileCount": 845,
+      "health": "healthy",
+      "containerId": "4a30b8569292d976a510eaa6b01739306c1cb343935a78ffaf2fb0566469db5c"
+    },
+    "openstock": {
+      "tag": "frosted-20261113:openstock",
+      "image": "sha256:8175edea52d4932e7da5e1b42cc501f258a42d426730162afb6e061fda29370a",
+      "previousImage": "sha256:9ad286be125ee5c873fcb2af4a6ad3a40fef442d5b3c40a16432bb93aff81dc0",
+      "commit": "72690057a6e8754027f432f1583f62b68553261b",
+      "container": "/openstock-openstock-1",
+      "fileCount": 959,
+      "health": "healthy",
+      "containerId": "586b0c24776f07f7440a1cfcecde9733fbad2c6644339c55affb2845cee8723d"
+    },
+    "marketing": {
+      "tag": "frosted-20261113:marketing",
+      "image": "sha256:8b468f2f795480ec867abdd46f8ef70e87079626a9660fcbd67fc8697a0a9640",
+      "previousImage": "sha256:857dcc535f99d3783cc52eda62040c25da568fb23137cd746696dfa155600022",
+      "commit": "2be181d8912f31e2bb2134791477934259bb6abf",
+      "container": "/marketing-dashboard",
+      "fileCount": 26,
+      "health": "healthy",
+      "containerId": "7b742387a5388ad55ff2610c702f65c823893375bcf39f35fe146f017278c98e"
+    }
+  },
+  "authentik": {
+    "version": "2026.11.0-rc1",
+    "build_id": "kreeper-20001ec06",
+    "active_image": "sha256:76ed06ea8ce044a2c451ae9a0ab33cc3651277cbc5b17301b9be4582676c2256",
+    "image_config_digest": "sha256:c08dfe58aa9b947bfff2d5cd02676d53a626a12c97455991f28883a64776c10b",
+    "health": "healthy",
+    "pending_migrations": 0,
+    "files_verified": 3510
+  },
+  "checks": {
+    "publicHttpAndImmutableDigests": 23,
+    "consoleManifestFiles": 1232,
+    "consoleTests": 57,
+    "qingzhouTests": 238,
+    "openstockTests": 328,
+    "openstockSkippedTests": 4,
+    "adapterTests": 32,
+    "adapterLiveMarkets": [
+      "A",
+      "HK"
+    ],
+    "marketingDesignTests": 14,
+    "allContainersHealthy": 12,
+    "productionViewportWidths": [
+      1440,
+      390
+    ],
+    "retainedManifestFiles": 6342,
+    "retainedStaticReferences": 51723,
+    "compatibilityFilesCompared": 210,
+    "marketingFormalDataFilesVerified": 12
+  },
+  "retainedConsoleReleases": [
+    "console-20261113-frosted-a",
+    "console-20261106-sidebar-alignment-a",
+    "console-20261106-home-topbar-performance-a",
+    "console-20261106-authentik-navigation-a"
+  ],
+  "retention": {
+    "fullTreesRemoved": 2,
+    "oldImageTagsRemoved": 4,
+    "formalVolumesRemoved": 0,
+    "stageCleanupSealed": true,
+    "fullNativeImagesOnOci": 3,
+    "stageCleanupApplied": true,
+    "stagingPathsRemoved": 3,
+    "redundantBaselineTagsRemoved": 3,
+    "runtimeUnchangedDuringCleanup": true
+  },
+  "offhostRecovery": {
+    "privateRoot": "~/.local/share/oci-recovery/20261113-frosted/",
+    "baselineArchiveSha256": "a1f26f5059c1d97ba0560e6cedefec7aa87107869d5296a2a4118ab37dd00883",
+    "currentConsoleSha256": "466604fab9e64b722abbc91f2591715798cfd344985ea956240a6e7965b5a786",
+    "nativeDeltaSha256": "98cb2f82e47316b9b9766acbc24c48f888671d467ec4d25cbfc9eee8d448ac5e",
+    "authentikFullImage": true,
+    "nativeFullImagesOffhost": false,
+    "nativeFullImagesOnOciBytes": 1378607680,
+    "nativeFullImagesOnOciSha256": "e6ba52ac71e5f56c4132d9c3437b6084fb978730daf4d0a9a28c161d31107cb1"
+  },
+  "optimizedCf": {
+    "connected": [
+      "console.kreeper.cc",
+      "proxy.kreeper.cc",
+      "ai.kreeper.cc"
+    ],
+    "standaloneNotConnected": [
+      "stock.kreeper.cc",
+      "marketing.kreeper.cc",
+      "oidc.kreeper.cc"
+    ],
+    "dnsChangedByThisRelease": false
+  },
+  "limitations": [
+    "Production authenticated business flows not accepted",
+    "No complete restore startup drill",
+    "No physical touch or other browser engines",
+    "AI Vite checker worker omitted only after separate full vue-tsc succeeds; build recipe retained",
+    "Canonical historical source/sidebar hash drift remains unmodified",
+    "CodeGraph MCP unavailable"
+  ],
+  "evidenceDirectory": "output/frosted-release-20261113/",
+  "docsLint": {
+    "markdownFiles": 118,
+    "localLinks": 1668,
+    "brokenLinks": 0,
+    "openstockOfficialCheck": true
+  }
+}

@@ -99,3 +99,6 @@ updated: 2026-11-06
 - [Authentik导航双入口发布回执](guides/authentik-navigation-release-20261106.json)
 
 - [首页与顶栏性能发布](guides/home-topbar-performance-release-20261106.json) - 首页节点/几何缓存、顶栏采样/纹理复用及移除外投影，含生产验证与恢复保留。
+
+- [Cloudflare SaaS 优选路由](guides/cloudflare-optimized-routing.md) - Console与管理项目的独立入口、DCV及回滚。
+- [透明磨砂发布回执](guides/frosted-release-20261113.json)

@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-13",
+  "publicHost": "console.kreeper.cc",
+  "dns": {
+    "type": "CNAME",
+    "content": "edge.kreeper.cc.cd",
+    "proxied": false,
+    "ttl": "Auto; sampled public TTL 300"
+  },
+  "edge": {
+    "type": "A",
+    "content": "104.26.11.221",
+    "proxied": false,
+    "changed": false
+  },
+  "saas": {
+    "hostnameStatus": "active",
+    "certificateStatus": "active",
+    "certificateExpires": "2027-02-10",
+    "minTLS": "1.2",
+    "customOrigin": "console-oci.kreeper.cc.cd",
+    "dcv": "Cloudflare hostname-specific CNAME delegation"
+  },
+  "tunnel": {
+    "versionBefore": 11,
+    "versionAfter": 12,
+    "originalRulesPreserved": 12,
+    "addedRule": "console-oci.kreeper.cc.cd -> http://127.0.0.1:18086",
+    "originalPublicHostRulePreserved": true
+  },
+  "dnsOtherChanges": [
+    "Console DCV delegation CNAME",
+    "Console ownership validation TXT",
+    "Console dedicated fallback Proxied CNAME in provider zone"
+  ],
+  "otherKreeperCcDNSPreserved": true,
+  "releaseId": "console-20261106-sidebar-alignment-a",
+  "versionAndArtifactsRebuilt": false,
+  "checks": {
+    "publicResolvers": [
+      "Cloudflare DoH",
+      "Google DoH"
+    ],
+    "versions": [
+      "old official IP",
+      "edge IP",
+      "dedicated fallback"
+    ],
+    "pageHTTPPaths": [
+      "/",
+      "/kreeproxy/",
+      "/kreepai/",
+      "/marketing/",
+      "/authentik/",
+      "/openstock/"
+    ],
+    "publicAISettings": 200,
+    "anonymousQingZhouAuthMe": 401,
+    "matchingOldAndEdgeAssetHashes": 3,
+    "firstPostCutoverPageTimeout": "/kreeproxy/; targeted retry returned 200"
+  },
+  "performanceAfter": [
+    {
+      "entry": "official",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "172.67.168.230",
+      "time_connect": 0.000348,
+      "time_appconnect": 6.444579,
+      "time_starttransfer": 6.782499,
+      "time_total": 6.801627,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "edge",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "104.26.11.221",
+      "time_connect": 0.000334,
+      "time_appconnect": 3.231963,
+      "time_starttransfer": 4.269711,
+      "time_total": 5.53378,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "official",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "172.67.168.230",
+      "time_connect": 0.000397,
+      "time_appconnect": 2.407634,
+      "time_starttransfer": 2.771027,
+      "time_total": 3.685705,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "edge",
+      "response_code": 0,
+      "ssl_verify_result": 1,
+      "remote_ip": "104.26.11.221",
+      "time_connect": 0.000334,
+      "time_appconnect": 0.0,
+      "time_starttransfer": 0.0,
+      "time_total": 8.005885,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": "SSL connection timeout"
+    },
+    {
+      "entry": "official",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "172.67.168.230",
+      "time_connect": 0.000312,
+      "time_appconnect": 1.329677,
+      "time_starttransfer": 2.753434,
+      "time_total": 2.753669,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "edge",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "104.26.11.221",
+      "time_connect": 0.00039,
+      "time_appconnect": 1.067464,
+      "time_starttransfer": 1.657921,
+      "time_total": 1.658295,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "official",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "172.67.168.230",
+      "time_connect": 0.000427,
+      "time_appconnect": 1.213598,
+      "time_starttransfer": 1.517861,
+      "time_total": 1.518062,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "edge",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "104.26.11.221",
+      "time_connect": 0.00029,
+      "time_appconnect": 3.706545,
+      "time_starttransfer": 4.056024,
+      "time_total": 4.066829,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    },
+    {
+      "entry": "official",
+      "response_code": 0,
+      "ssl_verify_result": 1,
+      "remote_ip": "172.67.168.230",
+      "time_connect": 0.000426,
+      "time_appconnect": 0.0,
+      "time_starttransfer": 0.0,
+      "time_total": 5.002146,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": "LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to console.kreeper.cc:443 "
+    },
+    {
+      "entry": "edge",
+      "response_code": 200,
+      "ssl_verify_result": 0,
+      "remote_ip": "104.26.11.221",
+      "time_connect": 0.000477,
+      "time_appconnect": 4.446672,
+      "time_starttransfer": 4.804247,
+      "time_total": 4.804638,
+      "url_effective": "https://console.kreeper.cc/",
+      "redirect_url": null,
+      "errormsg": null
+    }
+  ],
+  "limitations": [
+    "Both entries had 1 failed request out of 5 after cutover; local transport/TUN effects are not isolated",
+    "No demonstrated speed benefit or three-carrier acceptance",
+    "No production authenticated flow or WebSocket acceptance"
+  ],
+  "backup": "operator-private ~/.local/share/oci-recovery/20261113-console-edge/",
+  "proof": "output/console-edge-20261113/saas-active.png"
+}
