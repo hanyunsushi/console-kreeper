@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-10-23
+updated: 2026-11-19
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,10 @@ sources:
 ---
 
 # Release boundary
+
+## Console AI static alignment
+
+The verified release `console-20261119-sub2api-v023-a` updates only the Kreepai embedded frontend to standalone Sub2API `0.2.23` (`cbf753cfb664719ca5f91869e65476a19f15d607`); it derives from the verified live release and retains Kreeproxy, marketing, Authentik, OpenStock and the remaining Host files byte-for-byte. The current/previous pointers, manifest/archive digests, recovery point, HTTP checks and retention receipt are recorded in [the alignment receipt](console-20261119-sub2api-v023.json) and the [project authority](../../agent.md). This static activation does not restart Nginx or any business backend.
 
 Console Host设计系统定向发布从已验marketing-design-b派生，只重建Host并保留五子应用原文件/来源；实现归[Host指南](host-design-system.md)，本次校验/浏览器/保留/恢复证据见[发布回执](host-design-release-20261028.json)，活动指针归[权威](../../agent.md)。
 

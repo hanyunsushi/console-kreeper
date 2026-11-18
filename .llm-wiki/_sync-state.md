@@ -1,6 +1,6 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-06
+updated: 2026-11-19
 baseline_commit: 9fe40089dcd23e6990a84e3e294b59383c89bdda
 ---
 
@@ -19,3 +19,8 @@ Doc Impact Map：磨砂材质/范围归对应设计模块；发布身份、恢�
 ## 三站优选路由同步
 
 Doc Impact Map：共享拓扑/DCV/回滚归Console路由指南，运行与私有备份归各项目authority，脱敏配置及验证归Console三站回执。四仓现有暂存/dirty范围已核对，只提交本批文档；配置-only，不触发应用重建。CodeGraph无源码结构变化；六仓118份Markdown/1685本地链接零断链，authority软链接与OpenStock官方docs检查（25页/174内部链接）通过；索引覆盖和证据归Console `output/managed-edge-20261113/`。
+
+
+## Console AI 对齐 Sub2API 0.2.23
+
+Doc Impact Map：独立 Sub2API `0.2.23` 的 Kreepai MFE 只读构建、来源和 Console 原子切换事实归项目权威与[对齐发布回执](guides/console-20261119-sub2api-v023.json)；Console 保留其他四个 MFE 与 Host 的既有字节。manifest、entry/CSS 公网 HTTP、恢复点、容器身份与保留清理已复核；未进行生产业务写入或完整恢复启动演练。

@@ -1,0 +1,49 @@
+{
+  "releaseId": "console-20261119-sub2api-v023-a",
+  "publicHost": "console.kreeper.cc",
+  "activePointer": "/srv/kreeper-console/current -> releases/console-20261119-sub2api-v023-a",
+  "previousPointer": "/srv/kreeper-console/previous -> releases/console-20261113-frosted-a",
+  "sub2api": {
+    "productVersion": "0.2.23",
+    "sourceCommit": "cbf753cfb664719ca5f91869e65476a19f15d607",
+    "docsCommit": "cdd32f86b360bf972966beda6648bdb4ab28268b",
+    "sourceArchiveSha256": "2096f34df18f8206238498bba7f8bde416993d3cba7bb7a03cb3579707a0bfd0"
+  },
+  "manifestSha256": "4514c4990b341788e7d096727a67295489643596fee242a0298ed83ef95eb135",
+  "archiveSha256": "7a13441d23dd453f77658cef02ab2fcc7b5f4f094e86ca6e0d15d2e3641b27b8",
+  "kreepai": {
+    "entrySha256": "87e86fa4bdc4062b0650d43d8f1a2f76e3fef1a74cbe0906528bd2ebc0ca887a",
+    "stylesheetSha256": "f8ef94cd319951953913a3943b62c8a9d1d1d0f97259341f71a810dd1065b843",
+    "changedFiles": 304
+  },
+  "scope": {
+    "hostReleaseUrlRebases": 5,
+    "kreeproxyChangedFiles": 0,
+    "marketingChangedFiles": 0,
+    "authentikChangedFiles": 0,
+    "openstockChangedFiles": 0
+  },
+  "recovery": {
+    "consoleBaseline": "/home/ubuntu/oci-recovery/console/20261118T181857Z",
+    "receiptDirectory": "/home/ubuntu/oci-recovery/receipts/console-20261119-sub2api-v023-a",
+    "retainedRollbackReleases": [
+      "console-20261113-frosted-a",
+      "console-20261106-sidebar-alignment-a",
+      "console-20261106-home-topbar-performance-a"
+    ]
+  },
+  "verification": {
+    "localAndRemoteManifestVerified": true,
+    "originVersionAndAllFiveMfeEntryCss200": true,
+    "publicHttpsVersionAndAllFiveMfeEntryCss200": true,
+    "containerCount": 12,
+    "containerIdentityImageAndMountsUnchanged": true,
+    "consoleContainerRestartCount": 0,
+    "businessServicesRestarted": false,
+    "productionLoginOrBusinessWritePerformed": false
+  },
+  "limits": [
+    "No production authenticated business-write or full recovery-start rehearsal was performed.",
+    "This was a static Console MFE release; the independent Sub2API runtime had already been released separately."
+  ]
+}
