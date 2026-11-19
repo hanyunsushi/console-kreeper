@@ -1,6 +1,6 @@
 <template>
   <!-- 侧边栏：桌面/移动共享几何；主区顶栏另按顶栏规范。 -->
-  <div class="app-shell" :class="{ mobile: isMobile, 'touch-landscape': isTouchLandscape, 'has-brand-version': brandVersion !== undefined }">
+  <div class="app-shell" :class="{ mobile: isMobile, 'touch-landscape': isTouchLandscape, 'touch-desktop': isTouchDevice && !isMobile, 'has-brand-version': brandVersion !== undefined }">
     <!-- 桌面侧边栏 -->
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
@@ -211,9 +211,10 @@ const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; co
 const pressedAction=ref<string | null>(null)
 const searchFocused=ref(false)
 const mobileViewportQuery='(max-width: 768px)'
+const touchDeviceQuery='(pointer: coarse) and (hover: none)'
 const touchLandscapeQuery='(pointer: coarse) and (hover: none) and (orientation: landscape)'
 const matchesMedia=(query:string)=>typeof window!=='undefined'&&window.matchMedia(query).matches
-const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(matchesMedia(mobileViewportQuery)), isTouchLandscape=ref(matchesMedia(touchLandscapeQuery)), drawerShow=ref(false)
+const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(matchesMedia(mobileViewportQuery)), isTouchDevice=ref(matchesMedia(touchDeviceQuery)), isTouchLandscape=ref(matchesMedia(touchLandscapeQuery)), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
 const routeShell=ref<HTMLElement|null>(null)
 defineExpose({ routeShell })
@@ -303,37 +304,53 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
 }
 // 侧边栏：横屏触摸设备保留桌面侧栏，但切换到固定视口坐标；只有768px以下才进入移动Drawer。
 let mobileViewportMedia:MediaQueryList|null=null
+let touchDeviceMedia:MediaQueryList|null=null
 let touchLandscapeMedia:MediaQueryList|null=null
+let viewportModeFrame=0
 function checkViewportMode(){
  const nextMobile=mobileViewportMedia?.matches ?? false
+ const nextTouchDevice=touchDeviceMedia?.matches ?? false
  const nextTouchLandscape=touchLandscapeMedia?.matches ?? false
  if(isMobile.value!==nextMobile)isMobile.value=nextMobile
+ if(isTouchDevice.value!==nextTouchDevice)isTouchDevice.value=nextTouchDevice
  if(isTouchLandscape.value!==nextTouchLandscape)isTouchLandscape.value=nextTouchLandscape
  if(!nextMobile)drawerShow.value=false
 }
-function onViewportModeChange(){checkViewportMode()}
+function scheduleViewportMode(){
+ if(viewportModeFrame)return
+ viewportModeFrame=window.requestAnimationFrame(()=>{viewportModeFrame=0;checkViewportMode()})
+}
+function onViewportModeChange(){scheduleViewportMode()}
 function focusSearch(event:KeyboardEvent){if(props.headerSearch&&(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
 function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const active=document.activeElement as HTMLElement|null;if(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable))return;event.preventDefault();document.querySelector<HTMLInputElement>('.sidebar-filter input')?.focus()}
 onMounted(()=>{
  mobileViewportMedia=window.matchMedia(mobileViewportQuery)
+ touchDeviceMedia=window.matchMedia(touchDeviceQuery)
  touchLandscapeMedia=window.matchMedia(touchLandscapeQuery)
  checkViewportMode()
  mobileViewportMedia.addEventListener?.('change',onViewportModeChange)
+ touchDeviceMedia.addEventListener?.('change',onViewportModeChange)
  touchLandscapeMedia.addEventListener?.('change',onViewportModeChange)
- window.addEventListener('resize',checkViewportMode)
- window.visualViewport?.addEventListener('resize',checkViewportMode)
+ window.addEventListener('resize',scheduleViewportMode)
+ window.addEventListener('orientationchange',scheduleViewportMode)
+ window.visualViewport?.addEventListener('resize',scheduleViewportMode)
  window.addEventListener('keydown',focusSearch)
  window.addEventListener('keydown',focusSidebarFilter)
 })
 onUnmounted(()=>{
  mobileViewportMedia?.removeEventListener?.('change',onViewportModeChange)
+ touchDeviceMedia?.removeEventListener?.('change',onViewportModeChange)
  touchLandscapeMedia?.removeEventListener?.('change',onViewportModeChange)
- window.removeEventListener('resize',checkViewportMode)
- window.visualViewport?.removeEventListener('resize',checkViewportMode)
+ window.removeEventListener('resize',scheduleViewportMode)
+ window.removeEventListener('orientationchange',scheduleViewportMode)
+ window.visualViewport?.removeEventListener('resize',scheduleViewportMode)
+ if(viewportModeFrame)window.cancelAnimationFrame(viewportModeFrame)
  window.removeEventListener('keydown',focusSearch)
  window.removeEventListener('keydown',focusSidebarFilter)
  mobileViewportMedia=null
+ touchDeviceMedia=null
  touchLandscapeMedia=null
+ viewportModeFrame=0
 })
 </script>
 <style src="../styles/sidebar-motion.css"></style>
@@ -373,10 +390,14 @@ onUnmounted(()=>{
   transition: width .22s ease, min-width .22s ease, max-width .22s ease, flex-basis .22s ease;
 }
 .app-sider.is-collapsed { width: 72px; min-width: 72px; max-width: 72px; flex-basis: 72px; }
-/* 侧边栏：横屏触摸设备保留桌面侧栏，但用固定视口坐标避免 iOS sticky 边界随页面滚动。 */
-.app-shell.touch-landscape .app-sider { position: fixed; inset-block-start: 0; inset-inline-start: var(--shell-safe-left); z-index: 120; }
-.app-shell.touch-landscape .app-main { margin-inline-start: 16.5rem; transition: margin-inline-start .22s ease; }
-.app-shell.touch-landscape .app-sider.is-collapsed ~ .app-main { margin-inline-start: 72px; }
+/* 侧边栏：触摸设备在非Drawer模式保留桌面侧栏，但用固定视口坐标避免旋转后iOS sticky边界漂移。 */
+.app-shell.touch-desktop .app-sider { position: fixed; inset-block-start: 0; inset-inline-start: var(--shell-safe-left); z-index: 120; inline-size: 16.5rem; width: 16.5rem; min-inline-size: 16.5rem; max-inline-size: 16.5rem; }
+.app-shell.touch-desktop .app-sider.is-collapsed { inline-size: 72px; width: 72px; min-inline-size: 72px; max-inline-size: 72px; }
+.app-shell.touch-desktop .app-main { margin-inline-start: 16.5rem; padding-block-start: var(--app-header-total-height); transition: margin-inline-start .22s ease; }
+.app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main { margin-inline-start: 72px; }
+.app-shell.touch-desktop .layout-header { position: fixed; inset-block-start: 0; inset-inline-start: calc(var(--shell-safe-left) + 16.5rem); inset-inline-end: var(--shell-safe-right); width: auto; }
+.app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main .layout-header { inset-inline-start: calc(var(--shell-safe-left) + 72px); }
+.app-shell.touch-desktop .sidebar-footer { inline-size: 100%; max-inline-size: 100%; }
 .mobile-sidebar {
   width: 100%; height: 100%; min-height: 100%;
 }
