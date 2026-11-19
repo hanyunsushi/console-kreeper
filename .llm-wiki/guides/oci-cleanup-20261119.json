@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "project": "shared-oci",
+  "date": "2026-11-19",
+  "before": {"filesystemUsed": "94G", "filesystemAvailable": "2.6G", "filesystemUsePercent": 98},
+  "after": {"filesystemUsed": "51G", "filesystemAvailable": "46G", "filesystemUsePercent": 53},
+  "removed": {
+    "danglingImageRecords": 40,
+    "dockerPruneReportedReclaimed": "7.438GB",
+    "namedImageTags": 17,
+    "consoleReleaseDirectories": 2,
+    "consoleRecoveryDirectories": 59,
+    "consoleRecoveryBytes": 10255225752,
+    "sub2apiRecoveryDirectories": 7,
+    "sidebarStagingBytes": 318529745
+  },
+  "protected": {
+    "formalVolumes": true,
+    "businessDatabaseFiles": true,
+    "currentAndRetainedRollbackImages": true,
+    "remainingRecoveryBytesApprox": "8.6GB",
+    "remainingRecoveryReceiptsApprox": "4.2GB",
+    "remainingRecoveryArtifactsApprox": "2.4GB"
+  },
+  "runtime": {
+    "containerCount": 12,
+    "healthyContainerCount": 12,
+    "currentConsole": "console-20261119-low-frequency-d",
+    "previousConsole": "console-20261119-sidebar-text-a",
+    "mongodbNoSpaceRecovery": true,
+    "databaseContentChanged": false,
+    "volumesChanged": false
+  },
+  "scope": "Exact retention cleanup only; no volume prune, no down -v, no database restore or migration."
+}
