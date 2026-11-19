@@ -17,6 +17,10 @@ sources:
 
 The verified release `console-20261119-sub2api-v023-a` updates only the Kreepai embedded frontend to standalone Sub2API `0.2.23` (`cbf753cfb664719ca5f91869e65476a19f15d607`); it derives from the verified live release and retains Kreeproxy, marketing, Authentik, OpenStock and the remaining Host files byte-for-byte. The current/previous pointers, manifest/archive digests, recovery point, HTTP checks and retention receipt are recorded in [the alignment receipt](console-20261119-sub2api-v023.json) and the [project authority](../../agent.md). This static activation does not restart Nginx or any business backend.
 
+## Console mobile sidebar text clipping
+
+The verified Host derivative `console-20261119-sidebar-text-a` changes only the Host CSS rule that reset the `.n-menu-item-content-header` text layer to `border-radius: 0`; the five embedded application trees and their provenance remain byte-identical to `console-20261119-sub2api-v023-a`. Source is `0d0ac863ff3fd3239f21984f088ab6dd37ac4462`; manifest SHA-256 is `60192d6a95858a3e6867d6d5d4e7db46f4adc505f071d46f661987d67a283315`. It was verified, installed and atomically activated without restarting Nginx, backend services, databases or business containers. See the [sidebar text release receipt](console-20261119-sidebar-text-release.json). The next retention cleanup is intentionally deferred because the shared OCI guard observed transient stopped ephemeral build containers; no volumes, images or business data were removed.
+
 Console Host设计系统定向发布从已验marketing-design-b派生，只重建Host并保留五子应用原文件/来源；实现归[Host指南](host-design-system.md)，本次校验/浏览器/保留/恢复证据见[发布回执](host-design-release-20261028.json)，活动指针归[权威](../../agent.md)。
 
 营销当前定向发布、原值UI/品牌缓存修正、保护集和回滚证据见[双入口发布回执](marketing-design-release-20261028.json)；实时指针与恢复点由[项目权威](../../agent.md)维护。Host及其他子应用保留，认证态业务验收与公开资源检查分开。

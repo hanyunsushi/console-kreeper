@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "project": "console",
+  "releaseId": "console-20261119-sidebar-text-a",
+  "previous": "console-20261119-sub2api-v023-a",
+  "sourceCommit": "0d0ac863ff3fd3239f21984f088ab6dd37ac4462",
+  "sourceSha256": "3170cfb0d70d8497c8e48f4cbb06a1c598e5a58beec6ce239851ba2d80bb4a77",
+  "archiveSha256": "964d8fd1b17bfbc458dd67dd5a19c285888b72e59dc796701eff216e0ac142c4",
+  "manifestSha256": "60192d6a95858a3e6867d6d5d4e7db46f4adc505f071d46f661987d67a283315",
+  "manifestFiles": 1232,
+  "childFilesByteIdentical": 1186,
+  "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261119T104443Z",
+  "runtime": {
+    "containersUnchanged": 12,
+    "servicesUnchanged": true,
+    "restartsAndConfigurationUnchanged": true,
+    "businessDataChanged": false
+  },
+  "httpChecks": {
+    "version": 200,
+    "homepage": 200,
+    "runtimeConfig": 200,
+    "hostCss": 200,
+    "hostJs": 200,
+    "allDeclaredMfeEntryAndCss": 200
+  },
+  "retention": {
+    "planSealed": true,
+    "cleanupApplied": false,
+    "reason": "The shared OCI retention guard observed transient stopped ephemeral build containers during the cleanup window; no volumes, images or business data were removed."
+  },
+  "productionScope": "Static/resource and runtime-boundary verification only; no production login or business write was performed."
+}

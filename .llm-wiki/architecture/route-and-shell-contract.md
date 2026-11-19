@@ -147,7 +147,7 @@ The list's existing2px gap separates project siblings. The project-only rule in 
 
 ## Mobile sidebar text clipping guard
 
-The global `[class*="-item"]` radius fallback also matched the `.n-menu-item-content-header` text layer. Because that layer intentionally clips its text for ellipsis, the inherited 18px radius clipped glyph corners in the mobile drawer. `styles/components.css` now explicitly sets that text layer to `border-radius: 0`; menu rows and their hover/selected surfaces retain the required 8px radius. Local mobile-drawer browser verification confirmed every visible menu text layer computes to `0px`; this is a source fix only and is not a production deployment claim.
+The global `[class*="-item"]` radius fallback also matched the `.n-menu-item-content-header` text layer. Because that layer intentionally clips its text for ellipsis, the inherited 18px radius clipped glyph corners in the mobile drawer. `styles/components.css` now explicitly sets that text layer to `border-radius: 0`; menu rows and their hover/selected surfaces retain the required 8px radius. Local mobile-drawer browser verification confirmed every visible menu text layer computes to `0px`. The Host correction was published in `console-20261119-sidebar-text-a` from source `0d0ac863ff3fd3239f21984f088ab6dd37ac4462`; static production/resource checks and the recovery point are recorded in [the release receipt](../guides/console-20261119-sidebar-text-release.json).
 
 ## Operations query layout ownership
 
