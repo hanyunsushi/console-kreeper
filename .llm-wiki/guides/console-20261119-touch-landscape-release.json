@@ -1,0 +1,47 @@
+{
+  "status": "activated",
+  "releaseId": "console-20261119-touch-landscape-a",
+  "previous": "console-20261119-low-frequency-d",
+  "sourceCommit": "5ba1ba7f93e854177ddde541281c37a32e64c68d",
+  "sourceSha256": "777ac2d08aebeb269cfd4f23672f6d03fba6eaecb7db753d59d04a53c3364e62",
+  "manifestFiles": 1232,
+  "manifestSha256": "ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e",
+  "archiveSha256": "1bfa097e3dd092f1d8ed424c5c20e991bc17b22d1f6762794557b319d2896352",
+  "archiveBytes": 28060346,
+  "childFilesByteIdentical": 1186,
+  "childProvenancePreserved": true,
+  "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261119T155505Z",
+  "routes": [
+    "/",
+    "/kreeproxy/",
+    "/kreepai/home",
+    "/kreepai/monitor",
+    "/marketing/",
+    "/authentik/",
+    "/openstock/dashboard",
+    "/api/kreeproxy/api/health",
+    "/api/kreepai/health"
+  ],
+  "resourcesVerified": 24,
+  "missingResource": 404,
+  "publicVersion": 200,
+  "publicRoot": 200,
+  "publicHealthRoutes": 200,
+  "current": "/srv/kreeper-console/releases/console-20261119-touch-landscape-a",
+  "previousPointer": "/srv/kreeper-console/releases/console-20261119-low-frequency-d",
+  "retentionRemoved": [
+    "/srv/kreeper-console/releases/console-20261113-frosted-a"
+  ],
+  "retentionKept": [
+    "console-20261119-touch-landscape-a",
+    "console-20261119-low-frequency-d",
+    "console-20261119-sidebar-text-a",
+    "console-20261119-sub2api-v023-a"
+  ],
+  "containersUnchanged": 12,
+  "servicesUnchanged": true,
+  "browserAuthenticatedAcceptance": false,
+  "physicalIosAcceptance": false,
+  "fullRestoreDrill": false,
+  "boundary": "Host static assets switched atomically; Nginx, application containers, databases, Redis, Tunnel and business data were not restarted or changed."
+}

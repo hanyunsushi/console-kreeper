@@ -13,6 +13,12 @@ sources:
 
 # Release boundary
 
+## Console touch-landscape Shell release
+
+The verified Host-only derivative `console-20261119-touch-landscape-a` keeps the mobile Drawer boundary at `max-width:768px`, retains the visible desktop rail in iPad/iPhone landscape, fixes the coarse/no-hover landscape rail in viewport coordinates, and adds stable `100svh`/standalone safe-area handling. It was built from Host commit `5ba1ba7f93e854177ddde541281c37a32e64c68d` and activated from `console-20261119-low-frequency-d` to current after recovery point `/home/ubuntu/oci-recovery/console/20261119T155505Z`.
+
+The package contains 1,232 manifest files; manifest SHA-256 is `ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e`, with 1,186 embedded-application files retained byte-for-byte. Local gateway/public checks covered the root, five application routes, two health adapters, 24 release resources and a missing-resource 404. The 12 containers and three service identities were unchanged and healthy. Retention sealed/applied removal of only `console-20261113-frosted-a`, leaving current plus three usable rollback releases. See [the release receipt](console-20261119-touch-landscape-release.json); physical iOS/iPad rotation, authenticated business actions and full restore remain unverified.
+
 ## Console low-frequency design-system release
 
 The verified release console-20261119-low-frequency-d updates the Kreepai embedded frontend from Sub2API commit 5acb68f5f518f9ea49923de4c2512cdacbc699d3 and rebuilds the Host from 53fb7a8cc917220029bdccba688c0c2b69c6eecc. It derives from the live console-20261119-sidebar-text-a and contains 1,232 manifest files. Manifest SHA-256 is 4f853c851433504ef881aaaf80bad3b22c19cda2d337142fcde650dd306c3355.

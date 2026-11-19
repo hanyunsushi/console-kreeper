@@ -36,11 +36,13 @@ scope: Console Host源码、构建与生产接入
 
 生产桌面与390px首页在字体准备结束后可见，LockShield与首页一致，展开切真实LockShieldFill，72px收起/300px手机抽屉及16px footer通过。既有会话的AI仪表盘和营销经营总览均完成加载、滚动后顶栏/侧栏top0，无页面横溢出；其余受保护业务路由未全面验收。源站与公网HTTP/摘要校验、备份和当前加三个回滚由发布回执记录，不把静态资源通过等同于全部业务验收。
 
-## 横屏触摸设备与 standalone 安全区（本地待发布）
+## 横屏触摸设备与 standalone 安全区（已发布）
 
 Host 的 `KreeperShell` 仍以 768px 为移动 Drawer 断点，iPad/iPhone 横屏保留可见的 264px 桌面侧栏，不把用户要求的横屏侧栏默认隐藏。横屏粗指针设备的侧栏改用固定视口坐标，并由主区补齐侧栏宽度；只有窄屏使用 300px Drawer。固定壳与 Drawer 使用稳定 `100svh`；Drawer 只让 `.sidebar-menu` 滚动，品牌区和 footer 保持固定。页面级自绘滚动条及桌面 16px body 槽位仍对触摸设备撤销，细指针桌面行为不变。
 
-standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给顶栏/品牌顶部、侧栏 footer 底部和 Shell 左右边界；普通浏览器 tab 不额外留白，旧 iOS 的 `navigator.standalone` 由 `standalone-web-app` 标记兼容。390×844、1024×768（细指针对照）和 1366×768 已完成本地浏览器几何/回退核对；真实 iOS/iPad 横竖屏与旋转仍未验收，尚未发布。
+standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给顶栏/品牌顶部、侧栏 footer 底部和 Shell 左右边界；普通浏览器 tab 不额外留白，旧 iOS 的 `navigator.standalone` 由 `standalone-web-app` 标记兼容。390×844、1024×768（细指针对照）和 1366×768 已完成本地浏览器几何/回退核对；真实 iOS/iPad 横竖屏与旋转仍未验收。
+
+该 Host-only 修正已发布为 `console-20261119-touch-landscape-a`，current 为该版本、previous 为 `console-20261119-low-frequency-d`；manifest 1,232 项，SHA-256 为 `ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e`，1,186 个子应用文件逐字节保留。发布前恢复点为 `/home/ubuntu/oci-recovery/console/20261119T155505Z`；静态路由/资源、缺失资源 404、12 容器与服务身份及健康均通过。精确保留清理移除 `console-20261113-frosted-a`，未删除卷、镜像或业务数据。回执见[横屏触摸布局发布回执](console-20261119-touch-landscape-release.json)；物理 iOS/iPad、登录业务和完整恢复演练未纳入结论。
 
 # See Also
 
