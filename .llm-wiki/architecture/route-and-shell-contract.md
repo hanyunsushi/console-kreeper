@@ -145,6 +145,10 @@ The list's existing2px gap separates project siblings. The project-only rule in 
 
 `tests/sidebar-motion.test.mjs` renders the real Motion tree with a Host home entry and multiple projects, checking that all adjacent project rows share one list and hidden entries stay absent. Native application source and deployments are outside this Host correction; actual browser and release evidence belongs to [authority](../../agent.md).
 
+## Mobile sidebar text clipping guard
+
+The global `[class*="-item"]` radius fallback also matched the `.n-menu-item-content-header` text layer. Because that layer intentionally clips its text for ellipsis, the inherited 18px radius clipped glyph corners in the mobile drawer. `styles/components.css` now explicitly sets that text layer to `border-radius: 0`; menu rows and their hover/selected surfaces retain the required 8px radius. Local mobile-drawer browser verification confirmed every visible menu text layer computes to `0px`; this is a source fix only and is not a production deployment claim.
+
 ## Operations query layout ownership
 
 AI OpsSystemLogTable owns the responsive layout of its relative range, date/calendar/clocks and regular filters. It uses actual card/field inline sizes rather than Host viewport columns, and its native toolbar is bounded by available width. The Host consumes the same compiled native source and adds no field sizing/typography override. Shared calendar intrinsic-height behavior belongs to AI/canonical component CSS, with original data and Motion behavior preserved; see [AI time-filter layout](/Users/hinaw/sub2api-src/.llm-wiki/modules/embedded-design-system.md#operations-time-filter-responsive-layout). Exact build/browser/release/rollback evidence belongs to authority.

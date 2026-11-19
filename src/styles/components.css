@@ -1241,6 +1241,8 @@ button.resource-metric { color:inherit; text-align:left; font:inherit; cursor:po
 .sidebar-menu .n-menu-item-content::before {
   border-radius: 8px !important;
 }
+/* 侧边栏：文本承载层不是界面表面，移除全局 [class*="-item"] 兜底的圆角，避免字形四角被裁切。 */
+.sidebar-menu .n-menu-item-content-header { border-radius: 0 !important; }
 .sidebar-menu,
 .sidebar-menu > .n-menu,
 .sidebar-menu .n-submenu > .n-menu-item {
