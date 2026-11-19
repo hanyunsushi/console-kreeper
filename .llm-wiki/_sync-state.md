@@ -1,7 +1,7 @@
 ---
 title: Current Documentation Sync State
 updated: 2026-11-19
-baseline_commit: 9fe40089dcd23e6990a84e3e294b59383c89bdda
+baseline_commit: 53fb7a8cc917220029bdccba688c0c2b69c6eecc
 ---
 
 # 首页与顶栏性能发布同步

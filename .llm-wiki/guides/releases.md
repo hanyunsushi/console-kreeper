@@ -13,6 +13,12 @@ sources:
 
 # Release boundary
 
+## Console low-frequency design-system release
+
+The verified release console-20261119-low-frequency-d updates the Kreepai embedded frontend from Sub2API commit 5acb68f5f518f9ea49923de4c2512cdacbc699d3 and rebuilds the Host from 53fb7a8cc917220029bdccba688c0c2b69c6eecc. It derives from the live console-20261119-sidebar-text-a and contains 1,232 manifest files. Manifest SHA-256 is 4f853c851433504ef881aaaf80bad3b22c19cda2d337142fcde650dd306c3355.
+
+The release was installed and atomically activated after recovery point /home/ubuntu/oci-recovery/console/20261119T130058Z. Local gateway verification covered 19 manifest-backed resources, nine routes and a missing-resource 404. Public version, root page, Kreepai entry and CSS returned 200. The Console container and the other 11 containers kept their identities. Authenticated production business actions and a full restore startup drill remain outside this acceptance.
+
 ## Console AI static alignment
 
 The verified release `console-20261119-sub2api-v023-a` updates only the Kreepai embedded frontend to standalone Sub2API `0.2.23` (`cbf753cfb664719ca5f91869e65476a19f15d607`); it derives from the verified live release and retains Kreeproxy, marketing, Authentik, OpenStock and the remaining Host files byte-for-byte. The current/previous pointers, manifest/archive digests, recovery point, HTTP checks and retention receipt are recorded in [the alignment receipt](console-20261119-sub2api-v023.json) and the [project authority](../../agent.md). This static activation does not restart Nginx or any business backend.
