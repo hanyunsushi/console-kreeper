@@ -29,6 +29,34 @@
 }
 
 * { box-sizing: border-box; }
+/* 顶栏 / 侧边栏 / 页面滚动条：固定壳使用稳定视口，避免 iOS 浏览器工具栏变化把固定边界带着页面移动。 */
+:root {
+  --app-viewport-block-size: 100vh;
+  --shell-safe-top: 0px;
+  --shell-safe-right: 0px;
+  --shell-safe-bottom: 0px;
+  --shell-safe-left: 0px;
+  --app-header-total-height: calc(var(--app-header-height) + var(--shell-safe-top));
+}
+@supports (height: 100svh) {
+  :root { --app-viewport-block-size: 100svh; }
+}
+/* 顶栏 / 侧边栏：仅 standalone Web App 消费 safe-area，普通浏览器不凭空制造空白。 */
+@media (display-mode: standalone) {
+  :root {
+    --shell-safe-top: env(safe-area-inset-top, 0px);
+    --shell-safe-right: env(safe-area-inset-right, 0px);
+    --shell-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --shell-safe-left: env(safe-area-inset-left, 0px);
+  }
+}
+/* iOS 老版本 Web App 只暴露 navigator.standalone，由 main.ts 补上同一标记。 */
+:root.standalone-web-app {
+  --shell-safe-top: env(safe-area-inset-top, 0px);
+  --shell-safe-right: env(safe-area-inset-right, 0px);
+  --shell-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --shell-safe-left: env(safe-area-inset-left, 0px);
+}
 html, body { margin: 0; height: 100%; overflow-x: hidden; }
 /* 页面滚动条：桌面保留唯一16px自绘轨道，页面仍使用原生滚动。 */
 body {
@@ -43,15 +71,15 @@ html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 body::-webkit-scrollbar { display: none; }
 /* 页面滚动条：手机交给平台原生滚动，不绘制或预留任何滚动条槽位。 */
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (hover: none) {
   html, body { scrollbar-width: none; }
   body { padding-right: 0; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 }
 /* 页面滚动条：移动端覆盖 Naive UI 弹层锁滚动时可能写入的右侧补偿，避免轨道消失后仍保留留白。 */
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (hover: none) {
   html, body { scrollbar-gutter: auto !important; }
-  body { padding-right: 0 !important; }
+  body, body[data-scroll-locked] { padding-right: 0 !important; }
 }
 /* 填写框文本光标：与所有焦点线条统一使用 Apple 系统蓝。 */
 input, textarea { caret-color: var(--accent); }

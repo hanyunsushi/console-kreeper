@@ -55,3 +55,18 @@ test('topbar loading retains its label geometry and uses the shared dot matrix w
   assert.match(css, /@media \(pointer: coarse\) \{[\s\S]*?min-height: 44px/)
   assert.doesNotMatch(css, /console-spin/)
 })
+
+test('touch landscape keeps the visible desktop rail and stable shell viewport contract', () => {
+  const shell = read('src/components/KreeperShell.vue')
+  const base = read('src/styles/base.css')
+  const scrollbar = read('src/components/PageScrollbar.vue')
+  assert.match(shell, /touchLandscapeQuery='\(pointer: coarse\) and \(hover: none\) and \(orientation: landscape\)'/)
+  assert.match(shell, /app-shell\.touch-landscape \.app-sider \{ position: fixed/)
+  assert.match(shell, /app-shell\.touch-landscape \.app-main \{ margin-inline-start: 16\.5rem/)
+  assert.match(shell, /--app-viewport-block-size/)
+  assert.match(shell, /height: var\(--app-viewport-block-size\)/)
+  assert.match(base, /@media \(display-mode: standalone\)/)
+  assert.match(base, /safe-area-inset-right/)
+  assert.match(base, /@media \(max-width: 768px\), \(pointer: coarse\) and \(hover: none\)/)
+  assert.match(scrollbar, /@media \(max-width: 768px\), \(pointer: coarse\) and \(hover: none\)/)
+})

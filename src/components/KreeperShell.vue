@@ -1,6 +1,6 @@
 <template>
   <!-- 侧边栏：桌面/移动共享几何；主区顶栏另按顶栏规范。 -->
-  <div class="app-shell" :class="{ mobile: isMobile, 'has-brand-version': brandVersion !== undefined }">
+  <div class="app-shell" :class="{ mobile: isMobile, 'touch-landscape': isTouchLandscape, 'has-brand-version': brandVersion !== undefined }">
     <!-- 桌面侧边栏 -->
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
@@ -210,7 +210,10 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
 const pressedAction=ref<string | null>(null)
 const searchFocused=ref(false)
-const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(false), drawerShow=ref(false)
+const mobileViewportQuery='(max-width: 768px)'
+const touchLandscapeQuery='(pointer: coarse) and (hover: none) and (orientation: landscape)'
+const matchesMedia=(query:string)=>typeof window!=='undefined'&&window.matchMedia(query).matches
+const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(matchesMedia(mobileViewportQuery)), isTouchLandscape=ref(matchesMedia(touchLandscapeQuery)), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
 const routeShell=ref<HTMLElement|null>(null)
 defineExpose({ routeShell })
@@ -298,11 +301,40 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
  if(sidebarCollapsed.value&&keys.some(key=>!isProjectItemKey(key))){sidebarCollapsed.value=false;emit('collapsed',false)}
  sidebarExpandedKeys.value=keys
 }
-function checkMobile(){isMobile.value=window.matchMedia('(max-width: 768px)').matches;if(!isMobile.value)drawerShow.value=false}
+// 侧边栏：横屏触摸设备保留桌面侧栏，但切换到固定视口坐标；只有768px以下才进入移动Drawer。
+let mobileViewportMedia:MediaQueryList|null=null
+let touchLandscapeMedia:MediaQueryList|null=null
+function checkViewportMode(){
+ const nextMobile=mobileViewportMedia?.matches ?? false
+ const nextTouchLandscape=touchLandscapeMedia?.matches ?? false
+ if(isMobile.value!==nextMobile)isMobile.value=nextMobile
+ if(isTouchLandscape.value!==nextTouchLandscape)isTouchLandscape.value=nextTouchLandscape
+ if(!nextMobile)drawerShow.value=false
+}
+function onViewportModeChange(){checkViewportMode()}
 function focusSearch(event:KeyboardEvent){if(props.headerSearch&&(event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.header-search input')?.focus()}}
 function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const active=document.activeElement as HTMLElement|null;if(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable))return;event.preventDefault();document.querySelector<HTMLInputElement>('.sidebar-filter input')?.focus()}
-onMounted(()=>{checkMobile();window.addEventListener('resize',checkMobile);window.addEventListener('keydown',focusSearch);window.addEventListener('keydown',focusSidebarFilter)})
-onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeEventListener('keydown',focusSearch);window.removeEventListener('keydown',focusSidebarFilter)})
+onMounted(()=>{
+ mobileViewportMedia=window.matchMedia(mobileViewportQuery)
+ touchLandscapeMedia=window.matchMedia(touchLandscapeQuery)
+ checkViewportMode()
+ mobileViewportMedia.addEventListener?.('change',onViewportModeChange)
+ touchLandscapeMedia.addEventListener?.('change',onViewportModeChange)
+ window.addEventListener('resize',checkViewportMode)
+ window.visualViewport?.addEventListener('resize',checkViewportMode)
+ window.addEventListener('keydown',focusSearch)
+ window.addEventListener('keydown',focusSidebarFilter)
+})
+onUnmounted(()=>{
+ mobileViewportMedia?.removeEventListener?.('change',onViewportModeChange)
+ touchLandscapeMedia?.removeEventListener?.('change',onViewportModeChange)
+ window.removeEventListener('resize',checkViewportMode)
+ window.visualViewport?.removeEventListener('resize',checkViewportMode)
+ window.removeEventListener('keydown',focusSearch)
+ window.removeEventListener('keydown',focusSidebarFilter)
+ mobileViewportMedia=null
+ touchLandscapeMedia=null
+})
 </script>
 <style src="../styles/sidebar-motion.css"></style>
 <style scoped>
@@ -316,7 +348,7 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .app-sider.is-collapsed .sidebar-brand-version { display: none; }
 
 /* 侧边栏 */
-.app-shell { display: flex; min-height: 100vh; background: var(--bg); }
+.app-shell { display: flex; min-height: var(--app-viewport-block-size); padding-inline: var(--shell-safe-left) var(--shell-safe-right); background: var(--bg); }
 .sidebar-surface {
   --sidebar-bg: var(--bg);
   --sidebar-fg: oklch(21% 0 0);
@@ -337,10 +369,14 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
   box-sizing: border-box; width: 16.5rem; min-width: 16.5rem; max-width: 16.5rem; flex: 0 0 16.5rem; flex-shrink: 0; overflow: hidden;
   /* 侧边栏分界线：沿用折叠区顶部的中性边线。 */
   border-right: 1px solid var(--sidebar-border);
-  position: sticky; top: 0; height: 100vh;
+  position: sticky; top: 0; height: var(--app-viewport-block-size);
   transition: width .22s ease, min-width .22s ease, max-width .22s ease, flex-basis .22s ease;
 }
 .app-sider.is-collapsed { width: 72px; min-width: 72px; max-width: 72px; flex-basis: 72px; }
+/* 侧边栏：横屏触摸设备保留桌面侧栏，但用固定视口坐标避免 iOS sticky 边界随页面滚动。 */
+.app-shell.touch-landscape .app-sider { position: fixed; inset-block-start: 0; inset-inline-start: var(--shell-safe-left); z-index: 120; }
+.app-shell.touch-landscape .app-main { margin-inline-start: 16.5rem; transition: margin-inline-start .22s ease; }
+.app-shell.touch-landscape .app-sider.is-collapsed ~ .app-main { margin-inline-start: 72px; }
 .mobile-sidebar {
   width: 100%; height: 100%; min-height: 100%;
 }
@@ -352,8 +388,9 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 /* 顶栏 / 品牌标识：桌面、竖屏与手机共享64px高度、玻璃材质和底线。 */
 .app-sider .sidebar-brand,
 .mobile-sidebar .sidebar-brand {
-  box-sizing: border-box; flex: 0 0 var(--app-header-height);
-  height: var(--app-header-height); min-height: var(--app-header-height);
+  box-sizing: border-box; flex: 0 0 var(--app-header-total-height);
+  height: var(--app-header-total-height); min-height: var(--app-header-total-height);
+  padding: var(--shell-safe-top) 16px 0;
   border-bottom: 1px solid var(--topbar-divider);
   background: var(--topbar-surface);
   backdrop-filter: var(--topbar-backdrop-filter);
@@ -412,7 +449,7 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .sidebar-menu::-webkit-scrollbar-track { background: revert; }
 .sidebar-menu::-webkit-scrollbar-thumb { background: revert; border: revert; background-clip: revert; border-radius: revert; }
 
-.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); }
+.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: var(--app-viewport-block-size); background: var(--bg); }
 /* 顶栏：仅模糊实际背景，不叠加白色渐变；64px几何与分界线保持。 */
 .layout-header {
   --topbar-surface: transparent;
@@ -421,8 +458,8 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
      document has a scrollbar or Naive UI temporarily locks the page. */
   width: 100%; max-width: 100%;
   /* 顶栏：操作列按真实内容占宽，搜索列可收缩，避免按钮侵入输入框。 */
-  height: var(--app-header-height); display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 400px) max-content;
-  align-items: center; gap: 16px; padding: 0 24px;
+  height: var(--app-header-total-height); min-height: var(--app-header-total-height); display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 400px) max-content;
+  align-items: center; gap: 16px; padding: var(--shell-safe-top) 24px 0;
   background: var(--topbar-surface);
   /* 顶栏分界线：与页面一级布局使用同一中性边线。 */
   border-bottom: 1px solid var(--topbar-divider);
@@ -495,11 +532,11 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .app-header-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; background: transparent; box-shadow: none; }
 .app-header-menu-toggle-icon { color: var(--console-topbar-menu-color, var(--text-2)); display: block; width: 22px; height: 22px; flex: 0 0 22px; }
 
-.layout-content { flex: 1; min-height: calc(100dvh - 64px); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.layout-content { flex: 1; min-height: calc(var(--app-viewport-block-size) - var(--app-header-total-height)); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .route-page-shell { animation: none; }
 
 /* 移动端 */
-.app-shell.mobile .layout-header { display: flex; justify-content: space-between; width: 100%; max-width: 100%; padding: 0 12px; }
+.app-shell.mobile .layout-header { display: flex; justify-content: space-between; width: 100%; max-width: 100%; padding: var(--shell-safe-top) 12px 0; }
 .app-shell.mobile .layout-content { padding: 14px 12px; }
 
 /* 展示信息模块：登录/首页等自带页面布局，宿主只提供正文视口，不叠加控制台内距或限宽。 */
@@ -509,7 +546,7 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
   margin: 0;
   min-width: 0;
   container: console-page / inline-size;
-  --console-page-height: calc(100dvh - 64px);
+  --console-page-height: calc(var(--app-viewport-block-size) - var(--app-header-total-height));
 }
 .app-shell.mobile .layout-content.layout-content--page { padding: 0; }
 /* 展示信息模块：应用自有正文负责留白，青舟默认内距/宽度上限不强加给其他项目。 */
@@ -582,8 +619,8 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 .app-sider.is-collapsed :deep(.n-submenu-children) { display: none !important; }
 :deep(.n-submenu[aria-expanded="false"] > .n-menu-item > .n-menu-item-content .n-menu-item-content__arrow) { transform: rotate(-90deg) !important; }
 :deep(.n-submenu[aria-expanded="true"] > .n-menu-item > .n-menu-item-content .n-menu-item-content__arrow) { transform: rotate(0deg) !important; }
-.sidebar-footer { flex: 0 0 64px; box-sizing: border-box; height: 64px; min-height: 64px; max-height: 64px; padding: calc(var(--sidebar-content-gap) - 1px) 16px 12px; border-top: 1px solid var(--sidebar-border); }
-.app-sider.is-collapsed .sidebar-footer { padding: calc(var(--sidebar-content-gap) - 1px) 8px 12px; }
+.sidebar-footer { flex: 0 0 calc(64px + var(--shell-safe-bottom)); box-sizing: border-box; height: calc(64px + var(--shell-safe-bottom)); min-height: calc(64px + var(--shell-safe-bottom)); max-height: calc(64px + var(--shell-safe-bottom)); padding: calc(var(--sidebar-content-gap) - 1px) 16px calc(12px + var(--shell-safe-bottom)); border-top: 1px solid var(--sidebar-border); }
+.app-sider.is-collapsed .sidebar-footer { padding: calc(var(--sidebar-content-gap) - 1px) 8px calc(12px + var(--shell-safe-bottom)); }
 .sidebar-collapse-button {
   position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; height: 32px; padding: 0 12px;
   border: 0; border-radius: 8px; background: transparent; color: var(--sidebar-muted); font: 500 13px/20px var(--ff); text-align: left; cursor: pointer;
@@ -609,19 +646,26 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
 
 /* 侧边栏：移动 Drawer 被 Teleport 到 body，使用全局类保持与桌面侧边栏一致。 */
 :global(.mobile-sidebar-drawer-root) {
+  height: var(--app-viewport-block-size) !important;
+  max-height: var(--app-viewport-block-size) !important;
+  top: 0 !important;
+  bottom: auto !important;
+  width: calc(300px + var(--shell-safe-left)) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 :global(.mobile-sidebar-drawer) {
-  width: 300px !important;
-  height: 100% !important;
+  width: calc(300px + var(--shell-safe-left)) !important;
+  height: var(--app-viewport-block-size) !important;
+  max-height: var(--app-viewport-block-size) !important;
   overflow: hidden !important;
   border-right: 0;
   border-radius: 0 !important;
   background: var(--bg);
 }
 :global(.mobile-sidebar-drawer .n-drawer-content) {
-  height: 100% !important;
+  height: var(--app-viewport-block-size) !important;
+  max-height: var(--app-viewport-block-size) !important;
   background: var(--bg);
   border-radius: 0 !important;
 }
@@ -633,8 +677,11 @@ onUnmounted(()=>{window.removeEventListener('resize',checkMobile);window.removeE
   padding: 0 !important;
 }
 :global(.mobile-sidebar-drawer .mobile-sidebar) {
-  height: 100% !important;
-  min-height: 100% !important;
+  width: 100% !important;
+  height: var(--app-viewport-block-size) !important;
+  min-height: var(--app-viewport-block-size) !important;
+  max-height: var(--app-viewport-block-size) !important;
+  padding-inline-start: var(--shell-safe-left);
 }
 @media (max-width: 1080px) {
   .layout-header { grid-template-columns: minmax(120px, 1fr) minmax(0, 360px) max-content; gap: 12px; }

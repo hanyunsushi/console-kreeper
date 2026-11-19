@@ -36,6 +36,12 @@ scope: Console Host源码、构建与生产接入
 
 生产桌面与390px首页在字体准备结束后可见，LockShield与首页一致，展开切真实LockShieldFill，72px收起/300px手机抽屉及16px footer通过。既有会话的AI仪表盘和营销经营总览均完成加载、滚动后顶栏/侧栏top0，无页面横溢出；其余受保护业务路由未全面验收。源站与公网HTTP/摘要校验、备份和当前加三个回滚由发布回执记录，不把静态资源通过等同于全部业务验收。
 
+## 横屏触摸设备与 standalone 安全区（本地待发布）
+
+Host 的 `KreeperShell` 仍以 768px 为移动 Drawer 断点，iPad/iPhone 横屏保留可见的 264px 桌面侧栏，不把用户要求的横屏侧栏默认隐藏。横屏粗指针设备的侧栏改用固定视口坐标，并由主区补齐侧栏宽度；只有窄屏使用 300px Drawer。固定壳与 Drawer 使用稳定 `100svh`；Drawer 只让 `.sidebar-menu` 滚动，品牌区和 footer 保持固定。页面级自绘滚动条及桌面 16px body 槽位仍对触摸设备撤销，细指针桌面行为不变。
+
+standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给顶栏/品牌顶部、侧栏 footer 底部和 Shell 左右边界；普通浏览器 tab 不额外留白，旧 iOS 的 `navigator.standalone` 由 `standalone-web-app` 标记兼容。390×844、1024×768（细指针对照）和 1366×768 已完成本地浏览器几何/回退核对；真实 iOS/iPad 横竖屏与旋转仍未验收，尚未发布。
+
 # See Also
 
 - [顶栏反馈](../modules/topbar-hover.md)

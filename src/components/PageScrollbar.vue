@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
 .page-scrollbar-thumb:active { cursor: grabbing; }
 :global(body.page-scrollbar-dragging) { user-select: none; cursor: grabbing; }
 /* 页面滚动条：与移动壳共用768px断点，不绘制轨道或分界线。 */
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (hover: none) {
   .page-scrollbar { display: none; }
 }
 </style>
