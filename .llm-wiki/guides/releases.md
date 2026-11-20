@@ -19,6 +19,12 @@ The verified Host-only derivative `console-20261119-touch-landscape-a` keeps the
 
 The package contains 1,232 manifest files; manifest SHA-256 is `ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e`, with 1,186 embedded-application files retained byte-for-byte. Local gateway/public checks covered the root, five application routes, two health adapters, 24 release resources and a missing-resource 404. The 12 containers and three service identities were unchanged and healthy. Retention sealed/applied removal of only `console-20261113-frosted-a`, leaving current plus three usable rollback releases. See [the release receipt](console-20261119-touch-landscape-release.json); physical iOS/iPad rotation, authenticated business actions and full restore remain unverified.
 
+## Console touch-rotation Shell follow-up
+
+The Host-only follow-up `console-20261120-touch-rotation-a` fixes the second iOS Web App rotation drift after `console-20261119-touch-landscape-a`: non-Drawer coarse/no-hover chrome stays fixed in both orientations, the main region offsets the rail and header, rail/footer inline size is constrained, and viewport/orientation changes are coalesced to the next frame. It was built from Host commit `2f3df01283270aa7cea257a65aeea1f8cf21bd9e` and activated after recovery point `/home/ubuntu/oci-recovery/console/20261120T064317Z`.
+
+The package contains 1,232 manifest files; manifest SHA-256 is `2fc8fc5f6e13c52ab9f785298f03485a14bcfa11704a663f8d7833f794f43986`, with 1,186 embedded-application files retained byte-for-byte. Static routes/resources/health and missing-resource 404 checks passed; all 12 containers and service identities stayed unchanged. Retention sealed/applied removal of only `console-20261119-sub2api-v023-a`, leaving current plus three rollback releases. See [the rotation release receipt](console-20261120-touch-rotation-release.json); physical iOS/iPad rotation and authenticated business actions remain unverified.
+
 ## Console low-frequency design-system release
 
 The verified release console-20261119-low-frequency-d updates the Kreepai embedded frontend from Sub2API commit 5acb68f5f518f9ea49923de4c2512cdacbc699d3 and rebuilds the Host from 53fb7a8cc917220029bdccba688c0c2b69c6eecc. It derives from the live console-20261119-sidebar-text-a and contains 1,232 manifest files. Manifest SHA-256 is 4f853c851433504ef881aaaf80bad3b22c19cda2d337142fcde650dd306c3355.

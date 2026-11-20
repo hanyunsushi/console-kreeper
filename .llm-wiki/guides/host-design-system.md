@@ -44,6 +44,8 @@ standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给�
 
 该 Host-only 修正已发布为 `console-20261119-touch-landscape-a`，current 为该版本、previous 为 `console-20261119-low-frequency-d`；manifest 1,232 项，SHA-256 为 `ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e`，1,186 个子应用文件逐字节保留。发布前恢复点为 `/home/ubuntu/oci-recovery/console/20261119T155505Z`；静态路由/资源、缺失资源 404、12 容器与服务身份及健康均通过。精确保留清理移除 `console-20261113-frosted-a`，未删除卷、镜像或业务数据。回执见[横屏触摸布局发布回执](console-20261119-touch-landscape-release.json)；物理 iOS/iPad、登录业务和完整恢复演练未纳入结论。
 
+随后发布 `console-20261120-touch-rotation-a` 修正横竖屏切换后的第二轮漂移：触摸设备非 Drawer 模式下顶栏与侧栏均固定，主区同步避让，footer inline-size 锁定，视口/方向变化合帧处理。current 为该版本、previous 为 `console-20261119-touch-landscape-a`；manifest SHA-256 为 `2fc8fc5f6e13c52ab9f785298f03485a14bcfa11704a663f8d7833f794f43986`，恢复点为 `/home/ubuntu/oci-recovery/console/20261120T064317Z`。精确保留清理移除 `console-20261119-sub2api-v023-a`，回执见[旋转稳定发布回执](console-20261120-touch-rotation-release.json)。
+
 # See Also
 
 - [顶栏反馈](../modules/topbar-hover.md)
