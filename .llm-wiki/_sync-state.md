@@ -1,8 +1,12 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-22
+updated: 2026-11-23
 baseline_commit: 8548156f782dfbe408085f492499b78604ad65c5
 ---
+
+# 侧栏切页与 OpenStock 入场发布
+
+Console `console-20261123-route-a` 已完成。只更换 Host 与 OpenStock MFE，独立站未发布。构建、浏览器/HTTP、旧 URL 兼容和精确收尾归[回执](guides/console-20261123-route-release.json)与[权威](../agent.md)。保留并行 Wiki、演示与未提交改动。
 
 # Console Shell 审计与兼容资源发布
 

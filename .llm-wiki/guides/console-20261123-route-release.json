@@ -1,0 +1,144 @@
+{
+  "status": "activated",
+  "releaseId": "console-20261123-route-a",
+  "previous": "console-20261122-shell-a",
+  "sourceCommit": "a84ffcacad8de9bd1fef8c146583f3f44df18931",
+  "manifestSha256": "7822cd7d607e358473dcc87b0d0e2e3be68b0e68e2a0892fededa156f8253a75",
+  "baseManifestSha256": "c183bb55737645cbb1c1dc59fde91cfb3d405a8c1eb8de733be22fd0644905d1",
+  "manifestFiles": 1234,
+  "childFilesByteIdentical": 1156,
+  "openstockSourceCommit": "bda6113a765a4aac70e6a590d08afe3a4ca09d29",
+  "openstockFiles": 30,
+  "childProvenancePreserved": true,
+  "archiveSha256": "8582e7ea86ae7996aa13fa1174d2e5c10ae66f10fac3920adbdce0ef688bc817",
+  "archiveBytes": 1140818,
+  "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261122T170903Z",
+  "recoveryManifestSha256": "d37ead8ca6fd9b5df485355e23305c83e1b314ead1569c82866117a18e33ee94",
+  "recoveryReleaseAndAliasCounts": [
+    3,
+    1
+  ],
+  "resourcesVerified": 86,
+  "containersUnchanged": 12,
+  "servicesUnchanged": true,
+  "deploymentNodeImage": "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+  "current": "console-20261123-route-a",
+  "routes": [
+    "/",
+    "/kreeproxy/",
+    "/kreepai/home",
+    "/kreepai/monitor",
+    "/marketing/",
+    "/authentik/",
+    "/openstock/dashboard",
+    "/api/kreeproxy/api/health",
+    "/api/kreepai/health"
+  ],
+  "missingResource": 404,
+  "sources": {
+    "console": {
+      "commit": "a84ffcacad8de9bd1fef8c146583f3f44df18931",
+      "sourceSha256": "7ce45cd318b5ee2b723af4f967c5ae372d3f019bd428fede17aac59671911efa"
+    },
+    "openstock": {
+      "commit": "bda6113a765a4aac70e6a590d08afe3a4ca09d29",
+      "sourceSha256": "6dd1c9bb3451cbdf61c8d3b8ced56681d602afa9f2cc742b5b41794fccef22ab",
+      "scope": "embedded frontend only"
+    }
+  },
+  "cleanTests": {
+    "console": 71,
+    "openstock": 328,
+    "openstockSkipped": 4,
+    "bothTypechecks": true,
+    "bothFrozenBuilds": true
+  },
+  "anonymousPublicHttp": {
+    "release": "console-20261123-route-a",
+    "publicRoutes": 9,
+    "publicResourceDigests": 24,
+    "versionStatus": 200,
+    "missingResource": 404
+  },
+  "anonymousPublicShell": {
+    "release": "console-20261123-route-a",
+    "mobileLandscape": {
+      "rail": 264,
+      "left": 16,
+      "right": 16,
+      "footer": 390,
+      "header": 0,
+      "viewport": 390,
+      "scroll": 380
+    },
+    "portraitDrawer": 300,
+    "physicalDevice": false,
+    "anonymous": true,
+    "pageErrors": 0
+  },
+  "anonymousPublicOpenStockReveal": {
+    "result": {
+      "release": "console-20261123-route-a",
+      "ready": [
+        {
+          "phase": "ready",
+          "cover": false
+        },
+        {
+          "phase": "ready",
+          "cover": false
+        }
+      ],
+      "premature": [],
+      "hostHeaders": 1
+    },
+    "anonymous": true,
+    "publicRoutes": [
+      "/openstock/about",
+      "/openstock/help"
+    ],
+    "errors": []
+  },
+  "compatibilityPromotion": {
+    "old": "console-20261119-low-frequency-d",
+    "provider": "console-20261123-route-a",
+    "aliasAssetsHttpVerified": 13,
+    "fullReleases": {
+      "console-20261123-route-a": 1234,
+      "console-20261122-shell-a": 1234,
+      "console-20261120-touch-rotation-a": 1232,
+      "console-20261119-touch-landscape-a": 1232
+    },
+    "planSha256": "9e493a94122f42d3fd86c5434f64cfdce0e5b1f0d09bc41c37914bf5ac894f37"
+  },
+  "cleanup": {
+    "retentionPlanSha256": "d3c23192cb8a13047a2e45cdca5ecb89aafa5e577e337b01a7374ee24261a2f1",
+    "removed": [
+      "/home/ubuntu/console-closeout-20261123-retired-low-frequency-d",
+      "/home/ubuntu/console-closeout-20261123-route-extraction"
+    ],
+    "runtimeUnchanged": true,
+    "imagesRemoved": 0,
+    "prunedBuildCache": false
+  },
+  "postRelease": {
+    "fullReleases": {
+      "console-20261123-route-a": 1234,
+      "console-20261122-shell-a": 1234,
+      "console-20261120-touch-rotation-a": 1232,
+      "console-20261119-touch-landscape-a": 1232
+    },
+    "aliasAssetsHttpVerified": 13,
+    "containersUnchanged": 12,
+    "servicesUnchanged": 3,
+    "liveGatewayUnchanged": true,
+    "stageUploadRetained": true
+  },
+  "scopeLimits": {
+    "openstockStandaloneDeployed": false,
+    "businessBackendsChanged": false,
+    "physicalIOSAcceptance": false,
+    "productionAuthenticatedWorkflows": false,
+    "fullRestoreDrill": false
+  }
+}

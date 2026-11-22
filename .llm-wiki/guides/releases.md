@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-11-22
+updated: 2026-11-23
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,10 @@ sources:
 ---
 
 # Release boundary
+
+## Sidebar route settling and OpenStock reveal
+
+The verified derivative `console-20261123-route-a` updates only Host and OpenStock's embedded frontend, from clean commits `a84ffca` and `bda6113`. It preserves 1,156 files and the original provenance of the four other applications. The Console-only cutover does not update OpenStock's standalone Web container. See [the release receipt](console-20261123-route-release.json) for the verified manifests, anonymous browser/HTTP checks, recovery point, three rollback versions and compatibility alias.
 
 ## Console Shell audit follow-up
 
