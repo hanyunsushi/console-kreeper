@@ -249,6 +249,10 @@ OpenStock可按有效管理员声明发布独立`group:true`“后台”及`admi
 
 侧栏组件绘制动画以真实sticky aside（MotionRail layoutRoot）作为独立投影坐标根，nav上的layoutScroll仅补偿导航自身滚动；正文滚动和短页回顶不应驱动整栏纵向补偿。原layoutId共享面、宽度与子项variants保持。
 
+行的 `layout="position"` 只按可见菜单树、有效披露和整栏折叠状态重测；纯路由选中、标题或图标更新不触发行弹簧。正文滚动到底的亚像素舍入不再被放大为多帧回弹。选中和悬浮共享面的 `layoutId` 不受此门控，真实子菜单展开仍以原弹簧重排行。
+
+OpenStock 的正文切屏由子应用共享的 `PageTransition` 负责：保留动画终帧直到 ready DOM 已移除遮罩，再取消动画和发送就绪事件，避免遮罩恢复默认不透明状态一帧。宿主不另外覆盖或重放切屏。
+
 ## Native detail selection
 
 `ConsoleNavigationItem.activePath` optionally associates a current native detail route with its list entry. `navigationForHost` prefixes the application namespace and accepts it only with an authenticated valid route; it does not replace `path`. `sidebarMenuOptions` exposes it as `sidebarActivePath`, and Motion checks the owning project when selecting that row. Safe per-tab snapshots preserve it only within the same project; anonymous publication and logout remove it. This is navigation presentation metadata, never an authorization grant.

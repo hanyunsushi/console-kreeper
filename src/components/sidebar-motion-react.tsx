@@ -1,12 +1,12 @@
 // 侧边栏 / 组件绘制动画：运行用户附件的React Motion实现；Vue只传入菜单数据/路由事件。
-import React, { Children, cloneElement, forwardRef, isValidElement, createContext, useContext, useId, useState, useRef, useLayoutEffect, useImperativeHandle, type HTMLAttributes, type ReactNode, type ReactElement, type MouseEvent, type Ref } from 'react'
+import React, { Children, cloneElement, forwardRef, isValidElement, createContext, useContext, useId, useState, useRef, useLayoutEffect, useImperativeHandle, useMemo, type HTMLAttributes, type ReactNode, type ReactElement, type MouseEvent, type Ref } from 'react'
 import { motion, AnimatePresence, MotionContext, useReducedMotion, type HTMLMotionProps, type Variants } from 'framer-motion'
 import { createPortal } from 'react-dom'
 import { render as renderVue, h, type VNodeChild } from 'vue'
 import type { MenuOption } from 'naive-ui'
 import { SidebarSymbol } from './SidebarSymbol'
 import type { SvgSymbolName } from '../utils/svg-symbols'
-import { SPRING_LAYOUT, SUBMENU_VARIANTS, SUBMENU_ITEM_VARIANTS, RAIL_TRANSITION, RAIL_CONTENT_VARIANTS, RAIL_STAGGER_VARIANTS, RAIL_LABEL_VARIANTS } from '../utils/sidebar-motion'
+import { sidebarRowLayoutKey, SPRING_LAYOUT, SUBMENU_VARIANTS, SUBMENU_ITEM_VARIANTS, RAIL_TRANSITION, RAIL_CONTENT_VARIANTS, RAIL_STAGGER_VARIANTS, RAIL_LABEL_VARIANTS } from '../utils/sidebar-motion'
 const cn=(...v:unknown[])=>v.filter(Boolean).join(' ')
 // 侧边栏 / 组件绘制动画：入场终值释放filter层，避免共享背景跨行时遮住相邻行文字。
 const SUBMENU_SHARED_ITEM_VARIANTS: Variants = {
@@ -168,14 +168,16 @@ const ExistingRail=forwardRef<HTMLElement,{target:HTMLElement;children?:ReactNod
 const MotionRail=motion.create(ExistingRail)
 const MotionScroll=motion.create(ExistingRail)
 export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value?:string|number;projectKey?:string;collapsed:boolean;footerLabelTarget?:HTMLElement|null;expandedKeys:Array<string|number>;select:(item:MenuOption)=>void;toggle:(item:MenuOption)=>void}
+type SidebarRowProps = SidebarMotionProps & { rowLayoutKey: string }
 export function SidebarMotion(props:SidebarMotionProps){
  const reduce=useReducedMotion(),uid=useId(),rail=props.host.closest<HTMLElement>('.app-sider')
  const groups=groupItems(props.options)
+ const rowLayoutKey=useMemo(()=>sidebarRowLayoutKey(props.options,props.expandedKeys,props.collapsed),[props.options,props.expandedKeys,props.collapsed])
  return <MotionRail target={rail??props.host} layoutRoot initial={false} animate={props.collapsed?'closed':'open'} variants={rail?{open:{width:'264px'},closed:{width:'72px'}}:{open:{},closed:{}}} transition={reduce?{duration:0}:RAIL_TRANSITION}>
   <motion.div variants={RAIL_CONTENT_VARIANTS}>
    <MotionScroll target={props.host.closest<HTMLElement>('nav')??props.host} layoutScroll>
    <motion.div className="n-menu motion-sidebar-menu" role="menu" variants={RAIL_STAGGER_VARIANTS}>
-    <RailVariantScope>{renderGroups(groups,props,uid+'-active',!!reduce)}</RailVariantScope>
+    <RailVariantScope>{renderGroups(groups,{...props,rowLayoutKey},uid+'-active',!!reduce)}</RailVariantScope>
     {/* 侧边栏 / 组件绘制动画：portal只迁移DOM位置，footer文字仍继承同一整栏错峰与x/opacity。 */}
     {props.footerLabelTarget&&createPortal(<motion.span className="sidebar-footer-motion-label" variants={reduce?undefined:RAIL_LABEL_VARIANTS} animate={reduce?{x:0,opacity:props.collapsed?0:1}:undefined} transition={reduce?{duration:0}:undefined}>收起侧栏</motion.span>,props.footerLabelTarget)}
    </motion.div>
@@ -195,13 +197,13 @@ function groupItems(options:MenuOption[]){
  return groups
 }
 // 组件绘制动画：首次披露保留父级错峰；已挂载列表随后收到异步菜单时跳过旧的closed快照。
-function ProjectChildren({items,props,activeId,reduce}:{items:MenuOption[];props:SidebarMotionProps;activeId:string;reduce:boolean}) {
+function ProjectChildren({items,props,activeId,reduce}:{items:MenuOption[];props:SidebarRowProps;activeId:string;reduce:boolean}) {
  const mounted=useRef(false)
  useLayoutEffect(()=>{mounted.current=true},[])
  return <>{renderGroups(groupItems(items),props,activeId,reduce,true,mounted.current)}</>
 }
 // 侧边栏 / 组件绘制动画：悬浮增强必须接到实际li，不能把只返回Fragment的中间组件当菜单行。
-const SubmenuChildren = forwardRef<HTMLElement, {items:MenuOption[];props:SidebarMotionProps;activeId:string;reduce:boolean}>(function SubmenuChildren({items,props,activeId,reduce},ref) {
+const SubmenuChildren = forwardRef<HTMLElement, {items:MenuOption[];props:SidebarRowProps;activeId:string;reduce:boolean}>(function SubmenuChildren({items,props,activeId,reduce},ref) {
  const mounted=useRef(false)
  useLayoutEffect(()=>{mounted.current=true},[])
  return <SharedLayoutBg ref={ref} as="ul" inset={0} pillClassName="sidebar-hover-projection" pillContainerClassName="sidebar-hover-container" className="n-submenu-children sidebar-submenu-motion-list" role="menu" variants={reduce?undefined:SUBMENU_VARIANTS} initial={reduce?false:'closed'} animate={reduce?{opacity:1}:'open'} exit={reduce?{opacity:0}:'closed'} transition={reduce?{duration:.12}:undefined}>
@@ -209,7 +211,7 @@ const SubmenuChildren = forwardRef<HTMLElement, {items:MenuOption[];props:Sideba
  </SharedLayoutBg>
 })
 
-function renderGroups(groups:ReturnType<typeof groupItems>,props:SidebarMotionProps,activeId:string,reduce:boolean,projectChild=false,late=false){
+function renderGroups(groups:ReturnType<typeof groupItems>,props:SidebarRowProps,activeId:string,reduce:boolean,projectChild=false,late=false){
  return groups.map(group=><div key={group.key} className={group.group?'n-menu-item-group':undefined}>
   {group.group&&<div className="n-menu-item-group-title"><VueContent item={group.item}/></div>}
   <SharedLayoutBg as="ul" inset={0} pillClassName="sidebar-hover-projection" pillContainerClassName={group.items[0]?.sidebarProject?'sidebar-hover-container sidebar-project-hover-container':'sidebar-hover-container'} className="sidebar-motion-list">
@@ -217,7 +219,7 @@ function renderGroups(groups:ReturnType<typeof groupItems>,props:SidebarMotionPr
   </SharedLayoutBg>
  </div>)
 }
-function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=false,...props}:SidebarMotionProps&{item:MenuOption;activeId:string;reduce:boolean;nested?:boolean;projectChild?:boolean;late?:boolean}){
+function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=false,...props}:SidebarRowProps&{item:MenuOption;activeId:string;reduce:boolean;nested?:boolean;projectChild?:boolean;late?:boolean}){
  const children=item.children?.filter(child=>child.show!==false).map(child=>item.disabled?{...child,disabled:true}:child)
  const project=!!item.sidebarProject,expandable=project||!!children?.length,open=(project||!props.collapsed)&&props.expandedKeys.includes(item.key as string|number)
  const contains=(it:MenuOption):boolean=>((String(it.sidebarRouteKey??it.key)===String(props.value)||it.sidebarActivePath===props.value)&&(!it.sidebarProjectOwner||it.sidebarProjectOwner===props.projectKey))||!!it.children?.some(contains)
@@ -245,7 +247,7 @@ function renderItem({item,activeId,reduce,nested=false,projectChild=false,late=f
  </>
  // 附件1：Motion li的layout与整项子variants保持原层级；每级SharedLayoutBg独立增强直接子项。
  // 组件绘制动画：异步加入已展开菜单的行从当前终态挂载，不继承父级首次closed快照；退出仍由父级variants编排。
- return <motion.li key={String(item.key)} initial={late?false:undefined} className={cn(project?'sidebar-project-section':expandable?'n-submenu':'n-menu-item sidebar-leaf','sidebar-motion-item')} role={expandable?'group':'none'} aria-expanded={expandable?open:undefined} layout={!nested&&!reduce?'position':undefined} transition={!nested?(reduce?{duration:0}:SPRING_LAYOUT):undefined} variants={(nested||projectChild)&&!reduce?SUBMENU_SHARED_ITEM_VARIANTS:undefined}>
+ return <motion.li key={String(item.key)} initial={late?false:undefined} className={cn(project?'sidebar-project-section':expandable?'n-submenu':'n-menu-item sidebar-leaf','sidebar-motion-item')} role={expandable?'group':'none'} aria-expanded={expandable?open:undefined} layout={!nested&&!reduce?'position':undefined} layoutDependency={props.rowLayoutKey} transition={!nested?(reduce?{duration:0}:SPRING_LAYOUT):undefined} variants={(nested||projectChild)&&!reduce?SUBMENU_SHARED_ITEM_VARIANTS:undefined}>
   {content}
  </motion.li>
 }

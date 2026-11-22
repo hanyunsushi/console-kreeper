@@ -1,5 +1,19 @@
 // 侧边栏 / 组件绘制动画：直接保留两个附件的 Motion variants；不再自行采样弹簧或猜测缺省动画。
 import type { Transition, Variants } from 'framer-motion'
+import type { MenuOption } from 'naive-ui'
+
+// 侧边栏 / 组件绘制动画：行投影只响应真正的行布局变化，不因路由选择或图标刷新重测 sticky 坐标。
+export function sidebarRowLayoutKey(options: MenuOption[], expandedKeys: Array<string | number>, collapsed: boolean): string {
+  const expanded = new Set(expandedKeys)
+  const visible = (items: MenuOption[]): unknown[] => items.filter(item => item.show !== false).map(item => {
+    const project = item.sidebarProject === true
+    const open = item.type === 'group' || ((project || !collapsed) && expanded.has(item.key as string | number))
+    const branch = !open ? null : project && item.sidebarProjectLoading ? 'loading' : visible(item.children ?? [])
+    return [item.key, item.type, project, branch]
+  })
+  return JSON.stringify([collapsed, visible(options)])
+}
+
 export const SPRING_LAYOUT: Transition = { type: 'spring', stiffness: 360, damping: 32, mass: .6 }
 export const EASE_OUT = [.16, 1, .3, 1] as const
 export const SUBMENU_TRANSITION: Transition = { duration: .18, ease: EASE_OUT }

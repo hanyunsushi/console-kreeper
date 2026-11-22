@@ -3,6 +3,23 @@ import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
+import { sidebarRowLayoutKey } from '../src/utils/sidebar-motion.ts'
+
+test('sidebar row projection follows visible structure, not route styling, labels or hidden rows', () => {
+  const leaf = { key: 'stocks:home', label: 'Home', sidebarRouteKey: '/stocks/home' }
+  const options = [{ key: 'project:stocks', sidebarProject: true, children: [leaf] }, { key: 'project:ai', sidebarProject: true }]
+  const expanded = ['project:stocks']
+  const original = sidebarRowLayoutKey(options, expanded, false)
+  const refreshed = [
+    { ...options[0], children: [{ ...leaf, label: 'Markets', icon: () => null, sidebarActivePath: '/stocks/detail' }, { key: 'hidden', show: false }] },
+    options[1],
+  ]
+  assert.equal(sidebarRowLayoutKey(refreshed, [...expanded, 'closed:irrelevant'], false), original)
+  assert.notEqual(sidebarRowLayoutKey(options, [], false), original)
+  assert.notEqual(sidebarRowLayoutKey(options, expanded, true), original)
+  assert.notEqual(sidebarRowLayoutKey([...options].reverse(), expanded, false), original)
+  assert.notEqual(sidebarRowLayoutKey([{ ...options[0], children: [leaf, {key:'stocks:new'}] }, options[1]], expanded, false), original)
+})
 
 test('a host home entry keeps adjacent projects in one shared hover list', async t => {
   const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom' })
