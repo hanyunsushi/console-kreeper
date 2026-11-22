@@ -4,6 +4,10 @@ updated: 2026-11-22
 baseline_commit: 8548156f782dfbe408085f492499b78604ad65c5
 ---
 
+# Console Shell 审计与兼容资源发布
+
+本批从干净 Host 提交构建并发布 `console-20261122-shell-a`，保留五个子应用产物和来源。源站、公网、无登录 Chrome Shell、当前加三个回滚、备份及兼容别名核对见[发布回执](guides/console-20261122-shell-release.json)。真实运行边界归[项目权威](../agent.md)，开发、路由、发布和保留合同继续由下方对应文档维护。并行的 OCI 历史记录、示范及索引变更保持未提交。
+
 # Console 审计修复（仅本地）
 
 Doc Impact Map：运行时挂载、首页及菜单归[Shell 合同](architecture/route-and-shell-contract.md)，只读预览归[开发验证](guides/setup.md)，网关、产物来源和切换验证归[发布指南](guides/releases.md)，删除保护和共享锁归[保留合同](guides/operations-retention.md)。本地浏览器、合成包和网关验收、未发布与未验范围归[项目权威](../agent.md)。

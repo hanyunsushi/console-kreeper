@@ -1,0 +1,107 @@
+{
+  "status": "activated",
+  "releaseId": "console-20261122-shell-a",
+  "previous": "console-20261120-touch-rotation-a",
+  "sourceCommit": "cf63cf7b8358739607d954b57f26d46963fc67ad",
+  "manifestSha256": "c183bb55737645cbb1c1dc59fde91cfb3d405a8c1eb8de733be22fd0644905d1",
+  "baseManifestSha256": "2fc8fc5f6e13c52ab9f785298f03485a14bcfa11704a663f8d7833f794f43986",
+  "manifestFiles": 1234,
+  "childFilesByteIdentical": 1186,
+  "childProvenancePreserved": true,
+  "archiveSha256": "83ae27368a48b4a9374add0ec62ffe06c5bca6242f75c8e29605534de31665bc",
+  "archiveBytes": 594397,
+  "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261122T110656Z",
+  "recoveryManifestSha256": "d83ea238dfb13492192b9846eeb918c73a0933b326c144fa1290a32f97b33b6e",
+  "recoveryReleaseAndAliasCounts": [
+    2,
+    1
+  ],
+  "resourcesVerified": 58,
+  "containersUnchanged": 12,
+  "servicesUnchanged": true,
+  "deploymentNodeImage": "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+  "current": "console-20261122-shell-a",
+  "routes": [
+    "/",
+    "/kreeproxy/",
+    "/kreepai/home",
+    "/kreepai/monitor",
+    "/marketing/",
+    "/authentik/",
+    "/openstock/dashboard",
+    "/api/kreeproxy/api/health",
+    "/api/kreepai/health"
+  ],
+  "missingResource": 404,
+  "hostSourceSha256": "653e3ef8a9f0369bf4528141275e78306aa13882cff64900860ba9f71ba340ed",
+  "restoredCompatibilityAliases": {
+    "console-20261113-frosted-a": 450,
+    "console-20261119-sub2api-v023-a": 13
+  },
+  "compatibilityProvider": "console-20261120-touch-rotation-a",
+  "compatibilityPlanSha256": "8df5db359d834cc05f7605f66ea201a8d559af9a6bc76b0cd145c9863254311c",
+  "retention": {
+    "removedFull": "console-20261119-sidebar-text-a",
+    "removedDanglingAliases": 53,
+    "kept": [
+      "console-20261122-shell-a",
+      "console-20261120-touch-rotation-a",
+      "console-20261119-touch-landscape-a",
+      "console-20261119-low-frequency-d"
+    ],
+    "planSha256": "28fa66fcc43eb9a6b2789386d24f6690ebfec0ba397e969037a17585240aa318",
+    "removedImages": 0,
+    "prunedBuildCache": false,
+    "runtimeUnchanged": true
+  },
+  "postRelease": {
+    "verifiedCurrentAndRollbacks": {
+      "console-20261122-shell-a": 1234,
+      "console-20261120-touch-rotation-a": 1232,
+      "console-20261119-touch-landscape-a": 1232,
+      "console-20261119-low-frequency-d": 1232
+    },
+    "unchangedContainers": 12,
+    "unchangedServices": 3,
+    "stageExtractionRemoved": true,
+    "stageUploadRetained": true,
+    "liveGatewayUnchanged": true
+  },
+  "publicHttp": {
+    "release": "console-20261122-shell-a",
+    "publicRoutes": 9,
+    "publicResourceDigests": 23,
+    "versionStatus": 200,
+    "missingResource": 404
+  },
+  "publicAnonymousChrome": {
+    "release": "console-20261122-shell-a",
+    "mobileLandscape": {
+      "rail": 264,
+      "left": 16,
+      "right": 16,
+      "footer": 390,
+      "header": 0,
+      "viewport": 390,
+      "scroll": 380
+    },
+    "portraitDrawer": 300,
+    "physicalDevice": false,
+    "anonymous": true,
+    "pageErrors": 0
+  },
+  "cleanSourceChecks": {
+    "nodeTests": 70,
+    "pythonTests": 6,
+    "typecheck": true,
+    "productionBuild": true,
+    "homeSvgParitySamples": 9
+  },
+  "limits": {
+    "liveGatewayReloaded": false,
+    "sharedOperationsToolsReplaced": false,
+    "authenticatedBrowserAcceptance": false,
+    "physicalIosAcceptance": false,
+    "fullRestoreDrill": false
+  }
+}

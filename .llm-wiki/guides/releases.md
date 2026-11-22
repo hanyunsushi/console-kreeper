@@ -13,6 +13,10 @@ sources:
 
 # Release boundary
 
+## Console Shell audit follow-up
+
+The Host-only derivative `console-20261122-shell-a` replaces `console-20261120-touch-rotation-a` and preserves the exact 1,186 embedded application files and their source metadata. The preflight found two missing legacy release URLs; 463 referenced assets were checked against independent historical manifests before the two URL aliases were restored to the verified rollback tree. The cutover did not replace the live Nginx configuration or shared OCI tools. Verified public routes, recovery/retention results and the anonymous Chrome rotation check are recorded in [the release receipt](console-20261122-shell-release.json); authenticated business flows and physical iOS/iPadOS were not exercised.
+
 ## Console touch-landscape Shell release
 
 The verified Host-only derivative `console-20261119-touch-landscape-a` keeps the mobile Drawer boundary at `max-width:768px`, retains the visible desktop rail in iPad/iPhone landscape, fixes the coarse/no-hover landscape rail in viewport coordinates, and adds stable `100svh`/standalone safe-area handling. It was built from Host commit `5ba1ba7f93e854177ddde541281c37a32e64c68d` and activated from `console-20261119-low-frequency-d` to current after recovery point `/home/ubuntu/oci-recovery/console/20261119T155505Z`.
