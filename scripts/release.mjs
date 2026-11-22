@@ -1,6 +1,7 @@
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
-import { createWriteStream } from 'node:fs'
+import { createReadStream, createWriteStream } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile, lstat, copyFile, cp, readlink } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
@@ -11,7 +12,7 @@ import { validateReleaseId, sha256, sealRelease, verifyRelease, installRelease, 
 const execute = promisify(execFile)
 const host = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' }, authentik: { type: 'string' }, openstock: {type:'string'}, 'reuse-from': { type: 'string' },
+  id: { type: 'string' }, output: { type: 'string' }, kreeproxy: { type: 'string' }, kreepai: { type: 'string' }, marketing: { type: 'string' }, authentik: { type: 'string' }, openstock: {type:'string'}, 'reuse-from': { type: 'string' }, 'expect-current': { type: 'string' }, 'manifest-sha256': { type: 'string' },
 } })
 
 async function sourceState(root, subtree = false) {
@@ -62,6 +63,8 @@ async function build() {
     const reused = new Set(reuse ? ['kreeproxy', 'kreepai', 'marketing', 'authentik'].filter(key => reuse.remotes[key]) : [])
     const subtree = key => key === 'openstock' ? 'openstock' : key === 'authentik' ? 'web' : !['host', 'marketing'].includes(key)
     const before = Object.fromEntries(await Promise.all(Object.entries(roots).map(async ([key, root]) => [key, reused.has(key) ? { ...reuse.sources[key], retainedFromRelease: reuse.releaseId } : await sourceState(root, subtree(key))])))
+    const { stdout: pnpmVersion } = await execute('pnpm', ['--version'], { cwd: host })
+    before.host.build = { node: process.version, pnpm: pnpmVersion.trim(), assetBase: `/releases/${id}/host/` }
     for (const key of reused) await cp(path.join(path.resolve(values['reuse-from']), 'apps', key), path.join(staging, 'apps', key), { recursive: true })
     const jobs = Object.entries(roots).filter(([key]) => !reused.has(key)).map(([key, root]) => buildProject(key, ['host', 'marketing', 'openstock'].includes(key) ? root : path.join(root, key === 'authentik' ? 'web' : 'frontend'), key === 'host' ? 'build' : 'build:microfrontend', {
       VITE_CONSOLE_RELEASE_ID: id,
@@ -75,7 +78,8 @@ async function build() {
     for (const result of built) if (result.status === 'rejected') throw result.reason
     for (const [key, root] of Object.entries(roots)) {
       if (reused.has(key)) continue
-      if ((await sourceState(root, subtree(key))).sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
+      const after = await sourceState(root, subtree(key))
+      if (after.head !== before[key].head || after.sourceSha256 !== before[key].sourceSha256) throw new Error(`${key} source changed during build; rebuild with a new release id`)
     }
     const manifest = await sealRelease(staging, id, before)
     const destination = path.join(output, id)
@@ -87,17 +91,21 @@ async function build() {
       for (const file of ['deploy.mjs', 'lib.mjs']) await copyFile(path.join(host, 'scripts/release', file), path.join(packaging, 'tools', file))
       await execute('tar', ['--no-xattrs', '-czf', archive, '-C', output, id, '-C', packaging, 'tools'], { env: { ...process.env, COPYFILE_DISABLE: '1' } })
     } finally { await rm(packaging, { recursive: true, force: true }) }
-    await writeFile(`${archive}.sha256`, `${sha256(await readFile(archive))}  ${path.basename(archive)}\n`, { flag: 'wx' })
+    const digest = createHash('sha256')
+    for await (const chunk of createReadStream(archive)) digest.update(chunk)
+    await writeFile(`${archive}.sha256`, `${digest.digest('hex')}  ${path.basename(archive)}\n`, { flag: 'wx' })
     console.log(JSON.stringify({ releaseId: id, files: Object.keys(manifest.files).length, directory: destination, archive }, null, 2))
   } finally { await rm(staging, { recursive: true, force: true }) }
 }
 try {
   const [command, first, second] = positionals
+  const expected = values['expect-current'] === '-' ? null : values['expect-current']
+  const verification = { manifestSha256: values['manifest-sha256'] }
   if (command === 'build') await build()
-  else if (command === 'verify' && first) { const m = await verifyRelease(path.resolve(first)); console.log(JSON.stringify({ releaseId: m.releaseId, files: Object.keys(m.files).length, verified: true })) }
-  else if (command === 'install' && first && second) { const m = await installRelease(path.resolve(first), path.resolve(second)); console.log(JSON.stringify({ installed: m.releaseId, activated: false })) }
-  else if (command === 'activate' && first && second) console.log(JSON.stringify(await activateRelease(path.resolve(first), second)))
-  else if (command === 'rollback' && first) console.log(JSON.stringify(await rollbackRelease(path.resolve(first))))
+  else if (command === 'verify' && first) { const m = await verifyRelease(path.resolve(first), verification); console.log(JSON.stringify({ releaseId: m.releaseId, files: Object.keys(m.files).length, verified: true })) }
+  else if (command === 'install' && first && second) { const m = await installRelease(path.resolve(first), path.resolve(second), verification); console.log(JSON.stringify({ installed: m.releaseId, activated: false })) }
+  else if (command === 'activate' && first && second) console.log(JSON.stringify(await activateRelease(path.resolve(first), second, expected, verification)))
+  else if (command === 'rollback' && first) console.log(JSON.stringify(await rollbackRelease(path.resolve(first), expected, verification)))
   else if (command === 'status' && first) console.log(JSON.stringify(await releaseStatus(path.resolve(first))))
   else throw new Error('Usage: release.mjs build [--id ID] | verify DIRECTORY | install BUNDLE DEPLOY_ROOT | activate DEPLOY_ROOT ID | rollback DEPLOY_ROOT | status DEPLOY_ROOT')
 } catch (error) { console.error(error.message); process.exitCode = 1 }

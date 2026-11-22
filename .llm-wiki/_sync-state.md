@@ -1,26 +1,19 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-19
-baseline_commit: b3a9341d07932bb5defef41f15c2febccbc960a6
+updated: 2026-11-22
+baseline_commit: 8548156f782dfbe408085f492499b78604ad65c5
 ---
 
-# 首页与顶栏性能发布同步
+# Console 审计修复（仅本地）
 
-Doc Impact Map：首页节点复用、固定几何缓存与测量限制归[首页指南](guides/architecture-anatomy.md)，顶栏采样/纹理/外阴影归[顶栏模块](modules/topbar-hover.md)与光学PROVENANCE。实际提交、部署、恢复、保留与未验范围归[项目权威](../agent.md)，[脱敏回执](guides/home-topbar-performance-release-20261106.json)提供机器可读证据。已核对last_synced至HEAD、暂存及dirty边界；其他审计/示范、OCI指南和索引并行修改保留。文档收尾不重建产品。
+Doc Impact Map：运行时挂载、首页及菜单归[Shell 合同](architecture/route-and-shell-contract.md)，只读预览归[开发验证](guides/setup.md)，网关、产物来源和切换验证归[发布指南](guides/releases.md)，删除保护和共享锁归[保留合同](guides/operations-retention.md)。本地浏览器、合成包和网关验收、未发布与未验范围归[项目权威](../agent.md)。
 
-57项干净提交测试、类型/构建通过；生产源站9路由/24资源、公网35检查/24资源、桌面/手机首页与顶栏无外阴影通过。性能收益仅来自本地受控采样，不声称生产FPS或总CPU下降。CodeGraph通过Node22 CLI同步，MCP工具未暴露。文档链接/索引/JSON/authority软链/diff验收结果在发布证据目录。
+比对旧 `last_synced_commit`、HEAD、暂存和当前变更。旋转版的已发布事实仍使用原权威文档和回执；本轮未改其他独立项目、未覆盖已有 Wiki 索引或 OCI 指南改动。
 
-文档lint：24份Markdown、407处本地引用，0断链、0超出两次点击页面；JSON、authority软链和diff格式通过。
+## OpenStock 顶栏与 Web App 侧栏
 
-## 透明磨砂发布同步
+本地后续只改 Host 插槽根背景、按原生滚动槽统一侧栏净距和底部安全区去重；独立 OpenStock 只读核对公开站点加载样式和本地源码；实现归[Host设计指南](guides/host-design-system.md)，浏览器比较和未发布状态归[项目权威](../agent.md)。保留同一工作区已存在的审计修复和其他未提交文件。
 
-Doc Impact Map：磨砂材质/范围归对应设计模块；发布身份、恢复与未验范围归agent.md；六应用共享脱敏回执在Console Wiki。核对源提交、暂存和dirty边界，仅同步本批发布；无关源码/文档保持。CodeGraph MCP不可用。六仓118份Markdown/1668处本地链接、JSON、authority软链及diff检查通过；OpenStock官方docs:sync/docs:check通过（25页/173内部链接）。证据归Console `output/frosted-release-20261113/docs-lint.json`。
+## Astra 6.2 复审修复
 
-## 三站优选路由同步
-
-Doc Impact Map：共享拓扑/DCV/回滚归Console路由指南，运行与私有备份归各项目authority，脱敏配置及验证归Console三站回执。四仓现有暂存/dirty范围已核对，只提交本批文档；配置-only，不触发应用重建。CodeGraph无源码结构变化；六仓118份Markdown/1685本地链接零断链，authority软链接与OpenStock官方docs检查（25页/174内部链接）通过；索引覆盖和证据归Console `output/managed-edge-20261113/`。
-
-
-## Console AI 对齐 Sub2API 0.2.23
-
-Doc Impact Map：独立 Sub2API `0.2.23` 的 Kreepai MFE 只读构建、来源和 Console 原子切换事实归项目权威与[对齐发布回执](guides/console-20261119-sub2api-v023.json)；Console 保留其他四个 MFE 与 Host 的既有字节。manifest、entry/CSS 公网 HTTP、恢复点、容器身份与保留清理已复核；未进行生产业务写入或完整恢复启动演练。
+继续限定 Console：发布/回滚目标摘要、完整清理封存、可校验的 Console 恢复归档分别归[发布](guides/releases.md)与[保留](guides/operations-retention.md)；独立的本地双后端白名单归[开发验证](guides/setup.md)；菜单/会话、导航、字体、首页与监测减负归[Shell 合同](architecture/route-and-shell-contract.md)。本轮只更新本地源码和文档，未更新线上运行/备份/保留状态。

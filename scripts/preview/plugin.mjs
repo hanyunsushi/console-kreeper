@@ -15,14 +15,23 @@ if(existing && !existing.startsWith('console-')) {
 }
 </script><body><p>本地只读演示：正在进入合成数据页面，不连接生产服务。</p></body></html>`
 }
-export function previewPlugin(enabled) {
+export function previewPlugin(enabled, isolated = enabled) {
   return {
     name: 'console-local-readonly-preview', apply: 'serve',
     configureServer(server) {
-      if (!enabled) return
+      if (!isolated) return
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url, 'http://localhost')
-        if (url.pathname !== '/__preview__/start') return next()
+        if (url.pathname !== '/__preview__/start') {
+          if (/^\/(api|apps|setup|v1)(?:\/|$)/.test(url.pathname) &&
+              !/^\/api\/(kreeproxy|kreepai)\//.test(url.pathname) &&
+              !/^\/apps\/(kreeproxy|kreepai)\/microfrontend\//.test(url.pathname) &&
+              !/^\/(setup|v1)(?:\/|$)/.test(url.pathname)) {
+            res.writeHead(404, { 'Cache-Control': 'no-store' }).end()
+          } else next()
+          return
+        }
+        if (!enabled) { res.writeHead(404, { 'Cache-Control': 'no-store' }).end(); return }
         // 演示入口不接受非本机Host，避免DNS rebinding使演示会话出现在其他站点。
         if (!/^(?:127\.0\.0\.1|localhost):\d+$/.test(req.headers.host ?? '')) { res.writeHead(403).end(); return }
         if (req.method !== 'GET') { res.writeHead(405).end(); return }

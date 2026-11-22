@@ -1,6 +1,6 @@
 ---
 title: Setup and Verification
-updated: 2026-10-28
+updated: 2026-11-22
 ---
 
 # Setup
@@ -15,6 +15,8 @@ Host requires modern browser support for native CSS `@scope` and Node supporting
 pnpm install
 pnpm run typecheck
 pnpm test
+python3 -O tests/oci-retention.test.py
+python3 -O tests/oci-recovery.test.py
 pnpm run build
 pnpm run index:build
 ```
@@ -35,6 +37,8 @@ Open `http://127.0.0.1:4311/__preview__/start?project=kreepai` for four syntheti
 
 All fixture data is synthetic. Business mutations and login submissions return 405; the only allowed POST is the read-only account batch-statistics query. The bootstrap plugin requires `CONSOLE_READONLY_PREVIEW=1`, is serve-only, and is not shipped in the production client. Do not use it for production identity or data verification.
 
+The fixture server uses a separate allowlist: only the two snapshot asset roots and the loopback synthetic APIs (including AI aliases) are forwarded. Other app/API prefixes return 404 and do not inherit ordinary Vite backend origins.
+
 ## Real-backend development and deployment
 
 After building the independent MFE artifacts, start the real-backend preview against explicitly chosen loopback development servers:
@@ -45,7 +49,7 @@ CONSOLE_KREEPAI_API_ORIGIN=http://127.0.0.1:18082 \
 pnpm run preview:backends
 ```
 
-This starts Host 4321 and snapshot static servers 4322/4323. It does not start an API fixture, inject a demo identity, enable the bootstrap plugin or initialize a database. Origins are required and must be loopback HTTP(S) origins without credentials or paths. Both applications use their own real login; local writes affect whichever development backends the operator selected. Stop/restart to refresh the artifact snapshot. Ctrl+C stops this launcher, not independently managed backend processes.
+This starts Host 4321 and snapshot static servers 4322/4323. It does not start an API fixture, inject a demo identity or initialize a database; the demo start URL returns 404. Origins are required and must be loopback HTTP(S) origins without credentials or paths. The two-app allowlist retains the QingZhou OAuth callback handoff and AI aliases. Neither isolated mode inherits ordinary dev proxy origins or ambient client-side Vite overrides. Both applications use their own real login; local writes affect whichever development backends the operator selected. Stop/restart to refresh the artifact snapshot. Ctrl+C stops this launcher, not independently managed backend processes.
 
 The plain `pnpm run dev` command still uses `vite.config.ts` proxies and requires independently served artifacts/backends. Remote origins use `CONSOLE_KREEPROXY_REMOTE_ORIGIN` / `CONSOLE_KREEPAI_REMOTE_ORIGIN`. Do not assume a backend is running merely because the Host builds. For deployment, see [Immutable Console Releases](releases.md) and the [proxy contract](../architecture/route-and-shell-contract.md).
 

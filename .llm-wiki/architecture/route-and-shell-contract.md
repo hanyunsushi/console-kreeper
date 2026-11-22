@@ -1,6 +1,6 @@
 ---
 title: Route and Shell Contract
-updated: 2026-11-06
+updated: 2026-11-22
 ---
 
 # Routes and lifecycle
@@ -8,6 +8,10 @@ updated: 2026-11-06
 `src/apps/routes.ts` translates `/kreeproxy/admin/nodes` to `/admin/nodes` and `/kreepai/admin/accounts` to `/admin/accounts`, preserving query strings and fragments. Project entry paths remain `/kreeproxy/` (server monitor) and `/kreepai/home`. `src/router/index.ts` now gives `/` to the Host's `ConsoleHomeView.vue`; unknown Host paths return there. `src/main.ts` waits for the initial Host route before mounting.
 
 Project disclosure changes only expansion, not the URL; selecting a page navigates. One Shell remains mounted across child changes. `RemoteApplication.vue` is keyed by project and serializes mount/unmount through `remote-lifecycle.ts`; stale imports/mounts cannot dispose a newer child. Navigation arriving while a mount is pending resolves to the latest Host path. Errors keep navigation available and expose retry.
+
+Styles and the ESM entry are preloaded in parallel outside the shared queue; only import evaluation, mount/dispose, replayed navigation and logout use the original mutual exclusion. Font readiness remains a real paint gate, outside the queue and cancellable when leaving; after 12 seconds the unrevealed content uses the normal CSS font fallback. A superseded waiter cannot publish or end the next page's loader. A legacy shared operation that never returns shows a reload recovery instead of unsafely launching a second concurrent mount.
+
+Only the known Host project segment is normalized to lowercase; child path case, query and fragment are preserved. Replayed navigation uses a revision as well as the mount generation: only the current request can change the navigation error, and its next successful request clears that error without resetting the mount or Shell.
 
 The Shell normalizes AutoComplete's null update to an empty search string. Selecting a search result may clear the control; this must not make the search computation or retained topbar fail to render.
 
@@ -25,11 +29,15 @@ The optional `onPageLayout('page' | 'content')` callback lets each child report 
 
 `KreeperShell.contentLayout` changes only the main content container. `page` removes the Host's dashboard padding/max-width, establishes the `console-page` inline-size container and exposes `--console-page-height` as the viewport minus the retained 64px header. Header/sidebar rendering and the original page's internal spacing/type/colors remain intact. Child-only `runtime/page-layout.css` maps full-page minimum height and the original authentication breakpoint to the available content region; standalone CSS/builds are unaffected. `content` retains the original dashboard container. Mobile uses the existing menu/Drawer behavior for all routes.
 
+An unreported session is not anonymous and an unreported menu is not empty. Leave the last confirmed snapshot in place until a real publication supersedes it. If the current mount publishes its tree before session confirmation, hold the tree and project it when the actual session arrives. Checkout/logout of the old identity clears the protected tree; late authenticated presentation during logout is ignored until the child confirms its anonymous session. This is a presentation contract, not backend authorization.
+
 Session/navigation subscriptions stop on unmount. Unmount removes hooks, stores, request scopes and owned overlays without logging out or erasing persistent credentials. Sub2API's background auth/subscription tasks and pending route prefetch are stopped. These are same-origin trusted modules, not mutually untrusted applications.
 
 ## Console home, brand links and application version
 
 `ConsoleHomeView.vue` renders project links from `projects.ts` without mounting a child or reading its identity. `App.vue` has no selected project on `/`; it clears the previous header/actions/version when project ownership changes. The existing Kreeper logo and Shell brand links use `brandHome="/"`; the Shell routes an ordinary brand click through Host navigation and closes the mobile drawer when applicable.
+
+Production loads the exact generated home markup as a hashed static HTML asset in parallel with the lazy home view. This removes the SVG text from the executable JS chunk, not from the download; markup and existing Shift5 reveal are preserved. A failed fetch can be retried without refreshing another project. The anatomy renderer skips identical SVG writes and re-sorts only when depth order changes; SVG geometry, stable depth ties, timing and controls remain unchanged. Menu decoration is cached separately from the sidebar query, equivalent version events do not rewrite the stored snapshot, and the desktop scrollbar disconnects observers while hidden on narrow or coarse-pointer/no-hover viewports.
 
 The mount context accepts optional `onVersion(version: string)` and `onVersionStatus(status)`; the returned handle may expose `checkVersion()`. The Host stages these with the owning project's `ConsolePresentation`, rejects disposed generations, and clears them on project changes. Status is idle/checking/current/available/error with an optional latest string. AI reports its original public-settings version and uses `appStore.fetchVersion(true)`; QingZhou reports `/api/health` and uses its original authorized `/api/admin/update/check`. No Host update installer or cross-application API client is added. Older children may omit the extensions.
 

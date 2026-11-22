@@ -1,6 +1,6 @@
 ---
 title: Console发布、备份与保留合同
-updated: 2026-10-23
+updated: 2026-11-22
 ---
 
 # 入口与优先级
@@ -36,6 +36,12 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py console --apply
 # 精确清理工具
 
 共享执行器为[OCI保留校验工具](/Users/hinaw/console-kreeper/scripts/oci-retention.py)，服务器入口`/usr/local/lib/kreeper-oci-operations/retention.py`。清单必须显式列出删除路径/镜像、保留版本、有效恢复点和健康路由。先运行`sudo python3 /usr/local/lib/kreeper-oci-operations/retention.py /绝对路径/plan.json --seal`生成只读回执，复核后以同一清单加`--apply`；任何容器身份、挂载、服务PID或候选元数据漂移均拒绝。工具不扫描项目根决定删除对象，不删卷，不重启服务。历史材料不足时允许少于三个回滚。
+
+Console 新版执行器与 install/activate/rollback/Console 备份使用同一部署根的 `.console-deploy.lock` 原子目录锁。加锁后才读取计划并重查运行态、current/previous、候选和保留版资源；删除目标只能是显式列出的完整旧发布或兼容别名，不允许摘除发布内部文件。保留版中的静态引用使用清单文件哈希验证并保护所指别名及真实发布。旧 sealed 计划要重新审查和 seal；锁已存在时应停止，只有核实没有持有者且已核对指针/未完成操作，才人工处置异常遗留锁。仅靠新版单侧脚本不能约束旧执行器，更新时须统一工具链。
+
+新版清理封存同时记录整个计划（不含封印自身）的规范化 SHA-256，包含保护集、恢复点和明确的构建缓存动作。计划变更或旧版封印必须重新人工确认并封存，不能沿用旧批准；执行前仍重读运行态及候选签名，回执单独标记是否清理构建缓存。此门禁不代替人工审批。
+
+新版 Console 一致性备份必须包含运行 Nginx 实际挂载的配置、当前完整发布树，以及按版本化资源引用递归核验的依赖提供树。相对 `current` 和必要的兼容别名记录在 `console-layout.json`，不把符号链接直接打进 tar，也不额外保存未被引用的历史回滚版。文件清单及 tar 内容摘要通过后才产生完整 manifest；旧恢复点不自动补齐。完整归档核对不是启动恢复演练。
 
 # 发布和清理
 

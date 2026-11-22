@@ -1,6 +1,6 @@
 ---
 title: Console自身前端设计系统接入
-updated: 2026-11-06
+updated: 2026-11-22
 scope: Console Host源码、构建与生产接入
 ---
 
@@ -8,7 +8,7 @@ scope: Console Host源码、构建与生产接入
 
 `src/styles/kreeper.css`复用canonical的loading→fonts→tokens→base→buttons→components公开加载顺序。基础颜色、按钮反馈、提示/状态与占位图来自设计系统现行合同；四字族、版本辅助私有字体及Courier Prime角色保持，Host没有新增图表或迁移子应用数字字体。
 
-正文顶栏在上述原顺序后加载canonical的`topbar-liquid-glass.css`，由Shell自身ref挂载光学运行时，保留原始预设与MIT来源。材质、生命周期、范围和本地验收统一归[顶栏模块](../modules/topbar-hover.md#local-scope)；此接入已随`console-20261106-topbar-glass-a`部署，运行与恢复边界见[发布回执](topbar-glass-release-20261106.json)。
+正文顶栏现行默认是透明磨砂（22px 模糊、1.5 饱和度），不挂载光学层。此前的 Liquid Glass 接入随 `console-20261106-topbar-glass-a` 部署，运行与恢复边界见[历史回执](topbar-glass-release-20261106.json)；原资产仍保留。
 
 `src/utils/theme.ts`从同一Apple色表取Naive主题。`KreeperShell.vue`保留原动作协议、顶栏挂载目标、品牌版本槽、匿名/权限菜单、page/application正文适配。`SidebarSymbol.tsx`只渲染显式SF元数据；Host首页/项目首页用House配对，项目入口由`src/apps/projects.ts`的`projectSymbolRoles`统一登记，首页的`project.icon`和侧栏的`sidebarSymbolsForProject`共用：股票ChartLineUptrendXyaxisCircle、青舟LockShield、AI BrainHeadProfile、营销ChartLineTextClipboard，均有真实Fill配对。关闭时默认轮廓，hover/focus仅Apple蓝，展开才Fill；18px项目/16px普通菜单及footer尺寸保持。Authentik保留官方品牌，原应用发布的业务菜单图标继续使用真实资源。原SharedLayoutBg、项目连续悬浮分组、路由key与Motion参数保持；其他方向箭头沿原式。
 
@@ -45,6 +45,12 @@ standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给�
 该 Host-only 修正已发布为 `console-20261119-touch-landscape-a`，current 为该版本、previous 为 `console-20261119-low-frequency-d`；manifest 1,232 项，SHA-256 为 `ba57cb382d081bb4883307e8789a7e323f248e483960575578d89f5e8a20d52e`，1,186 个子应用文件逐字节保留。发布前恢复点为 `/home/ubuntu/oci-recovery/console/20261119T155505Z`；静态路由/资源、缺失资源 404、12 容器与服务身份及健康均通过。精确保留清理移除 `console-20261113-frosted-a`，未删除卷、镜像或业务数据。回执见[横屏触摸布局发布回执](console-20261119-touch-landscape-release.json)；物理 iOS/iPad、登录业务和完整恢复演练未纳入结论。
 
 随后发布 `console-20261120-touch-rotation-a` 修正横竖屏切换后的第二轮漂移：触摸设备非 Drawer 模式下顶栏与侧栏均固定，主区同步避让，footer inline-size 锁定，视口/方向变化合帧处理。current 为该版本、previous 为 `console-20261119-touch-landscape-a`；manifest SHA-256 为 `2fc8fc5f6e13c52ab9f785298f03485a14bcfa11704a663f8d7833f794f43986`，恢复点为 `/home/ubuntu/oci-recovery/console/20261120T064317Z`。精确保留清理移除 `console-20261119-sub2api-v023-a`，回执见[旋转稳定发布回执](console-20261120-touch-rotation-release.json)。
+
+## OpenStock 顶栏与 Web App 侧栏贴边（本地修正）
+
+OpenStock 的 Teleport 包装是子应用 CSS 的 scope 根，会绘制原业务底色。Host 只清除 `#console-application-topbar` 的 OpenStock 直接挂载容器的背景，不覆盖按钮：账户按钮保留独立站同款 16% 白色半透明底、边框及原交互反馈，资源/语言按钮常态透明，展开后的面板不变。独立站原生 `.workspace-actions` 本身无白底；原生顶栏在支持背景滤镜时为透明磨砂，不支持时才使用实色后备。
+
+侧栏菜单以分界线内缘到悬浮面的 16px 净距为目标，不为间距加宽外框。菜单内轨按外栏内容宽与导航可用宽之差计算实际滚动槽，右侧只补槽未占完的部分；无占位的覆盖式滚动条自然得到完整净距。原生槽超过 16px 时两侧按槽宽对称避让。普通浏览器与 Web App 的展开栏都是 264px，收起 72px、窄屏 Drawer 300px，768px 断点不变。常驻固定栏和 Drawer 的外框根据上下视口边缘撑开，内部不再以绝对 `svh` 高度定位 footer；其底距采用正常 12px 与系统安全区的较大值，仅在容不下原按钮时增加 footer 高度。
 
 # See Also
 

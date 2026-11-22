@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { childPathFromRoute, pageKeyFromRoute, hostPathFromChild } from '../src/apps/routes.ts'
-import { enqueueRemoteOperation } from '../src/apps/remote-lifecycle.ts'
+import { childPathFromRoute, pageKeyFromRoute, hostPathFromChild, canonicalProjectPath } from '../src/apps/routes.ts'
+import { enqueueRemoteOperation, waitForRemoteAssets } from '../src/apps/remote-lifecycle.ts'
+import { waitForFontLoads } from '../src/utils/content-fonts.ts'
 
 test('both namespaces retain nested paths, query strings, fragments and correct default pages', () => {
   for (const [project, child] of [['kreeproxy', '/admin/nodes'], ['kreepai', '/admin/accounts']]) {
@@ -24,4 +25,41 @@ test('rapid switches serialize teardown and remain usable after failed mounts', 
   await assert.rejects(two, /offline/)
   await three
   assert.deepEqual(events, ['mount A', 'dispose A', 'mount B', 'mount C'])
+})
+
+test('only the project segment is normalized, preserving the child URL', () => {
+  const suffix = '/Audit/Resource?next=a%2Fb#Details'
+  assert.equal(canonicalProjectPath('/OpenStock' + suffix), '/openstock' + suffix)
+  assert.equal(canonicalProjectPath('/openstock' + suffix), '/openstock' + suffix)
+  assert.equal(canonicalProjectPath('/OpenStockElsewhere' + suffix), '/OpenStockElsewhere' + suffix)
+})
+
+test('font readiness finishes normally, on navigation abort, or on the fallback timeout', async () => {
+  let finish
+  const fonts = new Promise(resolve => { finish = resolve })
+  let revealed = false
+  const reveal = waitForFontLoads(fonts).then(() => { revealed = true })
+  await Promise.resolve()
+  assert.equal(revealed, false)
+  finish()
+  await reveal
+  assert.equal(revealed, true)
+  const pending = new Promise(() => {})
+  const navigation = new AbortController()
+  const cancelled = waitForFontLoads(pending, navigation.signal)
+  navigation.abort()
+  await cancelled
+  await waitForFontLoads(pending, navigation.signal)
+  await waitForFontLoads(pending, undefined, 5)
+})
+
+test('abandoning or timing out on asset loading does not block another mount', async () => {
+  const abandoned = new AbortController()
+  const pending = new Promise(() => {})
+  const waiter = waitForRemoteAssets(pending, abandoned.signal)
+  const mount = enqueueRemoteOperation(() => 'next project')
+  abandoned.abort()
+  await assert.rejects(waiter, /已取消/)
+  assert.equal(await mount, 'next project')
+  await assert.rejects(waitForRemoteAssets(pending, new AbortController().signal, 5), /超时/)
 })

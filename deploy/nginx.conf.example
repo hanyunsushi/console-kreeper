@@ -6,11 +6,20 @@ upstream console_kreepai_backend { server 127.0.0.1:18080; }
 upstream console_marketing_backend { server 127.0.0.1:18087; }
 upstream console_authentik_backend { server 127.0.0.1:19000; }
 upstream console_openstock_backend { server 127.0.0.1:3010; }
-map $uri $console_access_loggable {
-    default 1;
-    ~/(auth|oauth2)/.*callback$ 0;
-    ~^/api/openstock/auth/callback/ 0;
+map $request_uri $console_original_path {
+    ~^([^?]*) $1;
 }
+map $console_original_path $console_auth_referrer_policy {
+    default "";
+    ~*^/(kreepai/)?(email-verify|reset-password|auth/dingtalk/email-completion)/?$ no-referrer;
+    ~*/(auth|oauth2)/.*callback(?:/|$) no-referrer;
+}
+map $console_auth_referrer_policy $console_access_loggable {
+    default 0;
+    "" 1;
+}
+# Log the original path without query or Referer, even for resource requests.
+log_format console_safe '$remote_addr [$time_local] "$request_method $console_original_path $server_protocol" $status $body_bytes_sent';
 map $http_x_forwarded_proto $console_client_scheme {
     default $scheme;
     https https;
@@ -22,7 +31,7 @@ server {
     root /srv/kreeper-console/current/host;
     absolute_redirect off;
     # Callback query strings can contain authorization codes/state.
-    access_log /var/log/nginx/access.log combined if=$console_access_loggable;
+    access_log /var/log/nginx/access.log console_safe if=$console_access_loggable;
 
     location ^~ /releases/ {
         root /srv/kreeper-console;
@@ -96,6 +105,7 @@ server {
     }
     location / {
         add_header Cache-Control "no-store" always;
+        add_header Referrer-Policy $console_auth_referrer_policy always;
         try_files $uri $uri/ /index.html;
     }
 }

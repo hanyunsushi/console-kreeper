@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onBeforeUnmount, h } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount, h, type ComputedRef } from 'vue'
 import { NConfigProvider, NMessageProvider, NDialogProvider, dateZhCN, zhCN } from 'naive-ui'
 import type { MenuOption } from 'naive-ui'
 import { useRoute, useRouter } from 'vue-router'
@@ -110,7 +110,8 @@ function menuOptions(key: ProjectKey): MenuOption[] {
   }))
   return decorate(sidebarMenuOptions(navigation.value[key] ?? [], homePath, sessions.value[key]?.authenticated ?? restoredNavigation[key]?.authenticated ?? false, key === 'openstock'))
 }
-const activeOptions = computed(() => project.value ? menuOptions(project.value.key) : [])
+const sidebarByProject = Object.fromEntries(projects.map(({ key }) => [key, computed(() => menuOptions(key))])) as Record<ProjectKey, ComputedRef<MenuOption[]>>
+const activeOptions = computed(() => project.value ? sidebarByProject[project.value.key].value : [])
 function expandedMenuKeys(items: MenuOption[]): string[] {
   return items.flatMap(item => [...(item.sidebarExpanded ? [String(item.key)] : []), ...expandedMenuKeys(item.children ?? [])])
 }
@@ -120,8 +121,8 @@ const shellProjects = computed(() => projects.map(item => ({
   caption: item.caption,
   icon: item.icon,
   ...sidebarSymbolsForProject(item.key),
-  options: menuOptions(item.key),
-  expandedKeys: expandedMenuKeys(menuOptions(item.key)),
+  options: sidebarByProject[item.key].value,
+  expandedKeys: expandedMenuKeys(sidebarByProject[item.key].value),
 })))
 
 const searchItems = computed(() => {
@@ -138,8 +139,9 @@ const adminQuickMenu: never[] = []
 
 function setSession(key: ProjectKey, value: ConsoleSession) {
   const previous = sessions.value[key]
+  const accountChanged = previous?.authenticated && value.authenticated && previous.username !== value.username
   if (previous?.authenticated !== value.authenticated || previous?.isAdmin !== value.isAdmin || previous?.username !== value.username) sessions.value[key] = value
-  if (!value.authenticated) {
+  if (accountChanged || (!value.authenticated && previous?.authenticated !== false)) {
     navigation.value[key] = publicNavigation(navigation.value[key] ?? [])
     saveNavigationSnapshot(sidebarStorage, key, { authenticated: false, items: navigation.value[key] ?? [] })
   }
@@ -153,13 +155,16 @@ function setNavigation(key: ProjectKey, items: ConsoleNavigationItem[]) {
 // 顶栏：配置、身份和页面动作准备完成后，以同一次更新提交整个项目外观。
 function setPresentation(key: ProjectKey, value: ConsolePresentation) {
   if (key !== project.value?.key) return
-  setSession(key, value.session)
+  if (value.session) setSession(key, value.session)
   remoteActions.value = value.actions
   contentLayout.value = value.layout
   remoteHeader.value = value.header ?? { mounted: false, title: '' }
-  const version = mergeProjectVersion(projectVersions.value[key], value.version, value.versionStatus)
-  projectVersions.value[key] = version
-  saveProjectVersion(sidebarStorage, key, version)
+  const previous = projectVersions.value[key]
+  const version = mergeProjectVersion(previous, value.version, value.versionStatus)
+  if (version !== previous) {
+    projectVersions.value[key] = version
+    saveProjectVersion(sidebarStorage, key, version)
+  }
   remoteVersion.value = version.version
   remoteVersionStatus.value = version.status
 }

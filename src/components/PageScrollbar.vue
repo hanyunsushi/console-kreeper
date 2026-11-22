@@ -10,6 +10,7 @@
       v-if="hasOverflow"
       class="page-scrollbar-thumb"
       type="button"
+      tabindex="-1"
       aria-label="页面滚动条"
       :style="{ height: `${thumbHeight}px`, transform: `translateY(${thumbTop}px)` }"
       @pointerdown.stop="onThumbPointerDown"
@@ -23,12 +24,13 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 const viewportHeight = ref(0)
 const documentHeight = ref(0)
 const scrollTop = ref(0)
-const dragging = ref(false)
+let dragPointer: number | undefined
 let frame = 0
 let dragStartY = 0
 let dragStartScrollTop = 0
 let resizeObserver: ResizeObserver | null = null
 let mutationObserver: MutationObserver | null = null
+let scrollbarViewport: MediaQueryList | undefined
 
 const hasOverflow = computed(() => documentHeight.value > viewportHeight.value + 1)
 const thumbHeight = computed(() => {
@@ -69,28 +71,39 @@ function onTrackPointerDown(event: PointerEvent) {
 
 function onThumbPointerDown(event: PointerEvent) {
   if (!hasOverflow.value || event.button !== 0) return
-  dragging.value = true
+  if (dragPointer !== undefined) return
+  dragPointer = event.pointerId
   dragStartY = event.clientY
   dragStartScrollTop = scrollTop.value
   document.body.classList.add('page-scrollbar-dragging')
   window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp, { once: true })
+  window.addEventListener('pointerup', onPointerEnd)
+  window.addEventListener('pointercancel', onPointerEnd)
+  window.addEventListener('blur', stopDrag)
 }
 
 function onPointerMove(event: PointerEvent) {
-  if (!dragging.value || !thumbTravel.value) return
+  if (event.pointerId !== dragPointer || !thumbTravel.value) return
   const maxScroll = Math.max(0, documentHeight.value - viewportHeight.value)
   const next = dragStartScrollTop + (event.clientY - dragStartY) / thumbTravel.value * maxScroll
   document.body.scrollTo({ top: Math.min(maxScroll, Math.max(0, next)), behavior: 'auto' })
 }
 
-function onPointerUp() {
-  dragging.value = false
-  document.body.classList.remove('page-scrollbar-dragging')
-  window.removeEventListener('pointermove', onPointerMove)
+function onPointerEnd(event: PointerEvent) {
+  if (event.pointerId === dragPointer) stopDrag()
 }
 
-onMounted(() => {
+function stopDrag() {
+  dragPointer = undefined
+  document.body.classList.remove('page-scrollbar-dragging')
+  window.removeEventListener('pointermove', onPointerMove)
+  window.removeEventListener('pointerup', onPointerEnd)
+  window.removeEventListener('pointercancel', onPointerEnd)
+  window.removeEventListener('blur', stopDrag)
+}
+
+function startObserving() {
+  if (resizeObserver) return
   sync()
   document.body.addEventListener('scroll', scheduleSync, { passive: true })
   window.addEventListener('resize', scheduleSync)
@@ -99,20 +112,37 @@ onMounted(() => {
   resizeObserver.observe(document.documentElement)
   resizeObserver.observe(document.body)
   mutationObserver = new MutationObserver(scheduleSync)
-  mutationObserver.observe(document.body, { childList: true, subtree: true })
-})
+  // Modal/teleport resize is covered by ResizeObserver; observe route subtree insertions only.
+  mutationObserver.observe(document.querySelector('.layout-content') ?? document.body, { childList: true, subtree: true })
+}
 
-onBeforeUnmount(() => {
+function stopObserving() {
   if (frame) window.cancelAnimationFrame(frame)
+  frame = 0
   document.body.removeEventListener('scroll', scheduleSync)
   window.removeEventListener('resize', scheduleSync)
   window.visualViewport?.removeEventListener('resize', scheduleSync)
-  window.removeEventListener('pointermove', onPointerMove)
   resizeObserver?.disconnect()
   mutationObserver?.disconnect()
   resizeObserver = null
   mutationObserver = null
-  document.body.classList.remove('page-scrollbar-dragging')
+  stopDrag()
+}
+
+function syncViewport() {
+  if (scrollbarViewport?.matches) stopObserving()
+  else startObserving()
+}
+
+onMounted(() => {
+  scrollbarViewport = window.matchMedia('(max-width: 768px), (pointer: coarse) and (hover: none)')
+  scrollbarViewport.addEventListener?.('change', syncViewport)
+  syncViewport()
+})
+
+onBeforeUnmount(() => {
+  scrollbarViewport?.removeEventListener?.('change', syncViewport)
+  stopObserving()
 })
 </script>
 

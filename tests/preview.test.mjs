@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import http from 'node:http'
+import { createServer, resolveConfig } from 'vite'
 import { apiHandler } from '../scripts/preview/server.mjs'
 import { previewPlugin, demoStartHtml, demoToken } from '../scripts/preview/plugin.mjs'
 import { previewConfiguration } from '../scripts/preview/config.mjs'
@@ -63,4 +64,53 @@ test('demo bootstrap is serve-only and explicit opt-in, with internal destinatio
   assert.ok(!demoStartHtml().includes('<iframe'))
   assert.match(demoStartHtml(), /existing && !existing.startsWith\('console-'\)/)
   assert.match(demoToken,/not-a-production-token/)
+})
+
+test('fixture mode resolves only the isolated proxy allowlist irrespective of ambient API origins', async t => {
+  const saved = { CONSOLE_READONLY_PREVIEW: process.env.CONSOLE_READONLY_PREVIEW, CONSOLE_OPENSTOCK_API_ORIGIN: process.env.CONSOLE_OPENSTOCK_API_ORIGIN, CONSOLE_KREEPAI_API_ORIGIN: process.env.CONSOLE_KREEPAI_API_ORIGIN }
+  t.after(() => { for (const [key, value] of Object.entries(saved)) if (value === undefined) delete process.env[key]; else process.env[key] = value })
+  process.env.CONSOLE_READONLY_PREVIEW = '1'
+  process.env.CONSOLE_OPENSTOCK_API_ORIGIN = 'http://127.0.0.1:5500'
+  process.env.CONSOLE_KREEPAI_API_ORIGIN = 'http://127.0.0.1:5500'
+  const { server: { proxy } } = await resolveConfig({}, 'serve')
+  assert.equal(Object.keys(proxy).length, 4)
+  assert.equal(proxy['^/api/(kreeproxy|kreepai)/'].target, 'http://127.0.0.1:4314')
+  assert.ok(Object.keys(proxy).every(pattern => !RegExp(pattern).test('/api/openstock/example')))
+
+  let middleware
+  previewPlugin(true).configureServer({ middlewares: { use: handler => { middleware = handler } } })
+  for (const url of ['/api/openstock/example', '/api/marketing/example', '/api/authentik/example', '/apps/openstock/microfrontend/demo.js']) {
+    let status, completed = false
+    middleware({ url, method: 'GET' }, { writeHead(code) { status = code; return this }, end() { completed = true } }, () => assert.fail('unexpected next()'))
+    assert.equal(status, 404)
+    assert.equal(completed, true)
+  }
+})
+
+test('two-backend mode passes only its known routes and retains the QingZhou callback without demo login', async t => {
+  const proxy = await serverFor(t, (req, res) => res.end('proxy:' + req.url))
+  const ai = await serverFor(t, (req, res) => res.end('ai:' + req.url))
+  const env = {
+    CONSOLE_READONLY_PREVIEW: '0', CONSOLE_BACKENDS_PREVIEW: '1', CONSOLE_KREEPROXY_API_ORIGIN: proxy,
+    CONSOLE_KREEPAI_API_ORIGIN: ai, CONSOLE_OPENSTOCK_API_ORIGIN: proxy,
+    VITE_OPENSTOCK_REMOTE_ENTRY: proxy + '/unexpected.js', VITE_CONSOLE_RELEASE_ID: 'unused',
+  }
+  const saved = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]))
+  t.after(() => { for (const [key, value] of Object.entries(saved)) if (value === undefined) delete process.env[key]; else process.env[key] = value })
+  Object.assign(process.env, env)
+  const vite = await createServer({ appType: 'custom', server: { middlewareMode: true, watch: null, ws: false } })
+  t.after(() => vite.close())
+  const base = await serverFor(t, vite.middlewares)
+  assert.equal(Object.keys(vite.config.server.proxy).length, 5)
+  assert.equal(vite.config.env.VITE_OPENSTOCK_REMOTE_ENTRY, undefined)
+  assert.equal(vite.config.env.VITE_CONSOLE_RELEASE_ID, undefined)
+  for (const path of ['/__preview__/start', '/api/openstock/example', '/apps/authentik/microfrontend/fixture.js', '/api/marketing/example']) {
+    assert.equal((await fetch(base + path)).status, 404, path)
+  }
+  assert.equal(await (await fetch(base + '/api/kreeproxy/api/nodes')).text(), 'proxy:/api/nodes')
+  assert.equal(await (await fetch(base + '/api/kreepai/api/v1/status')).text(), 'ai:/api/v1/status')
+  assert.equal(await (await fetch(base + '/v1/models')).text(), 'ai:/v1/models')
+  const callback = await fetch(base + '/api/auth/oauth2/callback?state=synthetic', { redirect: 'manual' })
+  assert.equal(callback.status, 307)
+  assert.equal(callback.headers.get('location'), '/api/kreeproxy/api/auth/oauth2/callback?state=synthetic')
 })

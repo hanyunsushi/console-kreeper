@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, writeFile, rm, symlink, stat, chmod } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { sealRelease, verifyRelease, installRelease, activateRelease, rollbackRelease, releaseStatus, validateReleaseId } from '../scripts/release/lib.mjs'
+import { sealRelease, verifyRelease, installRelease, activateRelease, rollbackRelease, releaseStatus, validateReleaseId, withDeploymentLock, sha256 } from '../scripts/release/lib.mjs'
 import { releaseHostPlugin } from '../scripts/release/host-plugin.mjs'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { fileURLToPath } from 'node:url'
 
 async function fixture(t, id) {
   const base = await mkdtemp(path.join(os.tmpdir(), 'console-release-test-'))
@@ -63,6 +66,64 @@ test('corrupt, incomplete or extra files block activation while the existing cur
   assert.equal((await releaseStatus(a.deploy)).current, 'a')
   await rm(path.join(b.bundle, 'host/assets/main.js')); await assert.rejects(verifyRelease(b.bundle), /file list mismatch/)
   await writeFile(path.join(a.bundle, 'host/extra.js'), 'extra'); await assert.rejects(verifyRelease(a.bundle), /file list mismatch/)
+})
+
+test('an entry missing before sealing and a broken Host asset graph both fail closed', async t => {
+  const { bundle } = await fixture(t, 'graph')
+  await rm(path.join(bundle, 'manifest.json'))
+  await rm(path.join(bundle, 'host/assets/main.js'))
+  await assert.rejects(sealRelease(bundle, 'graph'), /Host module entry/)
+  await writeFile(path.join(bundle, 'host/assets/main.js'), 'console.log("host")')
+  await rm(path.join(bundle, 'manifest.json'), { force: true })
+  await writeFile(path.join(bundle, 'host/console-assets.json'), JSON.stringify({
+    'index.html': { isEntry: true, file: 'assets/main.js', dynamicImports: ['lazy.ts'] },
+    'lazy.ts': { file: 'assets/lazy.js' },
+  }))
+  await assert.rejects(sealRelease(bundle, 'graph'), /Host asset graph file is missing: assets\/lazy\.js/)
+})
+
+test('install verifies pinned prior assets; activation fails closed after a stale expected current', async t => {
+  const a = await fixture(t, 'known'), b = await fixture(t, 'candidate')
+  await writeFile(path.join(b.bundle, 'host/assets/main.js'), 'export const asset = "/releases/known/host/console-mark.svg"')
+  await rm(path.join(b.bundle, 'manifest.json'))
+  await sealRelease(b.bundle, 'candidate')
+  await assert.rejects(installRelease(b.bundle, a.deploy), /Pinned prior release asset is missing/)
+  await installRelease(a.bundle, a.deploy)
+  await activateRelease(a.deploy, 'known', null)
+  await installRelease(b.bundle, a.deploy)
+  await assert.rejects(activateRelease(a.deploy, 'candidate', null), /current changed/)
+  assert.deepEqual(await releaseStatus(a.deploy), { current: 'known', previous: null })
+  await withDeploymentLock(a.deploy, async () => {
+    await assert.rejects(activateRelease(a.deploy, 'candidate', 'known'), /locked/)
+    await assert.rejects(rollbackRelease(a.deploy), /locked/)
+  })
+  assert.deepEqual(await activateRelease(a.deploy, 'candidate', 'known'), { current: 'candidate', previous: 'known' })
+})
+
+test('operator-approved manifest digest is checked before installation', async t => {
+  const { bundle, deploy } = await fixture(t, 'digest')
+  await assert.rejects(installRelease(bundle, deploy, { manifestSha256: '1'.repeat(64) }), /approved SHA-256/)
+  const manifestSha256 = sha256(await readFile(path.join(bundle, 'manifest.json')))
+  await installRelease(bundle, deploy, { manifestSha256 })
+  assert.deepEqual(await releaseStatus(deploy), { current: null, previous: null })
+})
+
+test('portable activation and rollback enforce the approved target digest before moving pointers', async t => {
+  const a = await fixture(t, 'previous-active'), b = await fixture(t, 'new-candidate')
+  await installRelease(a.bundle, a.deploy)
+  await activateRelease(a.deploy, 'previous-active', null)
+  await installRelease(b.bundle, a.deploy)
+  const cli = fileURLToPath(new URL('../scripts/release/deploy.mjs', import.meta.url))
+  const run = (...args) => promisify(execFile)(process.execPath, [cli, ...args])
+  const digest = async name => sha256(await readFile(path.join(a.deploy, 'releases', name, 'manifest.json')))
+  const old = await digest('previous-active'), next = await digest('new-candidate')
+  await assert.rejects(run('activate', a.deploy, 'new-candidate', '--manifest-sha256', old), /approved SHA-256/)
+  assert.deepEqual(await releaseStatus(a.deploy), { current: 'previous-active', previous: null })
+  await run('activate', a.deploy, 'new-candidate', '--expect-current', 'previous-active', '--manifest-sha256', next)
+  await assert.rejects(run('rollback', a.deploy, '--manifest-sha256', next), /approved SHA-256/)
+  assert.deepEqual(await releaseStatus(a.deploy), { current: 'new-candidate', previous: 'previous-active' })
+  await run('rollback', a.deploy, '--expect-current', 'new-candidate', '--manifest-sha256', old)
+  assert.deepEqual(await releaseStatus(a.deploy), { current: 'previous-active', previous: 'new-candidate' })
 })
 test('immutable ids, symlink boundaries and existing real current directories are protected', async t => {
   const a = await fixture(t, 'a')

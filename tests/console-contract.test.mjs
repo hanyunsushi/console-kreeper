@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import { projectRoutePattern } from '../src/apps/routes.ts'
 
 const root = path.resolve(import.meta.dirname, '..')
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8')
@@ -9,7 +11,10 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8')
 test('host keeps the two product namespaces', () => {
   const router = read('src/router/index.ts')
   const projects = read('src/apps/projects.ts')
-  assert.match(router, /kreeproxy\|kreepai/)
+  assert.match(router, /path: projectRoutePattern/)
+  const matcher = createRouter({ history: createMemoryHistory(), routes: [{ path: projectRoutePattern, name: 'micro-app' }] })
+  assert.equal(matcher.resolve('/kreeproxy/admin/nodes').params.project, 'kreeproxy')
+  assert.equal(matcher.resolve('/kreepai/admin/accounts').params.project, 'kreepai')
   assert.match(projects, /key: 'kreeproxy'/)
   assert.match(projects, /key: 'kreepai'/)
   assert.match(projects, /defaultPath: '\/kreeproxy\/'/)
@@ -62,11 +67,31 @@ test('touch landscape keeps the visible desktop rail and stable shell viewport c
   const scrollbar = read('src/components/PageScrollbar.vue')
   assert.match(shell, /touchLandscapeQuery='\(pointer: coarse\) and \(hover: none\) and \(orientation: landscape\)'/)
   assert.match(shell, /app-shell\.touch-desktop \.app-sider \{ position: fixed/)
-  assert.match(shell, /app-shell\.touch-desktop \.app-main \{ margin-inline-start: 16\.5rem/)
+  assert.match(shell, /app-shell\.touch-desktop \.app-main \{ margin-inline-start: var\(--touch-rail-width\)/)
   assert.match(shell, /--app-viewport-block-size/)
   assert.match(shell, /height: var\(--app-viewport-block-size\)/)
   assert.match(base, /@media \(display-mode: standalone\)/)
   assert.match(base, /safe-area-inset-right/)
   assert.match(base, /@media \(max-width: 768px\), \(pointer: coarse\) and \(hover: none\)/)
   assert.match(scrollbar, /@media \(max-width: 768px\), \(pointer: coarse\) and \(hover: none\)/)
+})
+
+test('touch sidebar reserves a real right gutter and the fixed footer follows the viewport', () => {
+  const shell = read('src/components/KreeperShell.vue')
+  assert.match(shell, /--touch-rail-width: 16\.5rem/)
+  assert.match(shell, /--sidebar-inline-inset: 16px/)
+  assert.match(shell, /--sidebar-native-gutter: max\(0px, calc\(100cqi - 100%\)\)/)
+  assert.match(shell, /padding-inline-start: max\(var\(--sidebar-inline-inset\), var\(--sidebar-native-gutter\)\)/)
+  assert.match(shell, /padding-inline-end: max\(0px, calc\(var\(--sidebar-inline-inset\) - var\(--sidebar-native-gutter\)\)\)/)
+  assert.match(shell, /\.app-sider\.is-collapsed \.sidebar-menu-track \{ padding-inline: 0/)
+  assert.match(shell, /touch-desktop \.app-sider \{ position: fixed; inset-block: 0;[^}]*height: auto/)
+  assert.match(shell, /mobile-sidebar-drawer-root\) \{[^}]*height: auto !important;[^}]*top: 0 !important;[^}]*bottom: 0 !important/)
+  assert.match(shell, /--footer-clearance: max\(12px, var\(--shell-safe-bottom\)\)/)
+  assert.doesNotMatch(shell, /64px \+ var\(--shell-safe-bottom\)/)
+})
+
+test('only the OpenStock portal root opts out of its separate topbar surface', () => {
+  const shell = read('src/components/KreeperShell.vue')
+  assert.match(shell, /#console-application-topbar > :deep\(\.openstock-topbar-actions\)\s*\{\s*background: transparent/)
+  assert.doesNotMatch(shell, /:deep\(\.openstock-topbar-actions\s+[^)]/)
 })

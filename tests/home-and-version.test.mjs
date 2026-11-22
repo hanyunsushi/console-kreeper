@@ -31,6 +31,14 @@ test('confirmed updates survive remount/retry per project and clear only on curr
   assert.doesNotThrow(() => saveProjectVersion({ setItem: () => { throw Error('unavailable') } }, 'kreepai', ai))
 })
 
+test('equivalent version publications reuse the snapshot; real changes remain visible', () => {
+  const snapshot = mergeProjectVersion(undefined, '0.2.16', { state: 'checking', latest: '0.2.17' })
+  assert.strictEqual(mergeProjectVersion(snapshot, ' 0.2.16 ', { state: 'checking', latest: '0.2.17' }), snapshot)
+  assert.strictEqual(mergeProjectVersion(snapshot), snapshot)
+  assert.notStrictEqual(mergeProjectVersion(snapshot, undefined, { state: 'checking', latest: '0.2.18' }), snapshot)
+  assert.notStrictEqual(mergeProjectVersion(snapshot, undefined, { state: 'available', latest: '0.2.17' }), snapshot)
+})
+
 test('the active project only displays its published version, never a host release or another project', () => {
   assert.deepEqual(brandVersion('Kreepai', ' v0.2.16-custom ', 'console-release'), { label: 'Kreepai', version: 'v0.2.16-custom' })
   assert.deepEqual(brandVersion('Kreeproxy', undefined, 'console-release'), { label: 'Kreeproxy', version: undefined })

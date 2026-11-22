@@ -22,11 +22,13 @@ export function mergeProjectVersion(previous: ProjectVersionSnapshot | undefined
   const reported = publishedVersion(version)
   const changed = !!reported && !!previous?.version && reported !== previous.version
   const base = changed ? undefined : previous
-  return {
+  const next = {
     version: reported ?? previous?.version,
     status: status ?? base?.status,
     available: status?.state === 'current' ? false : status?.state === 'available' || base?.available === true,
   }
+  return previous && previous.version === next.version && previous.available === next.available &&
+    previous.status?.state === next.status?.state && previous.status?.latest === next.status?.latest ? previous : next
 }
 
 export function restoreProjectVersion(storage: Storage | undefined, project: ProjectKey): ProjectVersionSnapshot | undefined {

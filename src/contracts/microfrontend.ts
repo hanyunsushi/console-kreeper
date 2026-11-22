@@ -35,7 +35,8 @@ export interface ConsoleVersionStatus { state: 'idle' | 'checking' | 'current' |
 
 export interface ConsolePresentation {
   actions: TopbarAction[]
-  session: ConsoleSession
+  /** Missing means the current mount has not confirmed its identity. */
+  session?: ConsoleSession
   layout: 'page' | 'content'
   header?: { mounted: boolean; title: string; ready?: boolean }
   /** Actual application version published by this mount; omitted by older children. */

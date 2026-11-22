@@ -12,7 +12,8 @@ let active=keys.includes(params.get('app'))?params.get('app'):keys[0];
 let running=!still.matches&&params.get('run')!=='0',touring=!still.matches&&params.get('tour')!=='0',visible=true,frame=0,last=0,tourClock=0;
 let phase=Math.max(0,Math.min(1,params.has('phase')?(Number(params.get('phase'))||0):(still.matches?.55:.35))),direction=1,flowClock=phase;
 const stage=$('.iso-stage'),root=$('[data-machine]'),nodes=new Map($$('[data-id]').map(n=>[Number(n.dataset.id),n]));
-const live=new Map($$('[data-live]').map(n=>[n.dataset.live,n])),pulses=$$('[data-wire]');let hovered=null;
+const live=new Map($$('[data-live]').map(n=>[n.dataset.live,n]));
+const pulses=$$('[data-wire]').map(n=>[n,Number(n.dataset.wire.at(-1))*4]);let hovered=null;
 const set=(node,name,value)=>{if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
 const needle=({name,x,y,r,z,angle})=>set(live.get(name),'d',lineOnTop([x,y],[x+Math.cos(angle)*r,y+Math.sin(angle)*r],z,geometry.P));
 // 组件绘制动画：静态部件只初始化一次；伸缩部件保留同一组SVG节点和原几何精度。
@@ -23,6 +24,8 @@ items.filter(item=>!moving.includes(item)).forEach(item=>item.node.setAttribute(
 const nodeGroups=Array.from({length:3},(_,i)=>$$(`[data-part="proxy.node-led${i}"], [data-part^="proxy.node-cable${i}:"]`));
 const channelGroups=Array.from({length:3},(_,i)=>$$(`[data-part="gpu.upstream-io${i}"]`));
 const wheelA=iso([-221,122,29],geometry.P);let needsSort=true,lastNode=-1,lastChannel=-1,lastPie='';
+const compareDepth=(a,b)=>a.sort-b.sort||a.index-b.index;
+let depthOrder=null,lastNeedleSelection=-1;
 // 路由切换组件：单一跟随面按按钮实测，悬浮/键盘聚焦不改变真实选中。
 function followTab(button){
  if(!button)return;
@@ -74,22 +77,24 @@ function place(){
  });
  // 组件绘制动画：保留原深度排序和同深度顺序，只移动实际换位的节点。
  if(needsSort){
-  const current=items.slice().sort((a,b)=>a.sort-b.sort||a.index-b.index);let cursor=root.firstElementChild;
-  current.forEach(item=>{if(item.node===cursor)cursor=cursor.nextElementSibling;else root.insertBefore(item.node,cursor);});
+  if(!depthOrder||depthOrder.some((item,index)=>index>0&&compareDepth(depthOrder[index-1],item)>0)){
+   depthOrder=(depthOrder??items.slice()).sort(compareDepth);let cursor=root.firstElementChild;
+   depthOrder.forEach(item=>{if(item.node===cursor)cursor=cursor.nextElementSibling;else root.insertBefore(item.node,cursor);});
+  }
   needsSort=false;
  }
- pulses.forEach(n=>n.setAttribute('stroke-dashoffset',String(-demoState.wireOffset+Number(n.dataset.wire.at(-1))*4)));
+ pulses.forEach(([n,offset])=>set(n,'stroke-dashoffset',String(-demoState.wireOffset+offset)));
  const wheelB=iso([-221,122+Math.cos(demoState.printerAngle)*6.6,29+Math.sin(demoState.printerAngle)*6.6],geometry.P);
- live.get('printer-wheel').setAttribute('d',`M${wheelA.join(' ')}L${wheelB.join(' ')}`);
+ set(live.get('printer-wheel'),'d',`M${wheelA.join(' ')}L${wheelB.join(' ')}`);
  const count=demoState.completed+' / 5';if(live.get('ai-count').textContent!==count)live.get('ai-count').textContent=count;
- for(let i=0;i<2;i++)live.get('gpu-fan'+i).setAttribute('d',fanPath([140,194][i],-36,18,demoState.fanAngle*(i?-.9:1),40.1,geometry.P));
+ for(let i=0;i<2;i++)set(live.get('gpu-fan'+i),'d',fanPath([140,194][i],-36,18,demoState.fanAngle*(i?-.9:1),40.1,geometry.P));
  const pie=demoState.pieSweeps.join(',');if(pie!==lastPie){piePaths(demoState.pieSweeps).forEach((points,i)=>{const n=live.get('marketing-pie'+i);set(n,'d',points.length?onTop(points.map(([x,y])=>[210+x*15.3,136+y*15.3]),35.1,geometry.P)+'Z':'');n.style.opacity=demoState.pieAlpha[i].toFixed(5);});lastPie=pie;}
  if(demoState.node!==lastNode){nodeGroups.forEach((group,i)=>group.forEach(n=>n.toggleAttribute('data-working',demoState.node===i)));lastNode=demoState.node;}
  if(demoState.channel!==lastChannel){channelGroups.forEach((group,i)=>group.forEach(n=>n.toggleAttribute('data-working',demoState.channel===i)));lastChannel=demoState.channel;}
 
  const selected=keys.indexOf(active);
- needle({name:'host',x:-2,y:20,r:16,z:33.1,angle:Math.PI*(-.8+selected*.4)});
- stage.dataset.phase=phase.toFixed(4);stage.dataset.flow=flowClock.toFixed(4);stage.dataset.running=String(running);stage.dataset.active=active;stage.dataset.touring=String(touring);
+ if(selected!==lastNeedleSelection){needle({name:'host',x:-2,y:20,r:16,z:33.1,angle:Math.PI*(-.8+selected*.4)});lastNeedleSelection=selected;}
+ set(stage,'data-phase',phase.toFixed(4));set(stage,'data-flow',flowClock.toFixed(4));set(stage,'data-running',String(running));set(stage,'data-active',active);set(stage,'data-touring',String(touring));
 }
 function tick(now){if(disposed)return;frame=0;const elapsed=last?(now-last)/1000:1/60,dt=Math.min(elapsed,1/30);last=now;
  if(running&&!still.matches){flowClock+=dt/16;phase+=direction*dt/16;if(phase>=1){phase=1;direction=-1;}if(phase<=0){phase=0;direction=1;}}

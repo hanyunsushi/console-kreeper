@@ -32,7 +32,7 @@ try {
   services.push(await listen(staticHandler(proxySnapshot), config.port + 1))
   services.push(await listen(staticHandler(aiSnapshot), config.port + 2))
   if (config.fixture) services.push(await listen(apiHandler, 4314))
-  Object.assign(process.env, { CONSOLE_READONLY_PREVIEW: config.fixture ? '1' : '0', CONSOLE_KREEPROXY_API_ORIGIN: config.proxyAPI, CONSOLE_KREEPAI_API_ORIGIN: config.aiAPI, CONSOLE_KREEPROXY_REMOTE_ORIGIN: `http://127.0.0.1:${config.port + 1}`, CONSOLE_KREEPAI_REMOTE_ORIGIN: `http://127.0.0.1:${config.port + 2}` })
+  Object.assign(process.env, { CONSOLE_READONLY_PREVIEW: config.fixture ? '1' : '0', CONSOLE_BACKENDS_PREVIEW: config.fixture ? '0' : '1', CONSOLE_KREEPROXY_API_ORIGIN: config.proxyAPI, CONSOLE_KREEPAI_API_ORIGIN: config.aiAPI, CONSOLE_KREEPROXY_REMOTE_ORIGIN: `http://127.0.0.1:${config.port + 1}`, CONSOLE_KREEPAI_REMOTE_ORIGIN: `http://127.0.0.1:${config.port + 2}` })
   vite = await createServer({ server: { port: config.port, strictPort: true, host: '127.0.0.1' } })
   await vite.listen()
   console.log(config.fixture

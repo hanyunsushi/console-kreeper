@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-11-19
+updated: 2026-11-22
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -72,6 +72,8 @@ Use a new id for each attempt; existing ids, artifacts and logs are not overwrit
 
 `manifest.json` records each repository HEAD, whole-repository dirty state and a SHA-256 fingerprint of relevant frontend/build sources, plus size and SHA-256 for every artifact. Source fingerprints are checked before/after compilation. A dirty build is identified as dirty; its Git HEAD alone cannot reproduce the uncommitted source. The fingerprint identifies the working source snapshot but does not archive that source or replace dependency/toolchain retention.
 
+For Host builds use clean committed sources and a frozen lockfile. The build CLI also rechecks HEAD and records Host Node/pnpm versions and asset base. Pinned Host Vite builds ignore local env files and do not embed other ambient `VITE_*` variables. Record the approved archive and manifest digests separately from the uploaded files. Updated portable tools enforce `--manifest-sha256 <approved hex digest>` on `verify`, `install`, `activate`, and `rollback`. Pass the digest of the target release (the previous release for rollback); activation and rollback check it under the deployment lock before moving either pointer. Use a separately trusted digest, not one supplied only by the candidate. When extracting an archive use the already trusted operator-side tools, or verify the independently approved archive before executing the tools inside it.
+
 The archive includes `<id>/`, portable `tools/deploy.mjs`/`tools/lib.mjs`, and a separate `.tar.gz.sha256`. macOS AppleDouble metadata is excluded. These tools use only Node's standard library and run without repository dependencies; the build/test workflow requires the newer Node version described in [Setup](setup.md). Verify the archive checksum before extraction, then verify its internal manifest.
 
 ## Layout and activation
@@ -98,11 +100,14 @@ tar -xzf console-20261018-k.tar.gz
 node tools/deploy.mjs verify console-20261018-k
 node tools/deploy.mjs install console-20261018-k /srv/kreeper-console
 node tools/deploy.mjs status /srv/kreeper-console
-node tools/deploy.mjs activate /srv/kreeper-console console-20261018-k
+# VERIFIED_CURRENT is the release ID from the verified deployment baseline.
+node tools/deploy.mjs activate /srv/kreeper-console console-20261018-k --expect-current "$VERIFIED_CURRENT"
 curl -f http://127.0.0.1:18086/__console__/version.json
 ```
 
 `install` only imports and verifies files. `activate` verifies again, saves the current id in `previous`, then atomically renames the `current` symlink. Run one deployment command at a time. The operator needs write access to the deployment root, and the serving process needs traverse/read access; installed artifact directories/files are normalized to 755/644. Existing real `current` directories, unexpected file types, symlinks inside bundles, extra/missing files, credential/database paths and checksum mismatches are rejected. Already installed identical releases are accepted; a different bundle cannot reuse an id.
+
+New Host builds include the Vite asset graph. Sealing and verification check the version-pinned HTML script/CSS/preload and graph entries, including lazy chunks; older releases without the graph retain HTML and literal URL checking. Install/activate also check that literal absolute prior-release dependencies are present under the installed store and match the provider manifest. Offline verify without the store does not confirm those prior dependencies. Install, activate and rollback hold the [deployment lock](operations-retention.md#精确清理工具); use the expected-current guard for targeted releases (`--expect-current=-` for first activation). Confirm actual HTTP startup on a disposable candidate before touching current.
 
 Rollback uses the same verified activation path:
 
@@ -137,6 +142,8 @@ An extracted staging `<release-id>/` is redundant after its complete regular-fil
 For a server without Node, run the portable tool in a short-lived Node container, mounting only operator staging and the deployment root; it does not need database, Docker-socket or backend mounts. Keep deployment commands serialized and retain the exact runtime/image selection in the deployment record.
 
 TLS terminates at a trusted ingress/Tunnel. Only that ingress may reach the loopback origin and supply `X-Forwarded-Proto`; the template forwards the actual external scheme so the backend can issue Secure cookies. Do not publish this origin on all interfaces or trust arbitrary public forwarding headers. QingZhou cookie paths and original callback redirects follow the [route contract](../architecture/route-and-shell-contract.md). Local forwarded-header tests do not prove real public TLS, external IdP registration or production login.
+
+The template uses a query-/Referer-free access log, classifies callback paths from the original request before SPA fallback and sends `Referrer-Policy: no-referrer` for sensitive pages. The checked-in template is not the live origin or the edge logging configuration. Separately authorize and verify any actual reload, edge/error-log settings and handling of historical logs; never include OAuth material in an acceptance request or receipt.
 
 `console.kreeper.cc` needs its own hostname/DNS/Tunnel route to this origin. The existing `proxy.kreeper.cc` and `ai.kreeper.cc` services can keep their original endpoints and backend processes; no new backend domain or data migration is required. The actual production target, DNS state, release acceptance and authorization belong to [Project Authority](../../agent.md).
 

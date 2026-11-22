@@ -19,15 +19,17 @@
       <div v-if="brandVersion !== undefined" class="sidebar-brand-version"><slot name="brand-version"><span aria-label="项目版本">{{ brandVersion || '—' }}</span></slot></div>
       </div>
       <nav id="desktop-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
-        <!-- 填写框 -->
-        <div class="sidebar-filter">
-          <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
-          <kbd v-if="!sidebarQuery" aria-hidden="true">/</kbd>
+        <div class="sidebar-menu-track">
+          <!-- 填写框 -->
+          <div class="sidebar-filter">
+            <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
+            <kbd v-if="!sidebarQuery" aria-hidden="true">/</kbd>
         </div>
         <!-- 侧边栏 / 菜单归类级别：收起保留项目披露和原导航入口图标，清空更深子菜单。 -->
         <!-- 提示信息：筛选空状态占据菜单结果区，与有结果的位置一致。 -->
         <div v-if="sidebarQuery.trim() && !menuOptions.length" class="sidebar-search-empty" role="status">无结果</div>
         <KreeperSidebarMenu v-show="!(sidebarQuery.trim() && !menuOptions.length)" :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" @project-select="selectProject" :collapsed="sidebarCollapsed" :footer-label-target="sidebarFooterLabelTarget" :expanded-keys="sidebarExpandedKeys" @update:expanded-keys="updateSidebarExpandedKeys" @update:value="handleMenuSelect" />
+        </div>
       </nav>
       <!-- 侧边栏折叠按钮：桌面切换完整导航与图标轨道，移动端继续使用抽屉；桌面与移动 Drawer 共用同一 footer 样式。 -->
       <div class="sidebar-footer">
@@ -69,14 +71,16 @@
       <div v-if="brandVersion !== undefined" class="sidebar-brand-version"><slot name="brand-version"><span aria-label="项目版本">{{ brandVersion || '—' }}</span></slot></div>
       </div>
           <nav id="mobile-sidebar-nav" class="sidebar-menu" :class="{ 'has-project-routes': hasProjectRoutes }" :aria-label="hasProjectRoutes ? (currentProject ? currentProject.label + '项目导航' : '项目导航') : undefined">
-            <!-- 填写框 -->
-            <div class="sidebar-filter">
-              <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
-              <kbd v-if="!sidebarQuery" aria-hidden="true">/</kbd>
+            <div class="sidebar-menu-track">
+              <!-- 填写框 -->
+              <div class="sidebar-filter">
+                <input v-model="sidebarQuery" type="search" placeholder="筛选导航" aria-label="筛选导航" autocomplete="off" @keydown.esc="sidebarQuery = ''" />
+                <kbd v-if="!sidebarQuery" aria-hidden="true">/</kbd>
             </div>
             <!-- 提示信息：手机筛选空状态同样替换菜单结果区。 -->
             <div v-if="sidebarQuery.trim() && !menuOptions.length" class="sidebar-search-empty" role="status">无结果</div>
             <KreeperSidebarMenu v-else :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" @project-select="selectProject" :default-expanded-keys="defaultExpandedKeys" @update:value="goAndClose" />
+            </div>
           </nav>
           <!-- 侧边栏折叠按钮：移动端沿用同一 footer 几何，收起即关闭 Drawer。 -->
           <div class="sidebar-footer">
@@ -249,7 +253,7 @@ function decorateOptions(options:MenuOption[], owner?:string):MenuOption[]{
  })
 }
 // 多项目路由导航：每个最高层包含自己的分组；key按项目隔离，叶子仍发送原路由key。
-const menuOptions=computed(()=>{
+const decoratedMenuOptions=computed(()=>{
  const options=hasProjectRoutes.value?props.projects.map(project=>({
   key:projectItemKey(project.key),label:project.label,sidebarLabel:project.label,sidebarProject:true,
   sidebarProjectKey:project.key,sidebarProjectOwner:project.key,sidebarCaption:project.caption,sidebarProjectLoading:project.loading,icon:project.icon,sidebarSymbol:project.sidebarSymbol,sidebarSelectedSymbol:project.sidebarSelectedSymbol,
@@ -257,8 +261,9 @@ const menuOptions=computed(()=>{
  })):decorateOptions(props.options)
  // 侧边栏：宿主入口按传入顺序位于项目树前，沿用普通叶子筛选与交互。
  const homeOptions=props.homeOption?(Array.isArray(props.homeOption)?props.homeOption:[props.homeOption]):[]
- return filterMenuOptions([...homeOptions,...options],sidebarQuery.value.trim().toLowerCase())
+ return [...homeOptions,...options]
 })
+const menuOptions=computed(()=>filterMenuOptions(decoratedMenuOptions.value,sidebarQuery.value.trim().toLowerCase()))
 const searchOptions=computed(()=>{
  const query=searchQuery.value.trim().toLowerCase()
  return query?props.searchItems.filter(item=>item.label.toLowerCase().includes(query)||item.value.toLowerCase().includes(query)).slice(0,8):[]
@@ -377,9 +382,10 @@ onUnmounted(()=>{
   --sidebar-brand: oklch(68.7% .208 38.8);
   --sidebar-ring: oklch(14.5% 0 0 / .35);
   --sidebar-content-gap: 20px;
+  --sidebar-inline-inset: 16px;
   background: var(--sidebar-bg);
   color: var(--sidebar-fg);
-  display: flex; flex-direction: column; contain: inline-size;
+  display: flex; flex-direction: column; container-type: inline-size;
 }
 .app-sider {
   /* QingZhou desktop rail: 16.5rem; the mobile drawer remains 300px. */
@@ -390,12 +396,13 @@ onUnmounted(()=>{
   transition: width .22s ease, min-width .22s ease, max-width .22s ease, flex-basis .22s ease;
 }
 .app-sider.is-collapsed { width: 72px; min-width: 72px; max-width: 72px; flex-basis: 72px; }
-/* 侧边栏：触摸设备在非Drawer模式保留桌面侧栏，但用固定视口坐标避免旋转后iOS sticky边界漂移。 */
-.app-shell.touch-desktop .app-sider { position: fixed; inset-block-start: 0; inset-inline-start: var(--shell-safe-left); z-index: 120; inline-size: 16.5rem; width: 16.5rem; min-inline-size: 16.5rem; max-inline-size: 16.5rem; }
+/* 侧边栏：固定栏两端贴视口，不再拿可能延后更新的 svh 定位页脚；不为滚动槽改变栏宽。 */
+.app-shell.touch-desktop { --touch-rail-width: 16.5rem; }
+.app-shell.touch-desktop .app-sider { position: fixed; inset-block: 0; inset-inline-start: var(--shell-safe-left); height: auto; z-index: 120; inline-size: var(--touch-rail-width); min-inline-size: var(--touch-rail-width); max-inline-size: var(--touch-rail-width); }
 .app-shell.touch-desktop .app-sider.is-collapsed { inline-size: 72px; width: 72px; min-inline-size: 72px; max-inline-size: 72px; }
-.app-shell.touch-desktop .app-main { margin-inline-start: 16.5rem; padding-block-start: var(--app-header-total-height); transition: margin-inline-start .22s ease; }
+.app-shell.touch-desktop .app-main { margin-inline-start: var(--touch-rail-width); padding-block-start: var(--app-header-total-height); transition: margin-inline-start .22s ease; }
 .app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main { margin-inline-start: 72px; }
-.app-shell.touch-desktop .layout-header { position: fixed; inset-block-start: 0; inset-inline-start: calc(var(--shell-safe-left) + 16.5rem); inset-inline-end: var(--shell-safe-right); width: auto; }
+.app-shell.touch-desktop .layout-header { position: fixed; inset-block-start: 0; inset-inline-start: calc(var(--shell-safe-left) + var(--touch-rail-width)); inset-inline-end: var(--shell-safe-right); width: auto; }
 .app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main .layout-header { inset-inline-start: calc(var(--shell-safe-left) + 72px); }
 .app-shell.touch-desktop .sidebar-footer { inline-size: 100%; max-inline-size: 100%; }
 .mobile-sidebar {
@@ -455,15 +462,24 @@ onUnmounted(()=>{
 }
 .sidebar-menu {
   overflow-anchor: none;
-  /* stable scrollbar-gutter 已占用右侧轨道，因此只保留左侧 16px 内容内轨。 */
-  box-sizing: border-box; flex: 1 1 auto; min-height: 0; width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; contain: inline-size; padding: 0 0 var(--sidebar-content-gap) 16px;
+  box-sizing: border-box; flex: 1 1 auto; min-height: 0; width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable; contain: inline-size; padding-block-end: var(--sidebar-content-gap);
   scrollbar-width: auto; scrollbar-color: auto;
 }
-/* 侧边栏：手机仅菜单原生滚动，隐藏滚动条与槽位；左右16px内轨对称。 */
-.mobile-sidebar .sidebar-menu { flex: 1 1 auto; padding-inline: 16px; scrollbar-gutter: auto; scrollbar-width: none; }
+/* 侧边栏：按实际分界线量净距。外栏内容宽(100cqi)减去导航可用宽(100%)就是原生槽宽。 */
+.sidebar-menu-track { padding-inline: var(--sidebar-inline-inset); }
+@supports (width: 1cqi) {
+  .sidebar-menu-track {
+    --sidebar-native-gutter: max(0px, calc(100cqi - 100%));
+    padding-inline-start: max(var(--sidebar-inline-inset), var(--sidebar-native-gutter));
+    padding-inline-end: max(0px, calc(var(--sidebar-inline-inset) - var(--sidebar-native-gutter)));
+  }
+}
+/* 侧边栏：Drawer 只滚菜单，不显示原生滚动条。 */
+.mobile-sidebar .sidebar-menu { scrollbar-gutter: auto; scrollbar-width: none; }
 .mobile-sidebar .sidebar-menu::-webkit-scrollbar { display: none; }
 /* 侧边栏：折叠轨道对称预留原生滚动槽，40px菜单面与品牌/底部按钮共用中心线。 */
 .app-sider.is-collapsed .sidebar-menu { padding: 8px 0 var(--sidebar-content-gap); scrollbar-gutter: stable both-edges; }
+.app-sider.is-collapsed .sidebar-menu-track { padding-inline: 0; }
 .app-sider.is-collapsed :deep(.n-menu) { width: 40px !important; max-width: 100% !important; margin-inline: auto; }
 .app-sider.is-collapsed .sidebar-filter { display: none; }
 .sidebar-menu::-webkit-scrollbar { width: auto; height: auto; }
@@ -525,6 +541,10 @@ onUnmounted(()=>{
 .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
 /* 顶栏：空挂载点不占间距；真实控件只占自己的内容宽度。 */
 .console-application-topbar { display: contents; }
+/* 顶栏：只去掉 OpenStock 嵌入挂载根的整块白底；保留原生按钮和菜单反馈。 */
+#console-application-topbar > :deep(.openstock-topbar-actions) {
+  background: transparent;
+}
 /* 顶栏 / 加载反馈：隐藏整组内容而非移除占位，避免逐个按钮挤动搜索与标题。 */
 .header-right[aria-busy="true"] { visibility: hidden; pointer-events: none; }
 .account-button { color: var(--text-2) !important; }
@@ -640,8 +660,18 @@ onUnmounted(()=>{
 .app-sider.is-collapsed :deep(.n-submenu-children) { display: none !important; }
 :deep(.n-submenu[aria-expanded="false"] > .n-menu-item > .n-menu-item-content .n-menu-item-content__arrow) { transform: rotate(-90deg) !important; }
 :deep(.n-submenu[aria-expanded="true"] > .n-menu-item > .n-menu-item-content .n-menu-item-content__arrow) { transform: rotate(0deg) !important; }
-.sidebar-footer { flex: 0 0 calc(64px + var(--shell-safe-bottom)); box-sizing: border-box; height: calc(64px + var(--shell-safe-bottom)); min-height: calc(64px + var(--shell-safe-bottom)); max-height: calc(64px + var(--shell-safe-bottom)); padding: calc(var(--sidebar-content-gap) - 1px) 16px calc(12px + var(--shell-safe-bottom)); border-top: 1px solid var(--sidebar-border); }
-.app-sider.is-collapsed .sidebar-footer { padding: calc(var(--sidebar-content-gap) - 1px) 8px calc(12px + var(--shell-safe-bottom)); }
+/* 侧边栏：原12px底距已是安全余量的一部分；按较大值预留，并只在容不下32px按钮和8px顶距时增高。 */
+.sidebar-footer {
+  --footer-clearance: max(12px, var(--shell-safe-bottom));
+  --footer-block-size: max(64px, calc(41px + var(--footer-clearance)));
+  flex: 0 0 var(--footer-block-size);
+  box-sizing: border-box;
+  block-size: var(--footer-block-size);
+  padding-block: calc(var(--footer-block-size) - var(--footer-clearance) - 33px) var(--footer-clearance);
+  padding-inline: var(--sidebar-inline-inset);
+  border-top: 1px solid var(--sidebar-border);
+}
+.app-sider.is-collapsed .sidebar-footer { padding-inline: 8px; }
 .sidebar-collapse-button {
   position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; height: 32px; padding: 0 12px;
   border: 0; border-radius: 8px; background: transparent; color: var(--sidebar-muted); font: 500 13px/20px var(--ff); text-align: left; cursor: pointer;
@@ -667,26 +697,24 @@ onUnmounted(()=>{
 
 /* 侧边栏：移动 Drawer 被 Teleport 到 body，使用全局类保持与桌面侧边栏一致。 */
 :global(.mobile-sidebar-drawer-root) {
-  height: var(--app-viewport-block-size) !important;
-  max-height: var(--app-viewport-block-size) !important;
+  height: auto !important;
+  max-height: none !important;
   top: 0 !important;
-  bottom: auto !important;
+  bottom: 0 !important;
   width: calc(300px + var(--shell-safe-left)) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 :global(.mobile-sidebar-drawer) {
   width: calc(300px + var(--shell-safe-left)) !important;
-  height: var(--app-viewport-block-size) !important;
-  max-height: var(--app-viewport-block-size) !important;
+  height: 100% !important;
   overflow: hidden !important;
   border-right: 0;
   border-radius: 0 !important;
   background: var(--bg);
 }
 :global(.mobile-sidebar-drawer .n-drawer-content) {
-  height: var(--app-viewport-block-size) !important;
-  max-height: var(--app-viewport-block-size) !important;
+  height: 100% !important;
   background: var(--bg);
   border-radius: 0 !important;
 }
@@ -699,9 +727,7 @@ onUnmounted(()=>{
 }
 :global(.mobile-sidebar-drawer .mobile-sidebar) {
   width: 100% !important;
-  height: var(--app-viewport-block-size) !important;
-  min-height: var(--app-viewport-block-size) !important;
-  max-height: var(--app-viewport-block-size) !important;
+  height: 100% !important;
   padding-inline-start: var(--shell-safe-left);
 }
 @media (max-width: 1080px) {
