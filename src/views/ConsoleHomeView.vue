@@ -6,7 +6,7 @@
     <h2>首页暂时无法加载</h2>
     <button class="console-topbar-action" type="button" @click="prepareHome">重新加载</button>
   </div>
-  <section v-show="!failed" ref="homeRoot" class="console-home console-anatomy iso" data-theme="dark" :class="{ 'qz-shift5-enter-pending': preparing }" aria-labelledby="console-home-title" v-html="pageHtml" />
+  <section v-show="!failed" ref="homeRoot" class="console-home console-anatomy iso" data-theme="light" :class="{ 'qz-shift5-enter-pending': preparing }" aria-labelledby="console-home-title" v-html="pageHtml" />
 </template>
 
 <script setup lang="ts">
@@ -18,7 +18,6 @@ import inlinePageHtml from '@/features/console-anatomy/generated/page.html?raw'
 import { loadHomeMarkup } from '@/features/console-anatomy/markup'
 import anatomyData from '@/features/console-anatomy/generated/data.json'
 import { mountAnatomy } from '@/features/console-anatomy/interaction.mjs'
-import { mountHomeTopbarContrast } from '@/features/console-anatomy/topbar'
 import '@/features/console-anatomy/generated/style.css'
 import { beginPageLoad, cancelPageLoad, finishPageLoad, pageLoading, usePageLoadingPosition } from '@/utils/page-loading'
 import { prepareShift5Route, resetShift5Transition, runShift5Enter } from '@/utils/shift5'
@@ -26,7 +25,6 @@ import { prepareShift5Route, resetShift5Transition, runShift5Enter } from '@/uti
 defineEmits(['presentation', 'ready', 'navigation'])
 const router = useRouter()
 let disposeAnatomy: (() => void) | undefined
-let disposeTopbarContrast: (() => void) | undefined
 // 多项目路由导航：原跳转卡片的目标仍取Host清单，图中页签只选择讲解。
 const apps = anatomyData.apps.map(app => ({ ...app, route: projects.find(project => project.key === app.key)!.defaultPath }))
 const homeRoot = ref<HTMLElement | null>(null)
@@ -55,7 +53,6 @@ async function prepareHome() {
     }
   }
   if (!alive) return
-  if (homeRoot.value) disposeTopbarContrast = mountHomeTopbarContrast(homeRoot.value)
   if (homeRoot.value) disposeAnatomy = mountAnatomy(homeRoot.value, {
     ...anatomyData, apps, onNavigate: path => { void router.push(path) },
   })
@@ -68,7 +65,6 @@ onMounted(() => { void prepareHome() })
 onBeforeUnmount(() => {
   alive = false
   disposeAnatomy?.()
-  disposeTopbarContrast?.()
   resetShift5Transition()
   cancelPageLoad(loadToken)
 })

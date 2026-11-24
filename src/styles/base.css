@@ -32,9 +32,13 @@
 /* 顶栏 / 侧边栏 / 页面滚动条：固定壳使用稳定视口，避免 iOS 浏览器工具栏变化把固定边界带着页面移动。 */
 :root {
   --app-viewport-block-size: 100vh;
-  --shell-safe-top: 0px;
+  --shell-page-gutter: var(--scrollbar-track-width);
+  --shell-device-safe-top: 0px;
+  --shell-device-safe-bottom: 0px;
+  /* 顶栏 / 侧边栏：可视视口已排除的屏幕边缘不能再当作安全区占位。 */
+  --shell-safe-top: max(0px, calc(var(--shell-device-safe-top) - var(--shell-visual-top, 0px)));
   --shell-safe-right: 0px;
-  --shell-safe-bottom: 0px;
+  --shell-safe-bottom: max(0px, calc(var(--shell-device-safe-bottom) - var(--shell-visual-bottom-gap, 0px)));
   --shell-safe-left: 0px;
   --app-header-total-height: calc(var(--app-header-height) + var(--shell-safe-top));
 }
@@ -44,27 +48,27 @@
 /* 顶栏 / 侧边栏：仅 standalone Web App 消费 safe-area，普通浏览器不凭空制造空白。 */
 @media (display-mode: standalone) {
   :root {
-    --shell-safe-top: env(safe-area-inset-top, 0px);
+    --shell-device-safe-top: env(safe-area-inset-top, 0px);
     --shell-safe-right: env(safe-area-inset-right, 0px);
-    --shell-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --shell-device-safe-bottom: env(safe-area-inset-bottom, 0px);
     --shell-safe-left: env(safe-area-inset-left, 0px);
   }
 }
 /* iOS 老版本 Web App 只暴露 navigator.standalone，由 main.ts 补上同一标记。 */
 :root.standalone-web-app {
-  --shell-safe-top: env(safe-area-inset-top, 0px);
+  --shell-device-safe-top: env(safe-area-inset-top, 0px);
   --shell-safe-right: env(safe-area-inset-right, 0px);
-  --shell-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --shell-device-safe-bottom: env(safe-area-inset-bottom, 0px);
   --shell-safe-left: env(safe-area-inset-left, 0px);
 }
 html, body { margin: 0; height: 100%; overflow-x: hidden; }
 /* 页面滚动条：桌面保留唯一16px自绘轨道，页面仍使用原生滚动。 */
 body {
-  padding-right: var(--scrollbar-track-width);
+  padding-right: var(--shell-page-gutter);
   scrollbar-width: none;
 }
 /* 页面滚动条：Radix锁滚动不得清除宿主固定轨道或再叠加右侧补偿。 */
-body[data-scroll-locked] { padding-right: var(--scrollbar-track-width) !important; margin-right: 0 !important; }
+body[data-scroll-locked] { padding-right: var(--shell-page-gutter) !important; margin-right: 0 !important; }
 /* The document scrolling element can be html in Firefox/WebKit; hide its
    platform scrollbar too so PageScrollbar is the only page-level chrome. */
 html { scrollbar-width: none; }
@@ -72,6 +76,7 @@ html::-webkit-scrollbar { display: none; }
 body::-webkit-scrollbar { display: none; }
 /* 页面滚动条：手机交给平台原生滚动，不绘制或预留任何滚动条槽位。 */
 @media (max-width: 768px), (pointer: coarse) and (hover: none) {
+  :root { --shell-page-gutter: 0px; }
   html, body { scrollbar-width: none; }
   body { padding-right: 0; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }

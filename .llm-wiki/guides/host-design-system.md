@@ -46,6 +46,8 @@ standalone Web App 才读取 `safe-area-inset-*`，并分别一次性分配给�
 
 随后发布 `console-20261120-touch-rotation-a` 修正横竖屏切换后的第二轮漂移：触摸设备非 Drawer 模式下顶栏与侧栏均固定，主区同步避让，footer inline-size 锁定，视口/方向变化合帧处理。current 为该版本、previous 为 `console-20261119-touch-landscape-a`；manifest SHA-256 为 `2fc8fc5f6e13c52ab9f785298f03485a14bcfa11704a663f8d7833f794f43986`，恢复点为 `/home/ubuntu/oci-recovery/console/20261120T064317Z`。精确保留清理移除 `console-20261119-sub2api-v023-a`，回执见[旋转稳定发布回执](console-20261120-touch-rotation-release.json)。
 
+固定区与 Web App 可视视口的当前实现见[Shell 坐标合同](../architecture/route-and-shell-contract.md#standalone-visual-viewport-anchoring)，不改变侧栏宽度、菜单净距或顶栏材质。
+
 ## OpenStock 顶栏与 Web App 侧栏贴边（本地修正）
 
 OpenStock 的 Teleport 包装是子应用 CSS 的 scope 根，会绘制原业务底色。Host 只清除 `#console-application-topbar` 的 OpenStock 直接挂载容器的背景，不覆盖按钮：账户按钮保留独立站同款 16% 白色半透明底、边框及原交互反馈，资源/语言按钮常态透明，展开后的面板不变。独立站原生 `.workspace-actions` 本身无白底；原生顶栏在支持背景滤镜时为透明磨砂，不支持时才使用实色后备。

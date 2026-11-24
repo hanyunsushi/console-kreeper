@@ -1,10 +1,10 @@
 ---
 title: Console 交互架构解剖图
-updated: 2026-11-13
+updated: 2026-11-24
 sources:
   - src/views/ConsoleHomeView.vue
   - src/features/console-anatomy/interaction.mjs
-  - src/features/console-anatomy/topbar.ts
+  - src/features/console-anatomy/page.css
   - src/features/console-anatomy/kit/iso-kit.mjs
   - scripts/build-console-anatomy.mjs
   - src/apps/projects.ts
@@ -15,7 +15,7 @@ sources:
 
 # 成品与维护
 
-Console根首页`/`由`ConsoleHomeView.vue`直接挂载Anatomy交互图。标题为“Console精妙架构，直面日常痛点”，正文采用从上到下的上白下黑渐变（白黑视觉占比3:7，以30%为分界中心，20–40%平滑过渡），应用切换轨道与机械图/内容卡片保留深色，不显示主题按钮；Host统一顶栏为普通磨砂，侧栏保持原样。原五张项目卡片移除，跳转功能移到右侧当前应用名称，其href和客户端导航都使用Host`projects.defaultPath`。页签和机械部件仅选择功能说明，自动巡览不会进入业务应用。
+Console根首页`/`由`ConsoleHomeView.vue`直接挂载Anatomy交互图。标题为“Console精妙架构，直面日常痛点”，正文整页纯白，项目说明卡和页签采用浅色表面，只有结构图 SVG 保留原黑色机械材质，承托面使用独立的浅色磨砂。无主题按钮；Host 的统一顶栏与侧栏保留原结构和材质。原五张项目卡片移除，跳转功能移到右侧当前应用名称，其href和客户端导航都使用Host`projects.defaultPath`。页签和机械部件仅选择功能说明，自动巡览不会进入业务应用。
 
 首页源码与维护入口为[src/features/console-anatomy](../../src/features/console-anatomy/README.md)。`pnpm build`会先自动生成；单独运行`pnpm anatomy:build`更新随源码保存的`generated/page.html`、`data.json`与`style.css`；几何变化加`--audit`。构建期几何/审计代码与客户端拆开，首页通过现有路由懒加载，无iframe或远端说明页依赖。原[离线说明页](/Users/hinaw/.codex/visualizations/2026/11/02/01a19b90-8d6c-7850-a2d6-c2ee29f75e1c/console-anatomy/console-anatomy.html)保留为可离线打开的独立副本。
 成品采用功能决定结构的机械信息工作站：
@@ -33,9 +33,9 @@ Console根首页`/`由`ConsoleHomeView.vue`直接挂载Anatomy交互图。标题
 
 右侧用项目定位、实际功能和协作关系介绍概念，内容来自`projectProfiles`，不讲解插图零件的设计映射。应用切换采用第一设计系统16/12/4单跟随面、13/20文字、32px桌面/44px触摸目标，支持hover/focus跟随、键盘选择与手机局部横滚。
 
-页面移除工具栏、演示进度与技术来源折叠区，默认选中OpenStock，连续播放并每8秒仅在五个应用之间循环，不设总览入口；点击项目/图中机构、方向键选择只重置巡览计时，不停止动画。Home/Escape选中OpenStock，End选中Authentik。背景采用上述固定渐变，保留系统减少动态及离屏停止。标题句号为实心品牌圆点，署名为“By Kreeper & Co”。
+页面移除工具栏、演示进度与技术来源折叠区，默认选中OpenStock，连续播放并每8秒仅在五个应用之间循环，不设总览入口；点击项目/图中机构、方向键选择只重置巡览计时，不停止动画。Home/Escape选中OpenStock，End选中Authentik。保留系统减少动态及离屏停止。标题句号为实心品牌圆点，署名为“By Kreeper & Co”。
 
-渐变由`page.css`维护，生成CSS由`pnpm anatomy:build`更新；`--anatomy-page`仍为黑色，避免把渐变带进轨道、机械材质和深色卡片。所有宽度按整页高度绘制，白黑视觉占比约3:7；0–20%白色、20–40%过渡、40–100%黑色。`topbar.ts`为透明底的标题、介绍、功能列表、图例和页脚按所在位置选择深浅前景；只观察项目介绍文本变更及窗口resize，按rAF合并更新，不观察机械SVG逐帧变化。深色实体卡片保持原配色。
+`page.css`维护白页、浅色组件和承托面。结构图承托面使用复用的 22px 磨砂滤镜与半透明中性底；不支持滤镜的浏览器显示实色浅底。生成时只将 Anatomy Kit 的深色机械材质重新限定到 `.iso-svg`，图题、读数、图例仍用浅底深字。过去按渐变位置改写首页正文及顶栏前景的脚本已移除；页签、项目介绍、正文及顶栏色随各自样式直接确定。
 
 首页使用局部`@scope (.console-anatomy)`与独立Atlas字体别名，保留原Shift5/字体门控。动画控制器只查询自己的根节点；Vue卸载时abort全部监听，断开ResizeObserver/IntersectionObserver并取消rAF。返回首页重新挂载，不改变子应用身份或菜单。低动态保留页签与真实链接。
 
@@ -108,4 +108,4 @@ IAB连续播放各预热5秒、采样15秒，以基线→优化→优化→基�
 
 ## 透明磨砂发布验证边界
 
-首页渐变与前景切换已随Console发布；生产1440/390px核对上白下黑渐变、透明磨砂和无页面横溢出。该检查不新增生产FPS、已登录业务或跨引擎结论；运行身份和恢复边界由[项目权威](../../agent.md)及[回执](frosted-release-20261113.json)维护。
+2026-11-13 历史版本发布时，生产1440/390px核对了当时的上白下黑渐变、透明磨砂和无页面横溢出。该渐变已由纯白首页本地实现替代，本段不是新主题的生产验收。该检查不新增生产FPS、已登录业务或跨引擎结论；运行身份和恢复边界由[项目权威](../../agent.md)及[回执](frosted-release-20261113.json)维护。

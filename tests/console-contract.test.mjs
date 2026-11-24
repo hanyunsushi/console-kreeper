@@ -61,11 +61,12 @@ test('topbar loading retains its label geometry and uses the shared dot matrix w
   assert.doesNotMatch(css, /console-spin/)
 })
 
-test('touch landscape keeps the visible desktop rail and stable shell viewport contract', () => {
+test('touch landscape keeps the visible desktop rail and standalone also handles a fine pointer', () => {
   const shell = read('src/components/KreeperShell.vue')
   const base = read('src/styles/base.css')
   const scrollbar = read('src/components/PageScrollbar.vue')
-  assert.match(shell, /touchLandscapeQuery='\(pointer: coarse\) and \(hover: none\) and \(orientation: landscape\)'/)
+  assert.match(shell, /mobileViewportQuery='\(max-width: 768px\)'/)
+  assert.match(shell, /'touch-desktop': \(isTouchDevice \|\| touchStandalone\) && !isMobile/)
   assert.match(shell, /app-shell\.touch-desktop \.app-sider \{ position: fixed/)
   assert.match(shell, /app-shell\.touch-desktop \.app-main \{ margin-inline-start: var\(--touch-rail-width\)/)
   assert.match(shell, /--app-viewport-block-size/)
@@ -84,8 +85,8 @@ test('touch sidebar reserves a real right gutter and the fixed footer follows th
   assert.match(shell, /padding-inline-start: max\(var\(--sidebar-inline-inset\), var\(--sidebar-native-gutter\)\)/)
   assert.match(shell, /padding-inline-end: max\(0px, calc\(var\(--sidebar-inline-inset\) - var\(--sidebar-native-gutter\)\)\)/)
   assert.match(shell, /\.app-sider\.is-collapsed \.sidebar-menu-track \{ padding-inline: 0/)
-  assert.match(shell, /touch-desktop \.app-sider \{ position: fixed; inset-block: 0;[^}]*height: auto/)
-  assert.match(shell, /mobile-sidebar-drawer-root\) \{[^}]*height: auto !important;[^}]*top: 0 !important;[^}]*bottom: 0 !important/)
+  assert.match(shell, /touch-desktop \.app-sider \{ position: fixed; inset-block: var\(--shell-visual-top, 0px\) 0;[^}]*height: var\(--shell-visual-height, auto\)/)
+  assert.match(shell, /mobile-sidebar-drawer-root\) \{[^}]*height: var\(--shell-visual-height, auto\) !important;[^}]*top: var\(--shell-visual-top, 0px\) !important;[^}]*bottom: 0 !important/)
   assert.match(shell, /--footer-clearance: max\(12px, var\(--shell-safe-bottom\)\)/)
   assert.doesNotMatch(shell, /64px \+ var\(--shell-safe-bottom\)/)
 })

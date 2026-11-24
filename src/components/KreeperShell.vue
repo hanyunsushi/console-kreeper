@@ -1,6 +1,6 @@
 <template>
   <!-- 侧边栏：桌面/移动共享几何；主区顶栏另按顶栏规范。 -->
-  <div class="app-shell" :class="{ mobile: isMobile, 'touch-landscape': isTouchLandscape, 'touch-desktop': isTouchDevice && !isMobile, 'has-brand-version': brandVersion !== undefined }">
+  <div class="app-shell" :class="{ mobile: isMobile, 'standalone-chrome': touchStandalone, 'touch-desktop': (isTouchDevice || touchStandalone) && !isMobile, 'has-brand-version': brandVersion !== undefined }">
     <!-- 桌面侧边栏 -->
     <aside v-if="!isMobile" class="app-sider sidebar-surface sidebar-motion-rail" :class="{ 'is-collapsed': sidebarCollapsed }"
       >
@@ -194,6 +194,7 @@ import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
 import { useMutualHoverMenu } from '../utils/topbar-menu'
 import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
 import { useTopbarScrollState } from '../utils/topbar-glass'
+import { shellVisualViewport } from '../utils/shell-viewport'
 import type { TopbarAction } from '../contracts/microfrontend'
 import type { SvgSymbolName } from '../utils/svg-symbols'
 const sidebarFooterLabelTarget = ref<HTMLElement | null>(null)
@@ -216,9 +217,10 @@ const pressedAction=ref<string | null>(null)
 const searchFocused=ref(false)
 const mobileViewportQuery='(max-width: 768px)'
 const touchDeviceQuery='(pointer: coarse) and (hover: none)'
-const touchLandscapeQuery='(pointer: coarse) and (hover: none) and (orientation: landscape)'
 const matchesMedia=(query:string)=>typeof window!=='undefined'&&window.matchMedia(query).matches
-const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(matchesMedia(mobileViewportQuery)), isTouchDevice=ref(matchesMedia(touchDeviceQuery)), isTouchLandscape=ref(matchesMedia(touchLandscapeQuery)), drawerShow=ref(false)
+const touchStandalone=typeof document!=='undefined'&&document.documentElement.classList.contains('standalone-web-app')&&
+ (navigator.maxTouchPoints>0||(navigator as Navigator & {standalone?:boolean}).standalone===true)
+const searchQuery=ref(''), sidebarQuery=ref(''), sidebarCollapsed=ref(false), isMobile=ref(matchesMedia(mobileViewportQuery)), isTouchDevice=ref(matchesMedia(touchDeviceQuery)), drawerShow=ref(false)
 // 侧边栏 / 组件绘制动画：每个实际导航实例独立生命周期，Drawer销毁即释放，二级BranchedMenu不接入。
 const routeShell=ref<HTMLElement|null>(null)
 defineExpose({ routeShell })
@@ -307,19 +309,37 @@ function updateSidebarExpandedKeys(keys:Array<string|number>){
  if(sidebarCollapsed.value&&keys.some(key=>!isProjectItemKey(key))){sidebarCollapsed.value=false;emit('collapsed',false)}
  sidebarExpandedKeys.value=keys
 }
-// 侧边栏：横屏触摸设备保留桌面侧栏，但切换到固定视口坐标；只有768px以下才进入移动Drawer。
+// 顶栏 / 侧边栏：宽屏保留常驻侧栏；standalone 的固定边界跟踪可视视口，而不是正文滚动。
 let mobileViewportMedia:MediaQueryList|null=null
 let touchDeviceMedia:MediaQueryList|null=null
-let touchLandscapeMedia:MediaQueryList|null=null
+let standaloneViewport:VisualViewport|null=null
 let viewportModeFrame=0
+let lastViewportWidth=0
+const visualTop='--shell-visual-top', visualHeight='--shell-visual-height', visualBottomGap='--shell-visual-bottom-gap'
+function clearStandaloneViewport(root:HTMLElement){
+ for(const key of [visualTop,visualHeight,visualBottomGap])root.style.removeProperty(key)
+}
+function syncStandaloneViewport(){
+ if(!standaloneViewport)return
+ const root=document.documentElement
+ const layoutWidth=root.clientWidth
+ const geometry=shellVisualViewport(standaloneViewport,layoutWidth,root.clientHeight)
+ // During rotation don't hold the last orientation's pixels if WebKit hasn't sent a new sample.
+ if(!geometry&&layoutWidth!==lastViewportWidth)clearStandaloneViewport(root)
+ lastViewportWidth=layoutWidth
+ if(!geometry)return
+ for(const [key,value] of [[visualTop,geometry.top],[visualHeight,geometry.height],[visualBottomGap,geometry.bottomGap]] as const){
+  const px=value+'px'
+  if(root.style.getPropertyValue(key)!==px)root.style.setProperty(key,px)
+ }
+}
 function checkViewportMode(){
  const nextMobile=mobileViewportMedia?.matches ?? false
  const nextTouchDevice=touchDeviceMedia?.matches ?? false
- const nextTouchLandscape=touchLandscapeMedia?.matches ?? false
  if(isMobile.value!==nextMobile)isMobile.value=nextMobile
  if(isTouchDevice.value!==nextTouchDevice)isTouchDevice.value=nextTouchDevice
- if(isTouchLandscape.value!==nextTouchLandscape)isTouchLandscape.value=nextTouchLandscape
  if(!nextMobile)drawerShow.value=false
+ syncStandaloneViewport()
 }
 function scheduleViewportMode(){
  if(viewportModeFrame)return
@@ -331,30 +351,35 @@ function focusSidebarFilter(event:KeyboardEvent){if(event.key!=='/')return;const
 onMounted(()=>{
  mobileViewportMedia=window.matchMedia(mobileViewportQuery)
  touchDeviceMedia=window.matchMedia(touchDeviceQuery)
- touchLandscapeMedia=window.matchMedia(touchLandscapeQuery)
+ standaloneViewport=touchStandalone?window.visualViewport:null
  checkViewportMode()
  mobileViewportMedia.addEventListener?.('change',onViewportModeChange)
  touchDeviceMedia.addEventListener?.('change',onViewportModeChange)
- touchLandscapeMedia.addEventListener?.('change',onViewportModeChange)
  window.addEventListener('resize',scheduleViewportMode)
  window.addEventListener('orientationchange',scheduleViewportMode)
- window.visualViewport?.addEventListener('resize',scheduleViewportMode)
+ window.addEventListener('pageshow',scheduleViewportMode)
+ standaloneViewport?.addEventListener('resize',scheduleViewportMode)
+ standaloneViewport?.addEventListener('scroll',scheduleViewportMode)
  window.addEventListener('keydown',focusSearch)
  window.addEventListener('keydown',focusSidebarFilter)
 })
 onUnmounted(()=>{
  mobileViewportMedia?.removeEventListener?.('change',onViewportModeChange)
  touchDeviceMedia?.removeEventListener?.('change',onViewportModeChange)
- touchLandscapeMedia?.removeEventListener?.('change',onViewportModeChange)
  window.removeEventListener('resize',scheduleViewportMode)
  window.removeEventListener('orientationchange',scheduleViewportMode)
- window.visualViewport?.removeEventListener('resize',scheduleViewportMode)
+ window.removeEventListener('pageshow',scheduleViewportMode)
+ if(standaloneViewport){
+  standaloneViewport.removeEventListener('resize',scheduleViewportMode)
+  standaloneViewport.removeEventListener('scroll',scheduleViewportMode)
+  clearStandaloneViewport(document.documentElement)
+ }
  if(viewportModeFrame)window.cancelAnimationFrame(viewportModeFrame)
  window.removeEventListener('keydown',focusSearch)
  window.removeEventListener('keydown',focusSidebarFilter)
  mobileViewportMedia=null
  touchDeviceMedia=null
- touchLandscapeMedia=null
+ standaloneViewport=null
  viewportModeFrame=0
 })
 </script>
@@ -396,14 +421,17 @@ onUnmounted(()=>{
   transition: width .22s ease, min-width .22s ease, max-width .22s ease, flex-basis .22s ease;
 }
 .app-sider.is-collapsed { width: 72px; min-width: 72px; max-width: 72px; flex-basis: 72px; }
-/* 侧边栏：固定栏两端贴视口，不再拿可能延后更新的 svh 定位页脚；不为滚动槽改变栏宽。 */
+/* 顶栏 / 侧边栏：正文保持原生滚动；standalone 共用独立于正文的可视坐标，栏宽不变。 */
 .app-shell.touch-desktop { --touch-rail-width: 16.5rem; }
-.app-shell.touch-desktop .app-sider { position: fixed; inset-block: 0; inset-inline-start: var(--shell-safe-left); height: auto; z-index: 120; inline-size: var(--touch-rail-width); min-inline-size: var(--touch-rail-width); max-inline-size: var(--touch-rail-width); }
+.app-shell.touch-desktop .app-sider { position: fixed; inset-block: var(--shell-visual-top, 0px) 0; inset-inline-start: var(--shell-safe-left); height: var(--shell-visual-height, auto); z-index: 120; inline-size: var(--touch-rail-width); min-inline-size: var(--touch-rail-width); max-inline-size: var(--touch-rail-width); }
 .app-shell.touch-desktop .app-sider.is-collapsed { inline-size: 72px; width: 72px; min-inline-size: 72px; max-inline-size: 72px; }
-.app-shell.touch-desktop .app-main { margin-inline-start: var(--touch-rail-width); padding-block-start: var(--app-header-total-height); transition: margin-inline-start .22s ease; }
+.app-shell.touch-desktop .app-main { margin-inline-start: var(--touch-rail-width); transition: margin-inline-start .22s ease; }
 .app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main { margin-inline-start: 72px; }
-.app-shell.touch-desktop .layout-header { position: fixed; inset-block-start: 0; inset-inline-start: calc(var(--shell-safe-left) + var(--touch-rail-width)); inset-inline-end: var(--shell-safe-right); width: auto; }
+:is(.app-shell.touch-desktop, .app-shell.mobile.standalone-chrome) .app-main { padding-block-start: calc(var(--app-header-total-height) + var(--shell-visual-top, 0px)); }
+:is(.app-shell.touch-desktop, .app-shell.mobile.standalone-chrome) .layout-header { position: fixed; inset-block-start: var(--shell-visual-top, 0px); inset-inline-end: calc(var(--shell-safe-right) + var(--shell-page-gutter)); width: auto; }
+.app-shell.touch-desktop .layout-header { inset-inline-start: calc(var(--shell-safe-left) + var(--touch-rail-width)); }
 .app-shell.touch-desktop .app-sider.is-collapsed ~ .app-main .layout-header { inset-inline-start: calc(var(--shell-safe-left) + 72px); }
+.app-shell.mobile.standalone-chrome .layout-header { inset-inline-start: var(--shell-safe-left); width: auto; }
 .app-shell.touch-desktop .sidebar-footer { inline-size: 100%; max-inline-size: 100%; }
 .mobile-sidebar {
   width: 100%; height: 100%; min-height: 100%;
@@ -524,8 +552,8 @@ onUnmounted(()=>{
   .layout-header, .app-sider .sidebar-brand, .mobile-sidebar .sidebar-brand { background: var(--topbar-surface); }
 }
 .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-/* 顶栏：首页按实际背景切换前景，其余路由沿用原文字色。 */
-.header-title { font-weight: 650; font-size: 16px; color: var(--console-topbar-title-color, var(--text)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 顶栏：使用宿主中性前景。 */
+.header-title { font-weight: 650; font-size: 16px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 填写框 */
 .header-search { position: relative; width: min(100%, 400px); min-width: 0; justify-self: center; }
 .header-search-icon { position: absolute; left: 13px; top: 50%; z-index: 2; transform: translateY(-50%); color: var(--text-2); pointer-events: none; }
@@ -571,7 +599,7 @@ onUnmounted(()=>{
 .app-header-menu-toggle { border-color: transparent; background: transparent; box-shadow: none; }
 .app-header-menu-toggle:hover { border-color: transparent; background: transparent; box-shadow: none; color: var(--text); }
 .app-header-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; background: transparent; box-shadow: none; }
-.app-header-menu-toggle-icon { color: var(--console-topbar-menu-color, var(--text-2)); display: block; width: 22px; height: 22px; flex: 0 0 22px; }
+.app-header-menu-toggle-icon { color: var(--text-2); display: block; width: 22px; height: 22px; flex: 0 0 22px; }
 
 .layout-content { flex: 1; min-height: calc(var(--app-viewport-block-size) - var(--app-header-total-height)); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .route-page-shell { animation: none; }
@@ -697,9 +725,9 @@ onUnmounted(()=>{
 
 /* 侧边栏：移动 Drawer 被 Teleport 到 body，使用全局类保持与桌面侧边栏一致。 */
 :global(.mobile-sidebar-drawer-root) {
-  height: auto !important;
+  height: var(--shell-visual-height, auto) !important;
   max-height: none !important;
-  top: 0 !important;
+  top: var(--shell-visual-top, 0px) !important;
   bottom: 0 !important;
   width: calc(300px + var(--shell-safe-left)) !important;
   border-radius: 0 !important;

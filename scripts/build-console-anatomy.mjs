@@ -21,7 +21,8 @@ writeGenerated(`${root}generated/data.json`, JSON.stringify({
   projectProfiles,
   geometry: machine.geometry,
 }) + '\n')
-const drawingCss = ISO_CSS.replace(/\.iso(?=\{|\[data-theme)/g, ':scope')
+// 组件绘制动画：Kit 的深色实体材质保留在 SVG，页面和图例沿用浅色。
+const drawingCss = ISO_CSS.replace('.iso{', ':scope,.iso-svg{').replace(/\.iso(?=\[data-theme)/g, ':scope')
 writeGenerated(`${root}generated/style.css`, readFileSync(`${root}page.css`, 'utf8')
   .replace('__KIT_CSS__', drawingCss).replaceAll("url('assets/", "url('../assets/"))
 console.log(`Console homepage: ${machine.geometry.solidCount} solids; five application profiles.`)
