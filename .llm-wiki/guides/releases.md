@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-11-23
+updated: 2026-11-24
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,10 @@ sources:
 ---
 
 # Release boundary
+
+## White homepage and standalone viewport
+
+The Host-only `console-20261124-white-home-b` derivative from `console-20261123-route-a` publishes the pure-white homepage and the standalone viewport correction together. All five child applications retain their 1,186 files and source provenance. Activation does not modify the OpenStock standalone Web or other business services. See [the release receipt](console-20261124-white-home-release.json) for runtime, recovery, browser and retention checks; installed physical iOS/iPadOS acceptance is still open.
 
 ## Sidebar route settling and OpenStock reveal
 

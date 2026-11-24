@@ -1,0 +1,255 @@
+{
+  "dateAsiaShanghai": "2026-11-24",
+  "scope": "Console Host only",
+  "changes": [
+    "pure-white homepage with original black artwork on a frosted plate",
+    "standalone visual viewport anchoring across rotations"
+  ],
+  "cleanBuild": {
+    "id": "console-20261124-white-home-b",
+    "commit": "4e79814f6b71de87c0d193d78ed2ccbc9f0478d4",
+    "hostFingerprint": "d5b9a7c4e3da999fd03b8c7d65bddd18cba290c9b5f9822aae5493b7d2e52020",
+    "manifestSha256": "e41e1e9ee565adc369e2054b17549e1efbc86f0b1484fcbb50df3ab8ca9b8dc8",
+    "manifestFiles": 1234,
+    "childFiles": 1186,
+    "hostChanged": 8
+  },
+  "tests": {
+    "passed": 73,
+    "typecheck": "passed",
+    "frozenLockfile": "pnpm 10.12.1",
+    "node": "v22.23.5"
+  },
+  "prepared": {
+    "status": "installed-not-active",
+    "releaseId": "console-20261124-white-home-b",
+    "previous": "console-20261123-route-a",
+    "sourceCommit": "4e79814f6b71de87c0d193d78ed2ccbc9f0478d4",
+    "manifestSha256": "e41e1e9ee565adc369e2054b17549e1efbc86f0b1484fcbb50df3ab8ca9b8dc8",
+    "baseManifestSha256": "7822cd7d607e358473dcc87b0d0e2e3be68b0e68e2a0892fededa156f8253a75",
+    "manifestFiles": 1234,
+    "childFilesByteIdentical": 1186,
+    "childProvenancePreserved": true,
+    "archiveSha256": "6e1d601647266fd02a088f8bb2a7c09f2fcedde2806f36ae67e261c8db475259",
+    "archiveBytes": 443477,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261124T082020Z",
+    "recoveryManifestSha256": "78b125c0b87f8aa3f67aba4aba15541f2647e5130430b8b8fe14bbf2bca21dce",
+    "recoveryReleaseAndAliasCounts": [
+      2,
+      2
+    ],
+    "resourcesVerified": 58,
+    "containersUnchanged": 12,
+    "servicesUnchanged": true,
+    "deploymentNodeImage": "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914"
+  },
+  "activation": {
+    "status": "activated",
+    "releaseId": "console-20261124-white-home-b",
+    "previous": "console-20261123-route-a",
+    "sourceCommit": "4e79814f6b71de87c0d193d78ed2ccbc9f0478d4",
+    "manifestSha256": "e41e1e9ee565adc369e2054b17549e1efbc86f0b1484fcbb50df3ab8ca9b8dc8",
+    "baseManifestSha256": "7822cd7d607e358473dcc87b0d0e2e3be68b0e68e2a0892fededa156f8253a75",
+    "manifestFiles": 1234,
+    "childFilesByteIdentical": 1186,
+    "childProvenancePreserved": true,
+    "archiveSha256": "6e1d601647266fd02a088f8bb2a7c09f2fcedde2806f36ae67e261c8db475259",
+    "archiveBytes": 443477,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261124T082020Z",
+    "recoveryManifestSha256": "78b125c0b87f8aa3f67aba4aba15541f2647e5130430b8b8fe14bbf2bca21dce",
+    "recoveryReleaseAndAliasCounts": [
+      2,
+      2
+    ],
+    "resourcesVerified": 58,
+    "containersUnchanged": 12,
+    "servicesUnchanged": true,
+    "deploymentNodeImage": "node@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914",
+    "current": "console-20261124-white-home-b",
+    "routes": [
+      "/",
+      "/kreeproxy/",
+      "/kreepai/home",
+      "/kreepai/monitor",
+      "/marketing/",
+      "/authentik/",
+      "/openstock/dashboard",
+      "/api/kreeproxy/api/health",
+      "/api/kreepai/health"
+    ],
+    "missingResource": 404
+  },
+  "publicHttp": {
+    "release": "console-20261124-white-home-b",
+    "publicRoutes": 9,
+    "publicResourceDigests": 24,
+    "versionStatus": 200,
+    "missingResource": 404
+  },
+  "browser": {
+    "localHomeWidths": {
+      "chromium": [
+        390,
+        1024,
+        1440
+      ],
+      "webkit": [
+        390,
+        1024,
+        1440
+      ]
+    },
+    "publicHomeWidths": {
+      "webkit": [
+        390,
+        1024,
+        1440
+      ],
+      "chromium": [
+        390,
+        1024,
+        1440
+      ]
+    },
+    "publicStandaloneGeometry": {
+      "chromium": {
+        "landscape": {
+          "viewport": {
+            "top": 18,
+            "height": 350,
+            "scale": 1
+          },
+          "headerTop": 18,
+          "footerBottom": 368,
+          "footerPaddingBottom": 12,
+          "noHorizontalOverflow": true
+        },
+        "afterScroll": {
+          "viewport": {
+            "top": 22,
+            "height": 350,
+            "scale": 1
+          },
+          "headerTop": 22,
+          "footerBottom": 372,
+          "footerPaddingBottom": 16,
+          "noHorizontalOverflow": true
+        },
+        "portrait": {
+          "viewport": {
+            "top": 10,
+            "height": 814,
+            "scale": 1
+          },
+          "headerTop": 10,
+          "footerBottom": 824,
+          "footerPaddingBottom": 14,
+          "noHorizontalOverflow": true
+        },
+        "rotateWithDrawer": {
+          "viewport": {
+            "top": 8,
+            "height": 380,
+            "scale": 1
+          },
+          "headerTop": 8,
+          "footerBottom": 388,
+          "footerPaddingBottom": 32,
+          "noHorizontalOverflow": true
+        },
+        "drawerFirstMeasuredFrame": {
+          "bottom": 824,
+          "paddingBottom": 14
+        }
+      },
+      "webkit": {
+        "landscape": {
+          "viewport": {
+            "top": 18,
+            "height": 350,
+            "scale": 1
+          },
+          "headerTop": 18,
+          "footerBottom": 368,
+          "footerPaddingBottom": 12,
+          "noHorizontalOverflow": true
+        },
+        "afterScroll": {
+          "viewport": {
+            "top": 22,
+            "height": 350,
+            "scale": 1
+          },
+          "headerTop": 22,
+          "footerBottom": 372,
+          "footerPaddingBottom": 16,
+          "noHorizontalOverflow": true
+        },
+        "portrait": {
+          "viewport": {
+            "top": 10,
+            "height": 814,
+            "scale": 1
+          },
+          "headerTop": 10,
+          "footerBottom": 824,
+          "footerPaddingBottom": 14,
+          "noHorizontalOverflow": true
+        },
+        "rotateWithDrawer": {
+          "viewport": {
+            "top": 8,
+            "height": 380,
+            "scale": 1
+          },
+          "headerTop": 8,
+          "footerBottom": 388,
+          "footerPaddingBottom": 32,
+          "noHorizontalOverflow": true
+        }
+      }
+    },
+    "desktopEnginesOnly": true,
+    "syntheticVisualViewportAndInsets": true,
+    "notes": "Chromium kept the drawer footer edge anchored in the first measured opening frame; padding was initially 34px and converged to 14px in subsequent frames."
+  },
+  "closeout": {
+    "current": "console-20261124-white-home-b",
+    "previous": "console-20261123-route-a",
+    "verifiedTreesAfter": {
+      "console-20261124-white-home-b": 1234,
+      "console-20261123-route-a": 1234,
+      "console-20261122-shell-a": 1234,
+      "console-20261120-touch-rotation-a": 1232
+    },
+    "aliases": {
+      "console-20261113-frosted-a": "console-20261120-touch-rotation-a",
+      "console-20261119-low-frequency-d": "console-20261123-route-a",
+      "console-20261119-sub2api-v023-a": "console-20261120-touch-rotation-a"
+    },
+    "containersUnchanged": 12,
+    "servicesUnchanged": 3,
+    "retention": {
+      "applied": true,
+      "plan_sha256": "f0a72ff4fd4e500c3f8f953e94d3b0494b64031fa2ebd055d22cf162e4e78111",
+      "removed_paths": [
+        "/srv/kreeper-console/releases/console-20261119-touch-landscape-a"
+      ],
+      "removed_images": {},
+      "pruned_build_cache": false,
+      "runtime_unchanged": true,
+      "recovery_baselines_verified": 1,
+      "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        96G   55G   42G  57% /\n"
+    }
+  },
+  "recovery": {
+    "archiveVerifiedOnOci": true,
+    "localCopyCreated": false,
+    "isolatedRestoreStarted": false
+  },
+  "unverified": [
+    "physical iOS/iPadOS installed Web App",
+    "authenticated business workflows",
+    "full restore startup"
+  ]
+}
