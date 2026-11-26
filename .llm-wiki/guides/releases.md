@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-11-24
+updated: 2026-11-26
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,10 @@ sources:
 ---
 
 # Release boundary
+
+## Kreepai 0.2.25 targeted derivative
+
+`console-20261126-kreepai-v025-a` is derived from the verified `console-20261124-white-home-b` tree. It rebuilds only Kreepai from Sub2API commit `d884098b25555b83432a1eb3305d1b3f893483dc`, the same source used for the standalone candidate. Host HTML repins the runtime configuration and its own asset URLs, while Host JavaScript/CSS and the four other applications retain their bytes and source metadata. The sealed manifest has 1,234 entries; 1,039 are byte-identical outside Kreepai and the three repinned release metadata files. Check the [project authority](../../agent.md) for the active production state; an installed candidate is not an activation.
 
 ## White homepage and standalone viewport
 
