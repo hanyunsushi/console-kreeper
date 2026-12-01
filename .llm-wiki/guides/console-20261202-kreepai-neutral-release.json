@@ -1,0 +1,77 @@
+{
+  "dateAsiaShanghai": "2026-12-02",
+  "sub2apiVersion": "0.2.25",
+  "sub2apiCommit": "0347919fd052f16224cda36a5b4f2da9b7b0b4f2",
+  "sourceArchiveSha256": "3ba3481e58ad6ab29081d0a23e5788b4e6cb087bdd964f08c250fd8dc526d951",
+  "standalone": {
+    "activeImage": "sha256:609cc7567a67ce7b3b4185bea1b2db9839089f79f34f26133e3d59da31e127ba",
+    "container": "ca53984f28aa84fb2c79aa471a4e58fd631c1bafaefa7970c52ed76e8a773f74",
+    "healthy": true,
+    "restarts": 0,
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "publicResourcesMatchingOrigin": 6,
+    "legacyAssetsVerifiedAtOrigin": 464,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/sub2api/20261201T161939Z",
+    "recoveryManifestSha256": "1555cec3172d4f682f17dbe36bd6305519fa094962e28891b3940bba20653b54",
+    "rollbackTag": "sub2api-custom:codex-pre-neutral-20261201T162020Z"
+  },
+  "console": {
+    "current": "console-20261202-kreepai-neutral-a",
+    "previous": "console-20261201-kreepai-navigation-a",
+    "hostCommit": "4e79814f6b71de87c0d193d78ed2ccbc9f0478d4",
+    "manifestSha256": "5fb70a52f706f00d67d51e3c0fcaf75731b4f993af789ae0e45b800707e9850f",
+    "manifestFiles": 1235,
+    "unchangedFiles": 1039,
+    "kreepaiFiles": 193,
+    "originRoutes": 8,
+    "originResources": 210,
+    "publicRoutes": 8,
+    "publicResources": 19,
+    "missingResourceStatus": 404,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261201T161634Z",
+    "recoveryManifestSha256": "3fbb8a8308e9754d1e21b00d22be02f5673a68daeac8a5829e5addcf5bd4efa8"
+  },
+  "retentionReview": {
+    "status": "read-only verified, approval pending",
+    "verifiedConsoleFiles": 6172,
+    "consoleKeep": [
+      "console-20261202-kreepai-neutral-a",
+      "console-20261201-kreepai-navigation-a",
+      "console-20261126-kreepai-v025-a",
+      "console-20261124-white-home-b"
+    ],
+    "consoleRetire": "console-20261123-route-a",
+    "replacementProvider": "console-20261124-white-home-b",
+    "replacementAlias": "console-20261119-low-frequency-d",
+    "compatibilityFiles": {
+      "console-20261123-route-a": 11,
+      "console-20261119-low-frequency-d": 13
+    },
+    "nativeRollbackTags": [
+      "codex-pre-low-frequency-20261119T124700Z",
+      "codex-pre-navigation-20261201T031802Z",
+      "codex-pre-neutral-20261201T162020Z",
+      "codex-pre-upstream-v025-20261126T090615Z"
+    ],
+    "nativeRetire": "codex-pre-low-frequency-20261119T124700Z",
+    "nativeRetireDigest": "sha256:b1b0b839f09df23fe7b68e5e6decf91a30d7568a1109852cdfcf7b3d712c9185"
+  },
+  "unchangedContainers": 11,
+  "unchangedServices": 3,
+  "formalMountsPreserved": true,
+  "verification": {
+    "frontendFiles": 418,
+    "frontendTests": 3391,
+    "nativeAndMfeBuilds": "passed",
+    "chromiumLocalFixtureWidths": [
+      1280,
+      390
+    ]
+  },
+  "notVerified": [
+    "production authenticated business flows",
+    "iOS hardware",
+    "complete isolated restore startup"
+  ]
+}
