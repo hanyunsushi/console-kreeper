@@ -29,10 +29,10 @@ test('shell receives contextual topbar actions without replacing its visual cont
 
 test('the host keeps Kreeproxy and Kreepai visual boundaries explicit', () => {
   const projects = read('src/apps/projects.ts')
-  const authority = fs.readFileSync(path.join(root, 'agent.md'), 'utf8')
+  const projectRules = read('AGENTS.md')
   assert.match(projects, /青舟现有控制台页面。Kreeproxy 在统一外壳中保留自己的视觉/)
   assert.match(projects, /内容视觉逐步迁移到第一设计系统/)
-  assert.match(authority, /Kreeproxy 不做视觉迁移/)
+  assert.match(projectRules, /Kreeproxy 保留现有视觉，只做微前端接入适配；Kreepai 才进行页面内容的第一设计系统视觉迁移。/)
 })
 
 test('host maps external project routes to each application route and supports configurable remote artifacts', () => {
