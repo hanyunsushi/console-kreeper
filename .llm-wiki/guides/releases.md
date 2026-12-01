@@ -1,6 +1,6 @@
 ---
 title: Immutable Console Releases
-updated: 2026-11-26
+updated: 2026-12-01
 sources:
   - scripts/release.mjs
   - scripts/release/lib.mjs
@@ -12,6 +12,10 @@ sources:
 ---
 
 # Release boundary
+
+## Kreepai navigation and floating controls
+
+`console-20261201-kreepai-navigation-a` derives from `console-20261126-kreepai-v025-a`. Kreepai's new embedded bundle and standalone application come from `b57db2bb9d0af81b88b8bdab5dfe4fe974477d75`. The release repins the Host HTML, keeps 1,039 Host and other application files byte-identical, and has 1,235 manifest entries. See the [release receipt](console-20261201-kreepai-navigation-release.json) for verification, recovery points and retention.
 
 ## Kreepai 0.2.25 targeted derivative
 

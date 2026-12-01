@@ -1,0 +1,55 @@
+{
+  "dateAsiaShanghai": "2026-12-01",
+  "sub2apiVersion": "0.2.25",
+  "sub2apiCommit": "b57db2bb9d0af81b88b8bdab5dfe4fe974477d75",
+  "sourceArchiveSha256": "bf89d116a419724a7b219a0e0b7d7ca22b535e754bb95820e697c2d71e9dd4e4",
+  "standalone": {
+    "activeImage": "sha256:29c471ad435247a65f206dec10811583cff317af8f55fd8e29cdedf003bc8db6",
+    "container": "82c7a6086b378da13376a22be0817e36fa41783e9e22a52379f66a683bd68039",
+    "healthy": true,
+    "restarts": 0,
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "publicResourcesMatchingOrigin": 6,
+    "legacyAssetsVerifiedAtOrigin": 328,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/sub2api/20261201T031455Z",
+    "recoveryManifestSha256": "ffc657be4783f0fb9e4b4dd5d383fc9ee50892412009155f31a782151127c9dd",
+    "rollbackTags": [
+      "codex-pre-navigation-20261201T031802Z",
+      "codex-pre-upstream-v025-20261126T090615Z",
+      "codex-pre-low-frequency-20261119T124700Z"
+    ]
+  },
+  "console": {
+    "current": "console-20261201-kreepai-navigation-a",
+    "previous": "console-20261126-kreepai-v025-a",
+    "hostCommit": "4e79814f6b71de87c0d193d78ed2ccbc9f0478d4",
+    "manifestSha256": "e6d2d7eb1b650b0f12f81f5d0d41e403eacaa6e69a6f0194a413c981520ce902",
+    "manifestFiles": 1235,
+    "kreepaiFiles": 193,
+    "unchangedFiles": 1039,
+    "originRoutes": 8,
+    "originResources": 210,
+    "publicRoutes": 8,
+    "publicResources": 19,
+    "missingResourceStatus": 404,
+    "recoveryPoint": "/home/ubuntu/oci-recovery/console/20261201T031204Z",
+    "recoveryManifestSha256": "b7d41a4d0a1b54e7202c2e9dda199ec2143ad104d18eb2822f8746a6bcda2020",
+    "rollbacks": ["console-20261126-kreepai-v025-a", "console-20261124-white-home-b", "console-20261123-route-a"],
+    "retired": "console-20261122-shell-a",
+    "compatibilityProvider": "console-20261124-white-home-b",
+    "compatibilityFilesVerified": {"console-20261113-frosted-a": 439, "console-20261119-sub2api-v023-a": 192},
+    "retainedFilesVerified": 4937
+  },
+  "retentionPlanSha256": "aaf41cc78927139257ca9b6c93197738cf5e56c928edd50297ba22e55b138d77",
+  "unchangedContainers": 11,
+  "unchangedServices": 3,
+  "formalMountsPreserved": true,
+  "verification": {
+    "frontendFiles": 417,
+    "frontendTests": 3388,
+    "nativeAndMfeBuilds": "passed",
+    "chromiumLocalFixtureWidths": [1280, 390]
+  },
+  "notVerified": ["production authenticated business flows", "complete isolated restore startup"]
+}
