@@ -1,0 +1,47 @@
+{
+  "dateAsiaShanghai": "2026-12-04",
+  "source": "46cc7b773138fb555f3726c8652c2308c68293df",
+  "version": "0.2.25",
+  "archiveSha256": "36f6a3622b359716e5496bcc8ed955dae7038f2a12fb3637dae450449de87d1b",
+  "standalone": {
+    "activeImage": "sha256:b81ef458154f06f85afbbad745a7589b2025fb5d335b93011dc625ea0e96269f",
+    "healthy": true,
+    "restarts": 0,
+    "rollbackTag": "sub2api-custom:codex-pre-controls-20261204T035039Z",
+    "recovery": "/home/ubuntu/oci-recovery/sub2api/20261204T033827Z",
+    "recoveryManifest": "607553e2c84bfbdc10eef8c00a05125fc3eb739bb5b347752a78ac32007f7c0c",
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "publicEntryAssets": 6,
+    "legacyAssetsVerifiedAtOrigin": 580
+  },
+  "console": {
+    "current": "console-20261204-kreepai-controls-a",
+    "previous": "console-20261202-hoa-quota-a",
+    "manifestSha256": "2bca0e1ca31913de7c14c404aeb7ea20d0cd64da5990d6033e418c4f4393cfe8",
+    "unchangedFiles": 1039,
+    "manifestFiles": 1235,
+    "aiFiles": 193,
+    "originRoutes": 8,
+    "publicRoutes": 8,
+    "originAssets": 210,
+    "publicAssets": 19,
+    "recovery": "/home/ubuntu/oci-recovery/console/20261204T033648Z",
+    "recoveryManifest": "1d2563c0e79a62e416c95a19a9e13a1618c4623b8aea8e541073a2139b0b43f8"
+  },
+  "offsiteRecoveryChecksumsVerified": true,
+  "otherContainersVerified": 11,
+  "serviceIdentitiesVerified": 3,
+  "mountsPreserved": true,
+  "firstActivation": "Automatic rollback on a syntax error in the post-deployment inventory check. The corrected check passed against both the original captured inventory and the final deployment.",
+  "retention": {
+    "nativeRollbackTags": 5,
+    "consoleHistoricalTrees": 6,
+    "cleanup": "Pending separate verification and approval of historical rollback and compatibility references."
+  },
+  "acceptanceLimits": [
+    "Production authenticated interactions",
+    "iOS hardware",
+    "Isolated data restore startup"
+  ]
+}
