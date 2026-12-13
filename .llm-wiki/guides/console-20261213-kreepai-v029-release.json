@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "version": "0.2.29",
+  "upstream": "b0d97176144fddc6e860a011bb43e10397650165",
+  "source": "b0794b01e8880540519333745bb2465eff2c4e62",
+  "sourceArchiveSha256": "b9c15178464c2fc1f133f1c301b069ac509ea97b4f80457297af70f7b6927dce",
+  "standalone": {
+    "activeImage": "sha256:39887eb53f9853c28dec51d23379c62ddfc9d49a48e87ccf471d306c589bb4f1",
+    "previousImage": "sha256:b81ef458154f06f85afbbad745a7589b2025fb5d335b93011dc625ea0e96269f",
+    "rollbackTag": "sub2api-custom:codex-pre-v029-20261213T114729Z",
+    "recovery": "/home/ubuntu/oci-recovery/sub2api/20261213T114444Z",
+    "recoveryManifest": "3a75e6dec0f7f26a3113636d6b4dd399ca7cd3e9bdef991276fca05f870d62bc",
+    "healthy": true,
+    "restarts": 0,
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "matchingEntryAssets": 6,
+    "legacyAssetsVerified": 713,
+    "migrationChecksumVerified": "243_ollama_cloud_channel_monitor_provider.sql"
+  },
+  "console": {
+    "release": "console-20261213-kreepai-v029-a",
+    "previous": "console-20261204-kreepai-controls-a",
+    "manifest": "194748c40fa2ea8eb35de25c7aa6bf152f8f35c7cea1876bb70385f1251f1e29",
+    "manifestFiles": 1235,
+    "unchangedFiles": 1039,
+    "kreepaiFiles": 193,
+    "originRoutes": 8,
+    "publicRoutes": 8,
+    "originAssets": 210,
+    "publicAssets": 19,
+    "recovery": "/home/ubuntu/oci-recovery/console/20261213T114228Z",
+    "recoveryManifest": "7426b3b62ed2d5aa5d6d5843de0b9e3534e7ba60693b727701dfe6cf0812745a"
+  },
+  "offsiteChecksumsVerified": true,
+  "unchangedOtherContainers": 11,
+  "mountsPreserved": true,
+  "validation": "Go default and unit,embed suites, 423 frontend files with 3519 tests, lint, typecheck, standalone and pinned microfrontend builds.",
+  "acceptanceLimits": "Authenticated production business actions and full restore startup drill were outside this acceptance. Historical rollback pruning deferred."
+}
