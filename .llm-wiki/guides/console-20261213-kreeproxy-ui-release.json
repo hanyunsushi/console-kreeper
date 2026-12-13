@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-13",
+  "source": "a100c38eb1cec7e65596a286ec5921aa9b649e8f",
+  "version": "v0.2.80",
+  "standalone": {
+    "binary": "054fd3ac84f6ba1fe96f7621b102d966ba62f164757cc7f37bea3ebae1afc6b5",
+    "previousBinary": "1037f493c68c89c720c6a9eaa259db7ca018185b9d9f7fbc0c505ed08708f518",
+    "recovery": "/home/ubuntu/oci-recovery/qingzhou/20261213T153048Z",
+    "recoveryManifest": "1b5f8666c21cb681cbebf4ef9e0cf315b4c826bdf71db97accf626a84c41a85f",
+    "rollback": "/opt/qingzhou/backups/proxy-ui-20261213-a100c38",
+    "standaloneChecks": 386,
+    "originAssets": 129,
+    "publicAssets": 129,
+    "publicHtml": "Original document with Cloudflare script injection before </body>",
+    "sqliteIntegrity": "ok",
+    "coreAndTunnelUnchanged": true
+  },
+  "console": {
+    "release": "console-20261213-kreeproxy-ui-a",
+    "previous": "console-20261213-kreepai-v029-a",
+    "manifest": "d32c0ad8d11a539e4e50d9606df004d8cb70b7d4674dbc37d1a4930c905789eb",
+    "manifestFiles": 1232,
+    "unchangedFiles": 1132,
+    "kreeproxyFiles": 97,
+    "originAssets": 106,
+    "publicAssets": 106,
+    "originRoutes": 9,
+    "publicRoutes": 9,
+    "recovery": "/home/ubuntu/oci-recovery/console/20261213T152556Z",
+    "recoveryManifest": "684af1471adac318ba7f00d837c6f0fa2716a18d0bf7cd356f733fc82aa09749",
+    "retained": [
+      "console-20261213-kreeproxy-ui-a",
+      "console-20261213-kreepai-v029-a",
+      "console-20261204-kreepai-controls-a",
+      "console-20261202-hoa-quota-a"
+    ],
+    "compatibleAliasCount": 4,
+    "verifiedPinnedAssets": 474
+  },
+  "verifiedOffsite": true,
+  "retentionReceipt": "/home/ubuntu/oci-recovery/receipts/proxy-ui-20261213-a100c38/plan.receipt.json",
+  "validation": "248 frontend tests, typecheck, native and pinned MFE builds, Go vet, Go test and race. Public anonymous login pages rendered at 1280 and 390px.",
+  "acceptanceLimits": "Cold Console login had intermittent timeouts. Final desktop and narrow samples rendered in about 21s and 32s. No authenticated production writes, physical iOS device or production restore drill."
+}
