@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "version": "0.2.29",
+  "upstream": "b0d97176144fddc6e860a011bb43e10397650165",
+  "source": "358def3fe45d4ff806f29c464c3954e5b518f447",
+  "sourceArchiveSha256": "03e232517fdbcfc8fe6668ae4d4e722b1f2c9b34af2cdb960d1d9e30bb2a3df6",
+  "standalone": {
+    "activeImage": "sha256:198a34c3f5ab923cec830a399e0a095431ead46d270a78a840651258cb045d35",
+    "previousImage": "sha256:bc44cd853557f969c4f54526a20fd614cff81164ed6c777704af12ec5b3614cb",
+    "rollbackTag": "sub2api-custom:codex-pre-header-20261216T091622Z",
+    "recovery": "/home/ubuntu/oci-recovery/sub2api/20261216T091225Z",
+    "recoveryManifest": "8c961e310a3bf08327623009aa9b2fa7313a5f09ee016680539e2eb96c96decb",
+    "healthy": true,
+    "restarts": 0,
+    "logRotation": {
+      "maxSize": "10m",
+      "maxFile": 3
+    },
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "matchingEntryAssets": 6,
+    "legacyAssetsVerified": 984
+  },
+  "console": {
+    "release": "console-20261216-kreepai-header-a",
+    "previous": "console-20261216-kreepai-type-a",
+    "manifest": "110906d01c0eb0a87171268d932cbe42429ee7fdaeffdc21518e8679ea4ae4cb",
+    "manifestFiles": 1234,
+    "unchangedFiles": 1036,
+    "kreepaiFiles": 195,
+    "originRoutes": 8,
+    "publicRoutes": 8,
+    "originAssets": 212,
+    "publicAssets": 19,
+    "missingAssetStatus": 404,
+    "recovery": "/home/ubuntu/oci-recovery/console/20261216T090748Z",
+    "recoveryManifest": "301fdc8207d598db9b7b56b887b1a54d3ac698ab3120ddc1b7581e0d586c337b"
+  },
+  "offsiteChecksumsVerified": true,
+  "unchangedOtherContainers": 11,
+  "mountsPreserved": true,
+  "validation": {
+    "cleanArchiveTestFiles": 424,
+    "testsPassed": 3527,
+    "productionBuilds": [
+      "standalone",
+      "pinned microfrontend"
+    ],
+    "publicChecks": "Chromium at 1400px and 390px with simulated touch on mobile. Both home headers had transparent 13px controls at weight 400 and a single ZH trigger. Both locale menus showed Chinese and English and closed on Escape. Login submit buttons used weight 500 with IBM Plex Sans SC Medium for Chinese glyphs. No horizontal overflow. Both stylesheets and eight font responses matched the builds.",
+    "retest": "The first desktop Console header wait timed out at 35 seconds. Separate inspection and a second full pass with an 80 second wait both succeeded."
+  },
+  "retention": {
+    "standaloneRollbacks": 3,
+    "consoleRollbacks": 3,
+    "retainedFilesVerified": 4936,
+    "compatibilityUrlsVerified": 470,
+    "crossReleaseUrlsVerified": 492,
+    "compatibilityProvider": "console-20261213-kreepai-v029-a",
+    "retiredRelease": "console-20261204-kreepai-controls-a",
+    "verifiedRecoveryBaselines": 11,
+    "expiredImageTags": 2,
+    "exclusiveIntermediateImages": 9,
+    "danglingImages": 0
+  },
+  "acceptanceLimits": "No authenticated production actions, physical iOS testing or full recovery startup drill."
+}
