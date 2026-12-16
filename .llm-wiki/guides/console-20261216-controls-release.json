@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-16",
+  "release": {
+    "id": "console-20261216-controls-a",
+    "base": "console-20261216-kreepai-header-a",
+    "manifestSha256": "9affd50877f609a6d7603d8f939a3a97d1751a1b31b15cdf8f7184657cf313b4",
+    "files": 839,
+    "unchanged": 240,
+    "counts": {
+      "kreeproxy": 99,
+      "kreepai": 195,
+      "marketing": 27,
+      "authentik": 438,
+      "openstock": 32
+    }
+  },
+  "applicationCommits": {
+    "qingzhou": "7c77ff685cd4b586835e6be0dc390851929857c7",
+    "authentik": "bbcb938f6729b7044ecfe480c53b214407eb5a1f",
+    "openstock": "77155233860c9b2a37dd1ddd96756c1b4eb4322e",
+    "marketing": "94516c25c4caa994557a34c07503927ce8a793d7",
+    "sub2api": "358def3fe45d4ff806f29c464c3954e5b518f447"
+  },
+  "standaloneArtifacts": {
+    "openstock": "sha256:063ad0a5977035950230477289c4afc6b0080be1ab4d2c9ef5e528e4fbc4d4b4",
+    "marketing": "sha256:56d697c9f6680242a4b14df156d3f4f33348b4372b8fd31fe8263eb2966989ab",
+    "authentik": "sha256:e286679a3062969a16f61aaab22175a9d5d833f35dbb213652fee667d64e858e",
+    "qingzhou": "0746a3e04ec1f0ddb4141eccdce8f67deeacac70e1f7d72b0258807b6d49b5ba"
+  },
+  "standaloneBuilds": {
+    "openstock": "g_a0BtfsWhB53p6hcBwsG 15.5.28",
+    "marketing": "marketing-dashboard:controls-94516c2",
+    "qingzhou": "v0.2.80",
+    "authentik": "2026.11.0-rc1-kreeper-bbcb938f6"
+  },
+  "previous": {
+    "openstock": "openstock-openstock:rollback-controls-20261216-7d6f650",
+    "marketing": "frosted-20261113:marketing",
+    "qingzhou": "/opt/qingzhou/backups/controls-20261216-7c77ff6",
+    "authentik": "kreeper-20001ec06",
+    "console": "console-20261216-kreepai-header-a"
+  },
+  "recoveryManifestSha256": {
+    "console": "f81ef75565071bb50063c76663f1429e1dd3c87f943a7fc1a4f26732e2e87680",
+    "qingzhou": "66b60f09805c537ee9656215f9287c052367ba68cc73af789a1abfd041d69d25",
+    "marketing": "1b67e2494b3dc277ba829721861fc8e88ed784f67d79b6d738d050cf2f7c2c19",
+    "openstock": "aa9ab417beeee4597961741bff422466e8b8f0616809ac9107d8eb6e1abae889",
+    "authentik": "fc3cae80f5cc721e97cd9d6226b86ff3cbe53a92d5182df9ac210973c04576fe"
+  },
+  "offsiteVerified": true,
+  "tests": {
+    "openstock": 331,
+    "openstockSkipped": 4,
+    "adapter": 32,
+    "marketing": 104,
+    "authentik": 381,
+    "qingzhou": 248,
+    "qingzhouGo": "passed"
+  },
+  "verification": {
+    "origin": {
+      "phase": "origin",
+      "release": "console-20261216-controls-a",
+      "assets": 800,
+      "routes": 8,
+      "missingAsset": 404
+    },
+    "consolePublic": {
+      "phase": "public",
+      "release": "console-20261216-controls-a",
+      "assets": 19,
+      "routes": 8,
+      "missingAsset": 404
+    },
+    "otherPublicChecks": {
+      "routes": 4,
+      "matched": 41,
+      "hosts": {
+        "proxy.kreeper.cc": 6,
+        "marketing.kreeper.cc": 6,
+        "stock.kreeper.cc": 5,
+        "oidc.kreeper.cc": 8,
+        "console.kreeper.cc": 16
+      }
+    },
+    "publicChromium": {
+      "widths": [
+        390,
+        1280
+      ],
+      "cases": 16,
+      "pages": [
+        "stock/sign-in",
+        "proxy/#/login",
+        "marketing/",
+        "oidc/if/flow/default-authentication-flow/",
+        "console/openstock/dashboard",
+        "console/kreeproxy/login",
+        "console/marketing",
+        "console/authentik"
+      ],
+      "textWeight": 400,
+      "primaryWeight": 500,
+      "heights": [
+        44,
+        32
+      ],
+      "horizontalOverflow": false
+    },
+    "localMenus": "Chromium and WebKit with fixtures, pointer, touch, keyboard, 8px gap, edge flip, resize and Escape on OpenStock and Marketing",
+    "openstockOriginAssets": 25,
+    "authentikFiles": 3518,
+    "pendingMigrations": 0,
+    "mountsPreserved": true,
+    "unchangedContainersDuringActivation": 8
+  },
+  "retention": {
+    "rollbacksPerUnit": 3,
+    "retainedFiles": 4540,
+    "verifiedCrossReleaseURLs": 497,
+    "compatibilityURLs": 474,
+    "verifiedBaselines": 17,
+    "dangling": 0,
+    "freeBytes": 51274874880,
+    "cleanupDeltaBytes": 14637584384,
+    "removedPaths": 7,
+    "removedImageTags": 4
+  },
+  "limits": [
+    "No production authenticated writes, physical iOS checks or full restore drill.",
+    "The pre-existing OpenStock Vercel Analytics script request resolves to HTML on OCI.",
+    "Six pre-existing containers still lack log rotation."
+  ]
+}

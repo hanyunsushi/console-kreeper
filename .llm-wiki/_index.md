@@ -5,6 +5,7 @@ updated: 2026-11-06
 
 [Project Authority](../agent.md)
 
+- [2026-12-16 控件与字体双端发布](guides/console-20261216-controls-release.json)
 - [周快捷跨月修复](guides/marketing-week-presets-release-20261102.json) - 上周/本周完整七天、生产验收与恢复保留。
 
 
