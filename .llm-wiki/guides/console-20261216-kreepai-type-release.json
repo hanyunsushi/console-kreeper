@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "version": "0.2.29",
+  "upstream": "b0d97176144fddc6e860a011bb43e10397650165",
+  "source": "61b0d04ae2c1e8ec97e6efb141b349e90c910ef5",
+  "sourceArchiveSha256": "143fb91d7c765edfe397614f61593b911870dc38645deb7a73367b9f044b2f28",
+  "testFixtureCommit": "5488a78ff58b5e960cb26ab8e6a393a66027a39e",
+  "standalone": {
+    "activeImage": "sha256:bc44cd853557f969c4f54526a20fd614cff81164ed6c777704af12ec5b3614cb",
+    "previousImage": "sha256:39887eb53f9853c28dec51d23379c62ddfc9d49a48e87ccf471d306c589bb4f1",
+    "rollbackTag": "sub2api-custom:codex-pre-type-20261216T052728Z",
+    "recovery": "/home/ubuntu/oci-recovery/sub2api/20261216T051553Z",
+    "recoveryManifest": "5e0bb782faec0df81f70e1fc99397412250a63b1416277e5baef415377d4df0a",
+    "healthy": true,
+    "restarts": 0,
+    "logRotation": {
+      "maxSize": "10m",
+      "maxFile": 3
+    },
+    "originRoutes": 7,
+    "publicRoutes": 7,
+    "matchingEntryAssets": 6,
+    "legacyAssetsVerified": 845
+  },
+  "console": {
+    "release": "console-20261216-kreepai-type-a",
+    "previous": "console-20261213-kreeproxy-ui-a",
+    "manifest": "a1947f00382a23b5110d30a74941e5e0897683cd9d7a0711bfbcb522ccb47808",
+    "manifestFiles": 1235,
+    "unchangedFiles": 1036,
+    "kreepaiFiles": 196,
+    "originRoutes": 8,
+    "publicRoutes": 8,
+    "originAssets": 213,
+    "publicAssets": 19,
+    "missingAssetStatus": 404,
+    "recovery": "/home/ubuntu/oci-recovery/console/20261216T051226Z",
+    "recoveryManifest": "ca3f0a28763bfacbaab52f512ad6870d8994bd24b2434154c1c10203826cc6eb"
+  },
+  "offsiteChecksumsVerified": true,
+  "unchangedOtherContainers": 11,
+  "mountsPreserved": true,
+  "validation": {
+    "cleanArchiveTestFiles": 423,
+    "testsPassed": 3521,
+    "productionBuilds": [
+      "standalone",
+      "pinned microfrontend"
+    ],
+    "publicChecks": "Chromium login pages at widths 1280 and 390 loaded IBM Plex Sans SC with 400-weight submit buttons and no horizontal overflow. Both stylesheets and eight font responses matched the builds."
+  },
+  "retention": {
+    "standaloneRollbacks": 3,
+    "consoleRollbacks": 3,
+    "retainedFilesVerified": 4937,
+    "compatibilityUrlsVerified": 470,
+    "compatibilityProvider": "console-20261213-kreepai-v029-a",
+    "retiredRelease": "console-20261202-hoa-quota-a",
+    "retiredUrlChecks": 9,
+    "verifiedRecoveryBaselines": 11,
+    "expiredImageTags": 3,
+    "exclusiveIntermediateImages": 15,
+    "danglingImages": 0
+  },
+  "acceptanceLimits": "Authenticated production actions, physical iOS devices and a full restore startup drill were outside this release check."
+}
