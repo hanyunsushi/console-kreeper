@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-17",
+  "release": {
+    "id": "console-20261217-loading-a",
+    "base": "console-20261216-controls-a",
+    "manifestSha256": "dbd17791483de26bfc17ef213d30d5f6f695c4d1ca5dd23ad8a7db340268e727",
+    "files": 840,
+    "counts": {
+      "openstock": 32,
+      "kreeproxy": 99,
+      "marketing": 27,
+      "authentik": 438,
+      "kreepai": 196
+    }
+  },
+  "applicationCommits": {
+    "console": "d124cd5971134d1fc7273af841bd41f3de67ea24",
+    "qingzhou": "91f2c5078ddf20a5fedfef937a472683145a3b28",
+    "authentik": "427b6da01b115d20d02ae1bc812028a2c0eea179",
+    "openstock": "c4824cd74b15f9a695cfe18b7d123f0f026c8d15",
+    "marketing": "358b42bcbc28c71c05fde465f27e6919d788f93d",
+    "sub2api": "242f1f5b647bdb62b0a8ecbfb1eab33cc8fe80f8"
+  },
+  "designSystem": {
+    "source": "faa7be3fabcbce49c4196f905858646fe6f65aaa",
+    "publishedMain": "c34cae45302f3bc3b37c2087a85a2c85d06da243"
+  },
+  "standaloneArtifacts": {
+    "sub2api": "sha256:3a05af873353228accf90fdc5b95ab19fbe0387ff23052405a0a300947dff341",
+    "openstock": "sha256:79a4233570aca4bf8afd4c14543dca2911a833dad898d84e23a028149fd97692",
+    "authentik": "sha256:e084b66163df5cd37491269f2b17dab2e5787a52e8f20267c0e3044c1a721a6c",
+    "marketing": "sha256:6ed6e008718febc5203b16c9a86d1d8092d20c76cbc03003a7c95b570b09b3a7",
+    "qingzhou": "fff34843359a58be45731eb4f330d4bfcc924a217ab57d8b4fbb66d67d533058"
+  },
+  "standaloneBuilds": {
+    "openstock": "Jpz7FMpO5tGemm5Tj43mP 15.5.28",
+    "marketing": "marketing-dashboard:loading-358b42b",
+    "qingzhou": "v0.2.80",
+    "authentik": "2026.11.0-rc1-kreeper-427b6da01",
+    "sub2api": "0.2.29"
+  },
+  "previous": {
+    "openstock": "openstock-openstock:rollback-loading-20261217-7715523",
+    "marketing": "marketing-dashboard:controls-94516c2",
+    "sub2api": "sub2api-custom:codex-pre-loading-20261217T042151Z",
+    "qingzhou": "/opt/qingzhou/backups/loading-20261217-91f2c50",
+    "authentik": "kreeper-bbcb938f6",
+    "console": "console-20261216-controls-a"
+  },
+  "recoveryManifestSha256": {
+    "console": "02d64067cd00d976e7c729ad01465fa7e09e754419a5ca89fe91c17de16ba03c",
+    "qingzhou": "ed36359d72cd9806d3a44c850955477b364cf5585647d6d18839bc32ad427973",
+    "marketing": "fd7f0a5a8fac3618ec197b193e8059a11594d6135364f9f59f6c63a8adbfb23e",
+    "openstock": "a96c323b2d49dd8053d321fc70166b44a549d7f2974bcad3cf2499bc2a10eeeb",
+    "sub2api": "98e14f13c2464d5c3e662eae395a405850cd51b21fd39c197122b7aecc96f366",
+    "authentik": "e215d9c1d47a1c4e32c0959e6c47eac49b900518c96eded61413878e4e67eb5e"
+  },
+  "offsiteVerified": true,
+  "tests": {
+    "console": 82,
+    "sub2api": 3528,
+    "openstock": 331,
+    "openstockSkipped": 4,
+    "openstockAdapter": 32,
+    "marketingPageReadiness": 14,
+    "authentik": 381,
+    "qingzhou": 248,
+    "qingzhouGo": "passed",
+    "designSystem": 105
+  },
+  "verification": {
+    "origin": {
+      "phase": "origin",
+      "release": "console-20261217-loading-a",
+      "assets": 801,
+      "routes": 8,
+      "missingAsset": 404
+    },
+    "consolePublic": {
+      "phase": "public",
+      "release": "console-20261217-loading-a",
+      "assets": 19,
+      "routes": 8,
+      "missingAsset": 404
+    },
+    "otherPublicChecks": {
+      "routes": 5,
+      "matched": 51,
+      "hosts": {
+        "proxy.kreeper.cc": 6,
+        "marketing.kreeper.cc": 6,
+        "stock.kreeper.cc": 5,
+        "oidc.kreeper.cc": 8,
+        "console.kreeper.cc": 20,
+        "ai.kreeper.cc": 6
+      }
+    },
+    "publicChromium": {
+      "widths": [
+        390,
+        1280
+      ],
+      "cases": 20,
+      "pages": [
+        "ai.kreeper.cc/home",
+        "console.kreeper.cc/authentik",
+        "console.kreeper.cc/kreepai/home",
+        "console.kreeper.cc/kreeproxy/login",
+        "console.kreeper.cc/marketing",
+        "console.kreeper.cc/openstock/dashboard",
+        "marketing.kreeper.cc/",
+        "oidc.kreeper.cc/if/flow/default-authentication-flow/",
+        "proxy.kreeper.cc/#/login",
+        "stock.kreeper.cc/sign-in"
+      ],
+      "embeddedSamples": 10,
+      "peakVisiblePageLoaders": 1,
+      "embeddedLoaderRunsPerCase": 1,
+      "embeddedLoaderColor": "#000000",
+      "embeddedMaxCenterErrorPx": 0,
+      "localeMenuWeight": 400,
+      "localeMenuCases": 4,
+      "horizontalOverflow": false,
+      "rechecked": 8
+    },
+    "openstockOriginAssets": 25,
+    "legacyAIAssets": 1112,
+    "authentikFiles": 3518,
+    "pendingMigrations": 0,
+    "mountsPreserved": true,
+    "unchangedContainersDuringActivation": 7
+  },
+  "retention": {
+    "rollbacksPerUnit": 3,
+    "retainedFiles": 4148,
+    "verifiedCrossReleaseURLs": 484,
+    "compatibilityURLs": 470,
+    "verifiedBaselines": 20,
+    "dangling": 0,
+    "healthyContainers": 12,
+    "freeBytes": 52116312064,
+    "freeBytesBeforeRelease": 51191271424,
+    "cleanupDeltaBytes": 11549278208,
+    "removedPaths": 9,
+    "removedImageTags": 5,
+    "removedIntermediateImages": 8
+  },
+  "limits": [
+    "Anonymous public checks only. No physical iOS run, production authenticated writes or full restore drill.",
+    "Initial parallel sampling timed out on the embedded AI home and sampled three standalone pages before readiness. Readiness-based rechecks passed.",
+    "The pre-existing OpenStock Vercel Analytics script request resolves to HTML on OCI.",
+    "Six existing containers have unbounded logs. OpenStock MongoDB log exceeds 100 MiB.",
+    "Marketing has no Git remote. Its private bundle is stored offsite."
+  ]
+}

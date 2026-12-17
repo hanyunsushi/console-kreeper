@@ -1,8 +1,14 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-11-23
-baseline_commit: 8548156f782dfbe408085f492499b78604ad65c5
+updated: 2026-12-17
+baseline_commit: d124cd5971134d1fc7273af841bd41f3de67ea24
 ---
+
+## 页面加载、占位图与菜单文字
+
+[设计系统接入](guides/host-design-system.md)记录加载、空状态和下拉菜单实现。发布源码 `d124cd5971134d1fc7273af841bd41f3de67ea24`，Console 版本 `console-20261217-loading-a`。见[完整发布回执](guides/console-20261217-loading-release.json)。
+
+五个嵌入项目在公网 Chromium 390px 和 1280px 共 10 组首屏采样中各出现一次黑色点阵，中心偏移最大为 0px。AI 首页首次并行采样超时，等到正文就绪后复测通过。源站 801 个资源、公网 19 个入口资源及各 8 条路由通过。独立站及字体等另核对 51 个响应。清理后复验 4,148 个保留文件和 484 条跨版本引用，其中 470 条使用兼容地址。设计系统已合入 agent-skills 主分支 `c34cae453`。
 
 # 侧栏切页与 OpenStock 入场发布
 
