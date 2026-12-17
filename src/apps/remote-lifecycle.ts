@@ -23,3 +23,10 @@ export async function waitForRemoteAssets<T>(work: Promise<T>, signal: AbortSign
   try { return await Promise.race([work, limit]) }
   finally { clearTimeout(timer); signal.removeEventListener('abort', abort) }
 }
+
+// 加载反馈：各路由只能结束自己的等待。清空集合后，旧回调不会影响重试。
+export function beginPageWait(pending: Set<symbol>) {
+  const id = Symbol()
+  pending.add(id)
+  return () => { pending.delete(id) }
+}

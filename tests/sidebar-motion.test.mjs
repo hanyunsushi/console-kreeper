@@ -54,6 +54,21 @@ test('adjacent project routes share one hover list while named groups stay separ
   assert.ok(lists[1][1].includes('data-console-route="/settings"'))
 })
 
+test('drawer starts regular labels at the shared rail closed state, not project titles', async t => {
+  const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom' })
+  t.after(() => server.close())
+  const { SidebarMotion } = await server.ssrLoadModule('/src/components/sidebar-motion-react.tsx')
+  const render = animateOnMount => renderToStaticMarkup(React.createElement(SidebarMotion, {
+    host: { closest: () => null }, animateOnMount, collapsed: false, expandedKeys: [],
+    options: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }, { key: 'p', label: 'Project', sidebarProject: true }],
+    select() {}, toggle() {},
+  }))
+  const hiddenLabels = /class="n-menu-item-content-header"[^>]*style="opacity:0;transform:translateX\(-20px\)"/g
+  assert.equal([...render(true).matchAll(hiddenLabels)].length, 2)
+  assert.equal([...render(false).matchAll(hiddenLabels)].length, 0)
+  assert.match(render(true), /class="n-menu-item-content-header sidebar-project-copy"><strong>Project<\/strong>/)
+})
+
 // 真正渲染Host入口，验证只有选中才Fill且保留宿主路由元数据。
 test('host SF home entry keeps route metadata and switches only on selection', async t => {
   const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom' })

@@ -91,6 +91,18 @@ test('touch sidebar reserves a real right gutter and the fixed footer follows th
   assert.doesNotMatch(shell, /64px \+ var\(--shell-safe-bottom\)/)
 })
 
+test('mobile drawer reuses the rail text reveal without changing desktop rail motion', () => {
+  const shell = read('src/components/KreeperShell.vue')
+  const bridge = read('src/components/KreeperSidebarMenu.vue')
+  const motion = read('src/components/sidebar-motion-react.tsx')
+  assert.match(shell, /:animate-on-mount="true"/)
+  assert.match(bridge, /animateOnMount\?:boolean/)
+  assert.match(bridge, /animateOnMount:props\.animateOnMount/)
+  assert.match(motion, /useState\(!props\.animateOnMount\)/)
+  assert.match(motion, /animate=\{props\.collapsed\?'closed':mountRevealOpen\?'open':'closed'\}/)
+  assert.match(motion, /Drawer每次挂载时也从closed进入open/)
+})
+
 test('only the OpenStock portal root opts out of its separate topbar surface', () => {
   const shell = read('src/components/KreeperShell.vue')
   assert.match(shell, /#console-application-topbar > :deep\(\.openstock-topbar-actions\)\s*\{\s*background: transparent/)

@@ -30,7 +30,7 @@
           @account-select="handleAccountSelect"
           @topbar-action="handleTopbarAction"
         >
-          <template #brand-version><ProjectVersion :version="footerVersion.version ?? ''" :label="footerVersion.label" :status="remoteVersionStatus" :update-available="updateAvailable" :can-check="session?.isAdmin === true" @check="checkProjectVersion" /></template>
+          <template #brand-version><ProjectVersion :key="project?.key ?? 'console'" :version="footerVersion.version ?? ''" :label="footerVersion.label" :status="remoteVersionStatus" :update-available="updateAvailable" :can-check="session?.isAdmin === true" @check="checkProjectVersion" /></template>
           <router-view @presentation="setPresentation" @ready="setReady" @navigation="setNavigation" />
         </KreeperShell>
       </n-dialog-provider>

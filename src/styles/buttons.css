@@ -7,7 +7,7 @@
   padding: 0 var(--button-padding-inline) !important;
   font-size: var(--button-font-size) !important;
   line-height: var(--button-line-height) !important;
-  font-weight: 500 !important;
+  font-weight: var(--button-font-weight, 500) !important;
   letter-spacing: 0;
   border-radius: var(--r-control) !important;
   --button-press-offset: 0px;
@@ -64,26 +64,8 @@
   background: var(--accent-arc-hover) !important;
   border-color: var(--accent-arc-hover) !important;
 }
-/* 普通按钮 / 标准默认弧边按钮：共用中性ring；Dialog的ghost取消动作同样使用默认弧边。 */
-.n-button.action-button,
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { min-height:var(--button-height) !important; height:var(--button-height) !important; padding:0 var(--button-padding-inline) !important; border-radius:8px !important; border:0 !important; font-size:var(--button-font-size); font-weight:500; line-height:var(--button-line-height); letter-spacing:0; transition:color var(--button-hover-duration) var(--button-hover-easing),background-color var(--button-hover-duration) var(--button-hover-easing),box-shadow var(--button-hover-duration) var(--button-hover-easing),opacity .2s ease !important; }
-.n-button.action-button--normal,
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { --action-button-bg: var(--button-surface); --action-button-fg: var(--text-2); --action-button-border: var(--border); --action-button-bg-hover: var(--card-hover); --action-button-fg-hover: var(--text-2); --action-button-border-hover: var(--border); --n-border: 0 solid transparent !important; --n-border-hover: 0 solid transparent !important; --n-border-focus: 0 solid transparent !important; --n-border-pressed: 0 solid transparent !important; background:var(--action-button-bg) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
-.n-button.action-button--normal:not(.n-button--disabled):not(:disabled):is(:hover, :active, .n-button--pressed),
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):hover:not(.n-button--disabled) { background:var(--action-button-bg-hover) !important; color:var(--action-button-fg-hover) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
-.n-button.action-button--normal:focus-visible:not(.n-button--disabled),
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):focus-visible:not(.n-button--disabled) { background:var(--action-button-bg-hover) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 2px var(--border-strong) !important; }
-/* 标准默认弧边按钮：按下复用悬浮色，不下沉、不变深；Dialog ghost取消动作也遵循同一合同。 */
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) {
-  --n-color-pressed: var(--action-button-bg-hover) !important;
-  --n-text-color-pressed: var(--action-button-fg-hover) !important;
-  --n-border-pressed: 0 solid transparent !important;
-}
-/* 标准默认弧边按钮：灰色高亮沿300ms ease进出，常态/悬浮保持1px中性边框；键盘焦点独立。 */
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { border-radius:var(--r-control) !important; }
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border) { --action-button-bg-hover: var(--card-hover); --action-button-border-hover: var(--border); }
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):not(.n-button--disabled):not(:disabled):is(:hover, :active, .n-button--pressed) { background:var(--action-button-bg-hover) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
-.n-button.n-button--default-type:where(:not(.n-button--secondary):not(.action-button)):where(:not(.n-button--ghost), .n-dialog__action > .n-button--ghost):has(> .n-button__border):not(.n-button--disabled):not(:disabled):focus-visible { background:var(--action-button-bg-hover) !important; box-shadow:0 0 0 2px var(--border-strong) !important; }
+/* 强调按钮：保留原8px圆角和几何，不将普通按钮的迁移套到主动作。 */
+.n-button.action-button--emphasis { border-radius: 8px !important; border: 0 !important; }
 /* 强调按钮 / 悬浮效果：原蓝色提亮与1→2px外ring共用300ms ease进出，不叠加白色内光、不改变布局。 */
 .n-button.action-button--emphasis { --action-button-bg: var(--accent); --action-button-fg: #fff; --action-button-border: var(--accent); --action-button-bg-hover: var(--accent-button-hover); --action-button-border-hover: var(--accent-button-hover); --n-border: 0 solid transparent !important; --n-border-hover: 0 solid transparent !important; --n-border-focus: 0 solid transparent !important; --n-border-pressed: 0 solid transparent !important; background:var(--action-button-bg) !important; color:var(--action-button-fg) !important; box-shadow:0 0 0 1px var(--action-button-border) !important; }
 .n-button.n-button--primary-type.action-button--emphasis { transition: background-color var(--button-hover-duration) var(--button-hover-easing), box-shadow var(--button-hover-duration) var(--button-hover-easing), opacity .2s ease !important; }
@@ -114,7 +96,8 @@ button.n-button--pressed:not(.n-button--disabled) { transform: none !important; 
   min-height: var(--button-height);
   padding: 0 var(--button-padding-inline) !important;
   font-size: var(--button-font-size);
-  font-weight: 500;
+  --button-font-weight: 400;
+  font-weight: var(--button-font-weight);
   line-height: var(--button-line-height);
   background: transparent;
   border: 0 !important;
@@ -130,3 +113,74 @@ button.n-button--pressed:not(.n-button--disabled) { transform: none !important; 
   .n-button { --button-height: 44px; min-width: 44px; }
 }
 
+/* 纯文本按钮：标准版只变字色。弧边灰底变体也承接旧有边框按钮；不命中顶栏、主动作或独立删除变体。 */
+button.text-button,
+button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding-inline);
+  border: 0 !important;
+  border-radius: var(--text-button-radius, 8px) !important;
+  background: var(--text-button-surface, transparent) !important;
+  box-shadow: none !important;
+  color: var(--text-button-color, var(--text-button-fg, #000)) !important;
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  --button-font-weight: 400;
+  font-weight: var(--button-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--button-hover-duration) var(--button-hover-easing), background-color var(--button-hover-duration) var(--button-hover-easing) !important;
+}
+
+/* 纯文本按钮 / 悬浮效果：18px弧边仅画在现有按钮盒内，无边线、阴影或位移。 */
+button.text-button.text-button--hover-surface,
+button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)) {
+  --text-button-radius: var(--r-control);
+  --text-button-hover-surface: var(--card-hover);
+}
+
+button.n-button:where(.text-button, :not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)) > :is(.n-button__border, .n-button__state-border) {
+  display: none !important;
+}
+
+/* 纯文本按钮：显式危险语义仍以红色前景表达，不恢复红色边框或底面。 */
+button.text-button.text-button--danger,
+button.n-button--error-type:where(:not(.delete-button):has(> .n-button__border)) {
+  --text-button-fg: var(--danger);
+  --text-button-hover-fg: var(--danger);
+}
+
+button.text-button:not(:disabled, .n-button--disabled):is(:active, .n-button--pressed),
+button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)):not(:disabled, .n-button--disabled):is(:active, .n-button--pressed) {
+  --text-button-color: var(--text-button-hover-fg, var(--text-2));
+  --text-button-surface: var(--text-button-hover-surface, transparent);
+}
+@media (hover: hover) {
+  button.text-button:not(:disabled, .n-button--disabled):hover,
+  button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)):not(:disabled, .n-button--disabled):hover {
+    --text-button-color: var(--text-button-hover-fg, var(--text-2));
+    --text-button-surface: var(--text-button-hover-surface, transparent);
+  }
+}
+button.text-button:not(:disabled, .n-button--disabled):focus-visible,
+button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)):not(:disabled, .n-button--disabled):focus-visible {
+  outline: 2px solid var(--text-button-focus, var(--accent));
+  outline-offset: 2px;
+}
+button.text-button:is(:disabled, .n-button--disabled),
+button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)):is(:disabled, .n-button--disabled) {
+  --text-button-color: var(--text-button-hover-fg, var(--text-2));
+  opacity: .45;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  button.text-button { --button-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.text-button,
+  button.n-button:where(:not(.n-button--primary-type, .delete-button, .topbar-language-reference-trigger):is(.action-button--normal, .default-arc-button, :has(> .n-button__border), .n-dialog__action > .n-button--default-type)) { transition: none !important; }
+}

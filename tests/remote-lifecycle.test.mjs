@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { childPathFromRoute, pageKeyFromRoute, hostPathFromChild, canonicalProjectPath } from '../src/apps/routes.ts'
-import { enqueueRemoteOperation, waitForRemoteAssets } from '../src/apps/remote-lifecycle.ts'
+import { beginPageWait, enqueueRemoteOperation, waitForRemoteAssets } from '../src/apps/remote-lifecycle.ts'
 import { waitForFontLoads } from '../src/utils/content-fonts.ts'
 
 test('both namespaces retain nested paths, query strings, fragments and correct default pages', () => {
@@ -62,4 +62,19 @@ test('abandoning or timing out on asset loading does not block another mount', a
   await assert.rejects(waiter, /已取消/)
   assert.equal(await mount, 'next project')
   await assert.rejects(waitForRemoteAssets(pending, new AbortController().signal, 5), /超时/)
+})
+
+test('one route loader survives overlapping waits, duplicate release and stale retry cleanup', () => {
+  const pending = new Set()
+  const first = beginPageWait(pending)
+  const second = beginPageWait(pending)
+  first()
+  first()
+  assert.equal(pending.size, 1)
+  pending.clear()
+  const retry = beginPageWait(pending)
+  second()
+  assert.equal(pending.size, 1)
+  retry()
+  assert.equal(pending.size, 0)
 })

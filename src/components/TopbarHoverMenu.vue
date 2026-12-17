@@ -33,48 +33,24 @@
       </button>
     </div>
     <slot v-else name="trigger" :open="props.open" :filled="props.open && triggerActivated" />
-    <span
-      v-if="props.open"
-      class="topbar-hover-menu-hit-bridge"
-      :class="{ 'is-positioned': panelPositioned }"
-      :style="panelStyle"
-      aria-hidden="true"
-    />
-    <Transition name="topbar-menu" :duration="{ enter: 300, leave: 0 }" @after-leave="resetPanelPosition">
-      <div
-        v-if="props.open"
-        ref="panelRef"
-        class="topbar-hover-menu-panel"
-        :class="{ 'is-positioned': panelPositioned }"
-        :style="panelStyle"
-        role="menu"
-        :aria-label="props.splitLabel ? `${props.splitLabel} · ${splitMode === 'hover' ? '悬浮菜单' : '点击菜单'}` : undefined"
-        :data-split-menu="props.splitLabel ? splitMode : undefined"
-        @pointerenter="openMenu"
-        @pointerleave="handlePointerLeave"
-      >
-        <div class="topbar-hover-menu-panel-content">
-          <template v-for="option in menuOptions" :key="String(option.key)">
-            <div v-if="option.type === 'divider'" class="topbar-hover-menu-divider" role="separator" />
-            <button
-              v-else
-              type="button"
-              class="topbar-hover-menu-option"
-              role="menuitem"
-              @click="selectOption(String(option.key))"
-            >
-              <component :is="option.icon" v-if="option.icon" class="topbar-hover-menu-option-icon" aria-hidden="true" />
-              <span>{{ option.label }}</span>
-            </button>
-          </template>
-        </div>
-      </div>
-    </Transition>
+    <FloatingPanel ref="panelRef" :open="props.open" :owner="rootRef" :anchor="anchor"
+      :bridge="splitMode !== 'click' && props.trigger !== 'click'" role="menu"
+      :label="props.splitLabel ? `${props.splitLabel} · ${splitMode === 'hover' ? '悬浮菜单' : '点击菜单'}` : undefined"
+      @dismiss="closeMenu" @escape="handleMenuEscape" @focusout="handleFocusOut" @leave="handlePointerLeave">
+      <template v-for="option in menuOptions" :key="String(option.key)">
+        <div v-if="option.type === 'divider'" class="topbar-hover-menu-divider" role="separator" />
+        <button v-else type="button" class="topbar-hover-menu-option" role="menuitem" @click="selectOption(String(option.key))">
+          <component :is="option.icon" v-if="option.icon" class="topbar-hover-menu-option-icon" aria-hidden="true" />
+          <span>{{ option.label }}</span>
+        </button>
+      </template>
+    </FloatingPanel>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import FloatingPanel from './FloatingPanel.vue'
 
 export interface TopbarHoverMenuOption {
   label?: string
@@ -88,61 +64,24 @@ const props = withDefaults(defineProps<{
   open: boolean
   splitLabel?: string
   hoverOptions?: TopbarHoverMenuOption[]
+  trigger?: 'hover' | 'click'
 }>(), {})
 const emit = defineEmits<{ open: []; close: []; select: [key: string] }>()
 
 const rootRef = ref<HTMLElement | null>(null)
-const panelRef = ref<HTMLElement | null>(null)
-const panelPositioned = ref(false)
-const panelStyle = ref<Record<string, string>>({})
+const panelRef = ref<InstanceType<typeof FloatingPanel> | null>(null)
 const splitMode = ref<'hover' | 'click' | null>(null)
 const triggerActivated = ref(false)
 const menuOptions = computed(() => props.splitLabel && splitMode.value === 'hover'
   ? props.hoverOptions ?? []
   : props.options)
-let positionFrame: number | undefined
+const anchor = computed(() => props.splitLabel
+  ? rootRef.value?.querySelector<HTMLElement>(splitMode.value === 'hover' ? '.topbar-split-label' : '.topbar-split-toggle') ?? null
+  : rootRef.value)
 
-function resetPanelPosition() {
-  panelPositioned.value = false
-  panelStyle.value = {}
+function inside(node: Node | null) {
+  return !!node && (rootRef.value?.contains(node) || panelRef.value?.contains(node))
 }
-
-function positionPanel() {
-  const root = rootRef.value
-  const panel = panelRef.value
-  if (!root || !panel) return
-
-  const rootRect = root.getBoundingClientRect()
-  const anchor = props.splitLabel
-    ? root.querySelector<HTMLElement>(splitMode.value === 'hover' ? '.topbar-split-label' : '.topbar-split-toggle') ?? root
-    : root
-  const anchorRect = anchor.getBoundingClientRect()
-  const panelRect = panel.getBoundingClientRect()
-  const gutter = 8
-  const centeredLeft = anchorRect.left + anchorRect.width / 2 - panelRect.width / 2
-  const maxLeft = Math.max(gutter, window.innerWidth - panelRect.width - gutter)
-  const viewportLeft = Math.min(Math.max(centeredLeft, gutter), maxLeft)
-
-  panelStyle.value = {
-    '--topbar-menu-left': `${viewportLeft - rootRect.left}px`,
-    '--topbar-menu-top': `${rootRect.height + 8}px`,
-    '--topbar-menu-bridge-width': `${panelRect.width}px`,
-  }
-  panelPositioned.value = true
-}
-
-function schedulePosition() {
-  if (positionFrame !== undefined) window.cancelAnimationFrame(positionFrame)
-  positionFrame = window.requestAnimationFrame(() => {
-    positionFrame = undefined
-    positionPanel()
-  })
-}
-
-function handleViewportResize() {
-  if (props.open) schedulePosition()
-}
-
 function openMenu() {
   emit('open')
 }
@@ -153,13 +92,14 @@ function closeMenu() {
 }
 
 function handleTriggerEnter() {
-  if (!props.splitLabel) openMenu()
+  if (!props.splitLabel && props.trigger !== 'click') openMenu()
 }
 
 // 悬浮下拉菜单 / 卡片SVG：点击（含原生键盘激活）才填充；面板选项不重开触发器。
 function handleTriggerClick(event: MouseEvent) {
   if (props.splitLabel || panelRef.value?.contains(event.target as Node)) return
   if (!(event.target instanceof Element) || !event.target.closest('button, [role="button"]')) return
+  if (props.trigger === 'click' && props.open) { closeMenu(); return }
   triggerActivated.value = true
   openMenu()
 }
@@ -179,49 +119,28 @@ function toggleSplitClick() {
   openMenu()
 }
 
-function handlePointerLeave(event?: PointerEvent) {
-  if (props.splitLabel && (splitMode.value === 'click'
-    || (event?.relatedTarget && rootRef.value?.contains(event.relatedTarget as Node)))) return
-  scheduleClose()
+function handlePointerLeave(event: PointerEvent) {
+  if (splitMode.value !== 'click' && props.trigger !== 'click' && !inside(event.relatedTarget as Node | null)) closeMenu()
 }
 
-function handleOutsidePointer(event: PointerEvent) {
-  if (props.splitLabel && props.open && !rootRef.value?.contains(event.target as Node)) closeMenu()
-}
-
-function scheduleClose() {
+function handleMenuEscape() {
+  const target = props.splitLabel ? anchor.value : rootRef.value?.querySelector<HTMLElement>('button, [tabindex]')
+  target?.focus()
   closeMenu()
 }
 
 function handleFocusOut(event: FocusEvent) {
-  const nextTarget = event.relatedTarget as Node | null
-  if (!nextTarget || !(event.currentTarget as HTMLElement).contains(nextTarget)) scheduleClose()
+  if (props.open && !inside(event.relatedTarget as Node | null)) closeMenu()
 }
 
 function selectOption(key: string) {
   emit('select', key)
 }
 
-watch(() => props.open, async (open) => {
+watch(() => props.open, open => {
   if (!open) {
     triggerActivated.value = false
     splitMode.value = null
-    resetPanelPosition()
-    return
   }
-  await nextTick()
-  schedulePosition()
-})
-// 下拉选择菜单 / 悬浮下拉菜单：切换独立菜单内容后按对应触发区重新定位，沿用视口夹取与命中桥。
-watch([splitMode, () => props.options, () => props.hoverOptions], handleViewportResize, { flush: 'post' })
-
-onMounted(() => {
-  window.addEventListener('resize', handleViewportResize)
-  document.addEventListener('pointerdown', handleOutsidePointer)
-})
-onBeforeUnmount(() => {
-  if (positionFrame !== undefined) window.cancelAnimationFrame(positionFrame)
-  window.removeEventListener('resize', handleViewportResize)
-  document.removeEventListener('pointerdown', handleOutsidePointer)
 })
 </script>

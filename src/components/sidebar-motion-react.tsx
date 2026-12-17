@@ -1,5 +1,5 @@
 // 侧边栏 / 组件绘制动画：运行用户附件的React Motion实现；Vue只传入菜单数据/路由事件。
-import React, { Children, cloneElement, forwardRef, isValidElement, createContext, useContext, useId, useState, useRef, useLayoutEffect, useImperativeHandle, useMemo, type HTMLAttributes, type ReactNode, type ReactElement, type MouseEvent, type Ref } from 'react'
+import React, { Children, cloneElement, forwardRef, isValidElement, createContext, useContext, useId, useState, useEffect, useRef, useLayoutEffect, useImperativeHandle, useMemo, type HTMLAttributes, type ReactNode, type ReactElement, type MouseEvent, type Ref } from 'react'
 import { motion, AnimatePresence, MotionContext, useReducedMotion, type HTMLMotionProps, type Variants } from 'framer-motion'
 import { createPortal } from 'react-dom'
 import { render as renderVue, h, type VNodeChild } from 'vue'
@@ -150,7 +150,7 @@ function VueContent({item,icon=false}:{item:MenuOption;icon?:boolean}) {
  },[item,icon])
  return <span ref={ref}/>
 }
-// 侧边栏 / 组件绘制动画：只桥接原整栏的variant祖先；由原Motion父级安排30ms错峰，不逐项自控或重写延迟。
+// 侧边栏 / 组件绘制动画：桌面与抽屉都由同一Motion父级安排30ms错峰；逐项指定animate会绕过这一顺序。
 const RailVariantContext=createContext<React.ContextType<typeof MotionContext>>({})
 function RailVariantScope({children}:{children:ReactNode}) {
  const rail=useContext(MotionContext)
@@ -167,13 +167,16 @@ function RailLabel({item,collapsed,reduce,projectChild}:{item:MenuOption;collaps
 const ExistingRail=forwardRef<HTMLElement,{target:HTMLElement;children?:ReactNode}>(function ExistingRail({target,children},ref){useImperativeHandle(ref,()=>target,[target]);return <>{children}</>})
 const MotionRail=motion.create(ExistingRail)
 const MotionScroll=motion.create(ExistingRail)
-export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value?:string|number;projectKey?:string;collapsed:boolean;footerLabelTarget?:HTMLElement|null;expandedKeys:Array<string|number>;select:(item:MenuOption)=>void;toggle:(item:MenuOption)=>void}
+export interface SidebarMotionProps {host:HTMLElement;options:MenuOption[];value?:string|number;projectKey?:string;collapsed:boolean;footerLabelTarget?:HTMLElement|null;animateOnMount?:boolean;expandedKeys:Array<string|number>;select:(item:MenuOption)=>void;toggle:(item:MenuOption)=>void}
 type SidebarRowProps = SidebarMotionProps & { rowLayoutKey: string }
 export function SidebarMotion(props:SidebarMotionProps){
  const reduce=useReducedMotion(),uid=useId(),rail=props.host.closest<HTMLElement>('.app-sider')
+ const [mountRevealOpen,setMountRevealOpen]=useState(!props.animateOnMount)
+ useEffect(()=>{if(props.animateOnMount)setMountRevealOpen(true)},[props.animateOnMount])
  const groups=groupItems(props.options)
  const rowLayoutKey=useMemo(()=>sidebarRowLayoutKey(props.options,props.expandedKeys,props.collapsed),[props.options,props.expandedKeys,props.collapsed])
- return <MotionRail target={rail??props.host} layoutRoot initial={false} animate={props.collapsed?'closed':'open'} variants={rail?{open:{width:'264px'},closed:{width:'72px'}}:{open:{},closed:{}}} transition={reduce?{duration:0}:RAIL_TRANSITION}>
+ // 侧边栏 / 组件绘制动画：移动Drawer每次挂载时也从closed进入open；不改变Drawer自身滑入，只让菜单文字按Console顺序揭示。
+ return <MotionRail target={rail??props.host} layoutRoot initial={false} animate={props.collapsed?'closed':mountRevealOpen?'open':'closed'} variants={rail?{open:{width:'264px'},closed:{width:'72px'}}:{open:{},closed:{}}} transition={reduce?{duration:0}:RAIL_TRANSITION}>
   <motion.div variants={RAIL_CONTENT_VARIANTS}>
    <MotionScroll target={props.host.closest<HTMLElement>('nav')??props.host} layoutScroll>
    <motion.div className="n-menu motion-sidebar-menu" role="menu" variants={RAIL_STAGGER_VARIANTS}>

@@ -4,7 +4,7 @@
   <!-- 展示信息模块 / 多项目路由导航：可信构建生成SVG；标题链接承接原卡片入口，页签只控制讲解。 -->
   <div v-if="failed" class="console-remote-state console-remote-error" role="alert">
     <h2>首页暂时无法加载</h2>
-    <button class="console-topbar-action" type="button" @click="prepareHome">重新加载</button>
+    <button class="text-button text-button--hover-surface" type="button" @click="prepareHome">重新加载</button>
   </div>
   <section v-show="!failed" ref="homeRoot" class="console-home console-anatomy iso" data-theme="light" :class="{ 'qz-shift5-enter-pending': preparing }" aria-labelledby="console-home-title" v-html="pageHtml" />
 </template>

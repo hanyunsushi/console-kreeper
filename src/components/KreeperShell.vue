@@ -79,7 +79,7 @@
             </div>
             <!-- 提示信息：手机筛选空状态同样替换菜单结果区。 -->
             <div v-if="sidebarQuery.trim() && !menuOptions.length" class="sidebar-search-empty" role="status">无结果</div>
-            <KreeperSidebarMenu v-else :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" @project-select="selectProject" :default-expanded-keys="defaultExpandedKeys" @update:value="goAndClose" />
+            <KreeperSidebarMenu v-else :key="hasProjectRoutes ? 'projects' : 'single'" :value="activeKey" :project-key="activeProjectKey" :options="menuOptions" :reveal-matches="!!sidebarQuery.trim()" :animate-on-mount="true" @project-select="selectProject" :default-expanded-keys="defaultExpandedKeys" @update:value="goAndClose" />
             </div>
           </nav>
           <!-- 侧边栏折叠按钮：移动端沿用同一 footer 几何，收起即关闭 Drawer。 -->
@@ -109,7 +109,7 @@
       <header class="layout-header" :class="{ 'is-scrolled': isScrolled, 'is-menu-open': openMenu !== null, 'without-search': !headerSearch }">
         <div class="header-left">
           <!-- 悬浮菜单按钮 / 卡片SVG：SF菜单默认/展开配对，保留原按钮命中与透明状态。 -->
-          <button v-if="isMobile" class="icon-btn app-header-menu-toggle" @click="drawerShow = true" aria-label="菜单">
+          <button v-if="isMobile" class="app-header-menu-toggle topbar-button" @click="drawerShow = true" aria-label="菜单">
             <SfIcon name="menu" :filled="drawerShow" :size="22" class="app-header-menu-toggle-icon" />
           </button>
           <span class="header-title">{{ currentTitle }}</span>
@@ -117,27 +117,17 @@
         <!-- 填写框 -->
         <div v-if="headerSearch && !isMobile" class="header-search" @focusin="searchFocused = true" @focusout="searchFocused = false">
           <SfIcon name="search" :filled="searchFocused || !!searchQuery.trim()" :size="17" class="header-search-icon" />
-          <n-auto-complete
-            :value="searchQuery"
-            @update:value="searchQuery = $event ?? ''"
-            :options="searchOptions"
-            :show-empty="!!searchQuery.trim()"
-            placeholder="搜索功能"
-            clear-after-select
-            @select="handleSearchSelect"
-            @keydown.enter="openFirstSearchResult"
-          ><template #empty><span role="status">无结果</span></template></n-auto-complete>
+          <MenuSearch v-model:value="searchQuery" :options="searchOptions" placeholder="搜索功能" @select="handleSearchSelect" />
           <kbd>Ctrl K</kbd>
         </div>
         <!-- 顶栏 / 加载反馈：准备期保留整组几何并禁止交互，就绪后一次显示全部项目动作。 -->
         <div class="header-right" :aria-busy="!topbarReady || undefined" :inert="!topbarReady || undefined">
-          <!-- 顶栏 / 普通按钮 / 强调按钮 / 加载反馈：子应用提供描述；默认小点阵不改变原按钮宽度。 -->
+          <!-- 顶栏 / 纯文本按钮 / 加载反馈：子应用提供描述；默认小点阵不改变原按钮宽度。 -->
           <button
             v-for="action in topbarActions"
             :key="action.key"
             type="button"
-            class="console-topbar-action dashboard-dropdown-trigger topbar-language-reference-trigger topbar-hover-trigger"
-            :class="{ 'console-topbar-action-primary': action.variant === 'primary' }"
+            class="console-topbar-action topbar-button"
             :disabled="action.disabled || action.loading"
             :aria-busy="action.loading || undefined"
             :aria-label="action.label"
@@ -151,7 +141,7 @@
             <span v-if="action.loading" class="console-topbar-action-loading dot-matrix-loader" aria-hidden="true" />
           </button>
           <!-- 顶栏：原应用控件保持自己的Vue上下文，整组沿用Host就绪门控。 -->
-          <div :key="applicationKey" id="console-application-topbar" class="console-application-topbar" />
+          <div :key="applicationKey" ref="applicationTopbar" id="console-application-topbar" class="console-application-topbar" />
           <template v-if="!applicationHeader && isAdmin && adminQuickMenu.length">
             <TopbarHoverMenu :open="openMenu === 'admin'" :options="adminQuickMenu" @open="setMenuOpen('admin', true)" @close="setMenuOpen('admin', false)" @select="handleAdminSelect">
               <template #trigger>
@@ -184,12 +174,14 @@
 
 <script setup lang="ts">
 import { h, computed, ref, watch, onMounted, onUnmounted } from 'vue'
-import { NDrawer, NDrawerContent, NButton, NAutoComplete } from 'naive-ui'
+import { NDrawer, NDrawerContent, NButton } from 'naive-ui'
 import type { MenuOption } from 'naive-ui'
+import { styleAuthentikTopbar } from '../utils/authentik-topbar-style'
 import SfIcon from './SfIcon.vue'
 import SidebarCollapseSymbol from './SidebarCollapseSymbol.vue'
 import BrandMark from './BrandMark.vue'
 import TopbarHoverMenu from './TopbarHoverMenu.vue'
+import MenuSearch from './MenuSearch.vue'
 import type { TopbarHoverMenuOption } from './TopbarHoverMenu.vue'
 import { useMutualHoverMenu } from '../utils/topbar-menu'
 import KreeperSidebarMenu from './KreeperSidebarMenu.vue'
@@ -213,6 +205,11 @@ const props = withDefaults(defineProps<{
  searchItems?: { label: string; value: string }[]; adminQuickMenu?: TopbarHoverMenuOption[]; userMenu?: TopbarHoverMenuOption[]; topbarActions?: TopbarAction[];
 }>(), { brandHome:'/', projects:()=>[], projectKey:'', contentLayout:'content', headerSearch:true, topbarReady:true, isAdmin:false, expandedKeys:()=>['ag-ops','ag-node','ag-sys'], searchItems:()=>[], adminQuickMenu:()=>[], userMenu:()=>[], topbarActions:()=>[] })
 const emit = defineEmits<{navigate:[path:string]; accountSelect:[key:string]; collapsed:[value:boolean]; projectSelect:[key:string]; topbarAction:[key:string]}>()
+const applicationTopbar = ref<HTMLElement>()
+watch([applicationTopbar, () => props.applicationKey], ([target, key], _, onCleanup) => {
+  if (target && key === 'authentik') onCleanup(styleAuthentikTopbar(target))
+}, { flush: 'post' })
+
 const pressedAction=ref<string | null>(null)
 const searchFocused=ref(false)
 const mobileViewportQuery='(max-width: 768px)'
@@ -296,7 +293,6 @@ watch(hasProjectRoutes,()=>{sidebarQuery.value='';sidebarExpandedKeys.value=side
 function handleMenuSelect(key:string){navigate(key)}
 function goAndClose(key:string){drawerShow.value=false;navigate(key)}
 function handleSearchSelect(key:string){searchQuery.value='';navigate(key)}
-function openFirstSearchResult(){const item=searchOptions.value[0];if(item)handleSearchSelect(item.value)}
 function handleAdminSelect(key:string){closeMenu();navigate(key)}
 function handleUserSelect(key:string){closeMenu();emit('accountSelect',key)}
 // 侧边栏 / 多项目路由导航：整栏收起保留项目披露，只清空原导航的子菜单与隐藏筛选。
@@ -575,8 +571,6 @@ onUnmounted(()=>{
 }
 /* 顶栏 / 加载反馈：隐藏整组内容而非移除占位，避免逐个按钮挤动搜索与标题。 */
 .header-right[aria-busy="true"] { visibility: hidden; pointer-events: none; }
-.account-button { color: var(--text-2) !important; }
-.account-button:hover { color: var(--text) !important; }
 /* 账户头像图标：保留独立的方形底，不参与触发器背景切换。 */
 .account-button .user-avatar { border-radius: 8px !important; }
 .user-avatar {
@@ -589,17 +583,12 @@ onUnmounted(()=>{
 .app-shell.mobile .account-button { width: 34px; padding: 3px !important; }
 /* 悬浮下拉菜单：窄屏账户只显示头像，箭头不占用图标按钮空间。 */
 .app-shell.mobile .account-button :deep(.topbar-trigger-chevron) { display: none; }
-.icon-btn {
+.app-header-menu-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 42px; height: 42px; flex: 0 0 42px; padding: 10px;
-  border: 0; border-radius: 8px; background: transparent;
-  color: var(--text-3); cursor: pointer;
-  transition: color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .12s ease;
+  border: 0; border-radius: 8px; cursor: pointer;
 }
-.app-header-menu-toggle { border-color: transparent; background: transparent; box-shadow: none; }
-.app-header-menu-toggle:hover { border-color: transparent; background: transparent; box-shadow: none; color: var(--text); }
-.app-header-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; background: transparent; box-shadow: none; }
-.app-header-menu-toggle-icon { color: var(--text-2); display: block; width: 22px; height: 22px; flex: 0 0 22px; }
+.app-header-menu-toggle-icon { display: block; width: 22px; height: 22px; flex: 0 0 22px; }
 
 .layout-content { flex: 1; min-height: calc(var(--app-viewport-block-size) - var(--app-header-total-height)); padding: 22px 28px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .route-page-shell { animation: none; }

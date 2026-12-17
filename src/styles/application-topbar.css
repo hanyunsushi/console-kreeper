@@ -1,0 +1,66 @@
+/* 顶栏 / 纯文本按钮：这一文件只进入原应用顶栏的挂载点，不进入正文或独立浮层。
+   在挂载点固定宿主的灰色及强调色 token，不读取租户自己的主题变量。 */
+:scope {
+  --console-topbar-hover-ink: var(--text-2);
+  --console-topbar-accent: var(--accent);
+  --console-topbar-ink-transition: color var(--button-hover-duration) var(--button-hover-easing);
+}
+
+/* 按现有组件结构列出触发器，不匹配菜单项、余额、徽章或头像。挂载点 ID
+   也参与优先级，以覆盖青舟匿名登录原强调按钮的 !important 状态样式。 */
+:scope#console-application-topbar :is(
+  .console-kreeproxy-surface.console-original-header > .header-right > .n-button,
+  .console-kreeproxy-surface.console-original-header > .header-right > .topbar-hover-menu > .n-button,
+  .console-kreepai-surface.kreepai-original-header .kreepai-header-controls > a,
+  .console-kreepai-surface.kreepai-original-header .kreepai-header-controls > div > button,
+  .console-marketing-surface.marketing-header-surface > .account-login,
+  .console-marketing-surface.marketing-header-surface > .account-menu > .topbar-dropdown-trigger,
+  .console-openstock-surface.openstock-topbar-actions > .console-topbar-action,
+  .console-openstock-surface.openstock-topbar-actions > .workspace-actions > .chrome-btn
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  scale: none !important;
+  transition: var(--console-topbar-ink-transition) !important;
+
+  &:is(:disabled, .n-button--disabled, [aria-disabled="true"]),
+  &:active:not(:disabled, .n-button--disabled, [aria-disabled="true"]) {
+    color: var(--console-topbar-hover-ink) !important;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--console-topbar-accent) !important;
+    outline-offset: 2px !important;
+  }
+  & > svg,
+  & > .n-button__content svg,
+  & > .n-button__icon svg {
+    color: inherit !important;
+    /* 顶栏 / 卡片SVG：仅真实 Fill 元数据变蓝；AI 使用 fill，其余项目使用 filled。 */
+    &:is([data-icon-variant="filled"], [data-icon-variant="fill"]) {
+      color: var(--console-topbar-accent) !important;
+    }
+  }
+  & > :is(.n-button__border, .n-button__state-border, .n-base-wave) {
+    display: none !important;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled, .n-button--disabled, [aria-disabled="true"]) {
+      color: var(--console-topbar-hover-ink) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+  }
+}
+
+/* 顶栏 / 纯文本按钮：只覆盖 AI 入口文字；图片、身份和活跃订阅的状态点保留。 */
+:scope#console-application-topbar .console-kreepai-surface.kreepai-original-header .kreepai-header-controls > div > button :is(
+  .kreepai-locale-label,
+  .text-purple-700,
+  .text-left > div
+) { color: inherit !important; }

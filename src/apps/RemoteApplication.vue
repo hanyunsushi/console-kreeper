@@ -2,11 +2,13 @@
   <!-- 外壳 / 宿主页面：业务应用挂载边界；统一导航不进入子应用。 -->
   <section class="console-remote-application" :data-remote-project="project.key">
     <!-- 加载反馈：远端模块及样式的真实等待状态。 -->
-    <DotMatrixLoader v-if="loading" class="page-loading-indicator" :style="loadingPosition" :label="`正在加载 ${project.label}`" />
+    <Teleport to="body">
+      <DotMatrixLoader v-if="showLoader" class="page-loading-indicator" :style="loadingPosition" :label="`正在加载 ${project.label}`" />
+    </Teleport>
     <!-- 提示信息 / 普通按钮：远端故障可重试，不销毁统一顶栏和侧栏。 -->
-    <div v-else-if="visibleError" class="console-remote-state console-remote-error" role="alert">
+    <div v-if="visibleError" class="console-remote-state console-remote-error" role="alert">
       <h2>{{ project.label }}暂时无法加载</h2><p>{{ visibleError }}</p>
-      <button class="console-topbar-action" type="button" @click="retry">重新加载</button>
+      <button class="text-button text-button--hover-surface" type="button" @click="retry">重新加载</button>
     </div>
     <div ref="mountNode" v-show="!loading && !visibleError" class="console-remote-mount" :data-remote-project="project.key" />
   </section>
@@ -19,12 +21,12 @@ const modulePreloads = new Map<string, Promise<void>>()
 </script>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, h, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import DotMatrixLoader from '@/components/DotMatrixLoader.vue'
 import { beginPageLoad, finishPageLoad, cancelPageLoad, usePageLoadingPosition } from '@/utils/page-loading'
 import type { ConsoleProject, ProjectKey, TopbarAction, ConsoleSession, ConsoleNavigationItem, ConsolePresentation, ConsoleVersionPublication } from '@/contracts/microfrontend'
 import { childPathFromRoute, hostPathFromChild } from './projects'
-import { enqueueRemoteOperation, waitForRemoteAssets } from './remote-lifecycle'
+import { beginPageWait, enqueueRemoteOperation, waitForRemoteAssets } from './remote-lifecycle'
 import { resolveRemoteConfig, type RemoteConfig } from './remote-config'
 import { prepareContentFonts } from '@/utils/content-fonts'
 import { normalizeNavigationSvg } from './navigation-icon'
@@ -43,6 +45,7 @@ interface RemoteModule {
     onHeader?: (header: { mounted: boolean; title: string; ready?: boolean }) => void
     onSession?: (session: ConsoleSession) => void
     onNavigation?: (items: ConsoleNavigationItem[]) => void
+    beginPageLoading?: () => () => void
     onPageLayout?: (layout: 'page' | 'content') => void
     initialPath: string
     iconFromSvg?: (svg: string) => unknown
@@ -73,6 +76,14 @@ let clearPendingNavigation: (() => void) | undefined
 let syncRevision = 0
 let replayRevision = 0
 let loadingToken = 0
+// 加载反馈：模块下载与子页面准备共用一个节点，局部表单和按钮仍由子应用绘制。
+const pageWaits = reactive(new Set<symbol>())
+const showLoader = computed(() => !visibleError.value && (loading.value || pageWaits.size > 0))
+
+function beginChildLoading(current: number) {
+  if (current !== generation || requireReload) return () => {}
+  return beginPageWait(pageWaits)
+}
 
 async function navigateFromHost(path: string) {
   synchronizingHostPath = true
@@ -144,13 +155,12 @@ function retry() {
   if (requireReload) window.location.reload()
   else void mountRemote()
 }
-function sharedOperationTimedOut(current: number, token?: number) {
+function sharedOperationTimedOut(current: number) {
   if (current !== generation) return
   requireReload = true
   error.value = '项目操作等待超时，请重新加载页面。'
   loading.value = false
   emit('ready', false, props.project.key)
-  if (token !== undefined) finishPageLoad(token)
 }
 
 async function mountRemote() {
@@ -159,8 +169,7 @@ async function mountRemote() {
   const current = ++generation
   const project = props.project.key
   loading.value = true; error.value = ''; navigationError.value = ''; emit('ready', false, project)
-  loadingToken = beginPageLoad(mountNode.value?.closest<HTMLElement>('.layout-content') ?? null)
-  const token = loadingToken
+  pageWaits.clear()
   let watchdog: ReturnType<typeof setTimeout> | undefined
   try {
     if (!('CSSScopeRule' in window)) throw new Error('当前浏览器不支持 CSS @scope，请使用新版 Chrome、Edge、Safari 或 Firefox。')
@@ -171,7 +180,7 @@ async function mountRemote() {
     ]), attempt.signal)
     if (current !== generation) return
     // 旧子应用没有取消协议；超时给出整页恢复入口，但不允许两代应用并行写共享状态。
-    watchdog = setTimeout(() => sharedOperationTimedOut(current, token), 30000)
+    watchdog = setTimeout(() => sharedOperationTimedOut(current), 30000)
     await enqueueRemoteOperation(async () => {
       if (current !== generation || !mountNode.value || requireReload) return
       dispose()
@@ -228,6 +237,7 @@ async function mountRemote() {
           navigation = loggingOut || suppressAuthenticatedSession ? publicNavigation(items) : items
           publishNavigation(true)
         },
+        beginPageLoading: () => beginChildLoading(current),
         onPageLayout: layout => { presentation = { ...presentation, layout }; publish() },
         onNavigate: path => {
           reportedPath = path
@@ -263,7 +273,7 @@ async function mountRemote() {
     if (current === generation && !requireReload) error.value = cause instanceof Error ? cause.message : String(cause)
   } finally {
     clearTimeout(watchdog)
-    if (current === generation) { loading.value = false; finishPageLoad(token) }
+    if (current === generation) loading.value = false
   }
 }
 watch(() => props.hostPath, path => {
@@ -297,6 +307,10 @@ function handleSessionAction(event: Event) {
     .finally(() => { clearTimeout(watchdog); loggingOut = false })
 }
 onMounted(() => {
+  watch(showLoader, active => {
+    if (active) loadingToken = beginPageLoad(mountNode.value?.closest<HTMLElement>('.layout-content') ?? null)
+    else finishPageLoad(loadingToken)
+  }, { immediate: true })
   window.addEventListener('console-version-check', handleVersionCheck)
   window.addEventListener('console-topbar-action', handleTopbarAction)
   window.addEventListener('console-session-action', handleSessionAction)

@@ -222,7 +222,34 @@
 .n-alert, .n-message, .n-notification, .n-tooltip {
   border-radius: var(--r-overlay) !important;
 }
-/* 悬浮菜单按钮 / 顶栏触发器：共享 Try Claude 组合按钮的分割线与箭头几何，颜色继续使用 QingZhou token。 */
+/* 顶栏 / 纯文本按钮：保留命中几何与焦点；文字、轮廓图标和箭头共享黑→灰反馈。 */
+:is(.topbar-button, .n-button.topbar-language-reference-trigger, .topbar-split-label, .topbar-split-toggle) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  text-decoration: none !important;
+  transition: color var(--button-hover-duration) var(--button-hover-easing) !important;
+}
+:is(.topbar-button, .n-button.topbar-language-reference-trigger, .topbar-split-label, .topbar-split-toggle):not(:disabled, .n-button--disabled):active {
+  color: var(--text-2) !important;
+}
+@media (hover: hover) {
+  :is(.topbar-button, .n-button.topbar-language-reference-trigger, .topbar-split-label, .topbar-split-toggle):not(:disabled, .n-button--disabled):hover {
+    color: var(--text-2) !important;
+  }
+}
+:is(.topbar-button, .n-button.topbar-language-reference-trigger, .topbar-split-label, .topbar-split-toggle):is(:disabled, .n-button--disabled) {
+  color: var(--text-2) !important;
+}
+:is(.topbar-button, .n-button.topbar-language-reference-trigger):focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.topbar-button, .n-button.topbar-language-reference-trigger, .topbar-split-label, .topbar-split-toggle) { transition: none !important; }
+}
+/* 悬浮菜单按钮：保留原触发器尺寸，Naive UI 的绘制边线不参与顶栏外观。 */
 .n-button.topbar-language-reference-trigger {
   display: inline-flex !important;
   align-items: center !important;
@@ -231,48 +258,22 @@
   box-sizing: border-box !important;
   min-height: 32px !important;
   padding: 0 10px !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid transparent !important;
   border-radius: 12px !important;
-  /* 顶栏控件常态保持玻璃透明命中面，悬浮时切换到中性面。 */
-  background: var(--topbar-background) !important;
-  color: var(--text-2) !important;
   font-size: 13px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   line-height: 20px !important;
   letter-spacing: 0 !important;
-  box-shadow: none !important;
-  transition: background-color var(--button-hover-duration) var(--button-hover-easing), color var(--button-hover-duration) var(--button-hover-easing), border-color var(--button-hover-duration) var(--button-hover-easing) !important;
 }
-.n-button.n-button--quaternary-type.topbar-language-reference-trigger {
-  --n-color: var(--topbar-background) !important;
-  --n-color-hover: var(--card-hover) !important;
-  --n-color-focus: var(--card-hover) !important;
-  --n-color-pressed: var(--card-hover) !important;
-  --n-text-color: var(--text-2) !important;
-  --n-text-color-hover: var(--text-2) !important;
-  --n-text-color-focus: var(--text-2) !important;
-  --n-text-color-pressed: var(--text-2) !important;
-  --n-border: 1px solid var(--border) !important;
-  --n-border-hover: 1px solid var(--border) !important;
-  --n-border-focus: 1px solid var(--border) !important;
-  --n-border-pressed: 1px solid var(--border) !important;
-  background-color: var(--topbar-background) !important;
+.n-button.topbar-language-reference-trigger :is(.n-button__border, .n-button__state-border),
+.n-button.topbar-language-reference-trigger .n-base-wave { display: none !important; }
+/* 顶栏 / 卡片SVG：只给当前真实 Fill 图标上 Apple 蓝，不改按钮文字或方向箭头。 */
+:is(.app-header, .layout-header) :is(.topbar-button, .n-button.topbar-language-reference-trigger) svg[data-icon-variant="filled"] {
+  color: var(--accent);
 }
-.n-button.topbar-language-reference-trigger .n-button__border,
-.n-button.topbar-language-reference-trigger .n-button__state-border {
-  border: 1px solid var(--border) !important;
-  box-shadow: none !important;
-}
-.n-button.topbar-language-reference-trigger:not(.n-button--disabled):not(:disabled):is(:hover, :focus-visible, :active, .n-button--pressed) {
-  border-radius: 12px !important;
-  border-color: var(--border) !important;
-  background: var(--card-hover) !important;
-  background-color: var(--card-hover) !important;
-}
-/* 顶栏 / 卡片SVG：悬浮与焦点为蓝色轮廓，真实点击/激活切Fill；不改文字、箭头或品牌。 */
-:is(.app-header, .layout-header) :is(.topbar-language-reference-trigger, .app-header-menu-toggle):not(:disabled):not(.n-button--disabled):is(:hover, :focus-visible, :active, [aria-expanded="true"]) svg[data-icon-library="SF Symbols"],
+/* 填写框：搜索仍是输入框，不套用顶栏按钮色。 */
 :is(.app-header, .layout-header) .header-search:is(:hover, :focus-within) svg[data-icon-library="SF Symbols"],
-:is(.app-header, .layout-header) svg[data-icon-library="SF Symbols"][data-icon-variant="filled"] {
+:is(.app-header, .layout-header) .header-search svg[data-icon-library="SF Symbols"][data-icon-variant="filled"] {
   color: var(--accent);
 }
 .n-button.topbar-language-reference-trigger .n-button__content {
@@ -318,10 +319,9 @@
   align-items: stretch;
   height: 32px;
   box-sizing: border-box;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--topbar-background);
-  color: var(--text-2);
+  color: #000;
 }
 .topbar-split-label,
 .topbar-split-toggle {
@@ -336,7 +336,6 @@
   font: 500 13px/20px var(--ff-body);
   letter-spacing: 0;
   cursor: pointer;
-  transition: background-color var(--button-hover-duration) var(--button-hover-easing), color var(--button-hover-duration) var(--button-hover-easing);
 }
 .topbar-split-label {
   min-width: 88px;
@@ -348,15 +347,6 @@
   flex: 0 0 36px;
   padding: 0;
   border-radius: 0 11px 11px 0;
-}
-.topbar-split-label:hover,
-.topbar-split-label:focus-visible,
-.topbar-split-label:active,
-.topbar-split-toggle:hover,
-.topbar-split-toggle:focus-visible,
-.topbar-split-toggle:active {
-  background: var(--card-hover);
-  color: var(--text);
 }
 .topbar-split-label:focus-visible,
 .topbar-split-toggle:focus-visible {
@@ -374,7 +364,6 @@
   .topbar-split-toggle { width: 44px; flex-basis: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .topbar-split-label, .topbar-split-toggle,
   .topbar-split-trigger .topbar-trigger-chevron { transition: none; }
 }
 .topbar-hover-trigger .topbar-trigger-divider { display: none; }
@@ -391,7 +380,7 @@
   white-space: nowrap;
   font-family: var(--ff-body) !important;
   font-size: 13px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   line-height: 20px !important;
   letter-spacing: 0 !important;
 }
@@ -411,10 +400,6 @@
   :is(.app-header, .layout-header) .header-right .n-button:has(svg) {
     width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important;
   }
-}
-.n-button.topbar-language-reference-trigger:focus-visible {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px !important;
 }
 /* 浮层和反馈：Naive UI默认箭头由show-arrow显式关闭；兜底也覆盖默认show-arrow类，仅隐藏提示浮层箭头。 */
 .n-popover .n-popover-arrow-wrapper,
@@ -502,78 +487,8 @@
 .n-base-select-menu.popover-transition-leave-active {
   transition: none !important;
 }
-/* 顶栏悬浮菜单：使用统一的渐入与内容展开节奏；父级持有唯一 open 状态。 */
-.topbar-hover-menu {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  --topbar-menu-open-duration: 300ms;
-  --topbar-menu-dropdown-duration: 200ms;
-}
-/* 悬浮下拉菜单命中桥：面板与按钮保留 8px 视觉间距，经过空隙时仍留在同一悬浮区域。 */
-.topbar-hover-menu-hit-bridge {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: var(--topbar-menu-bridge-width, max(100%, 160px));
-  height: 8px;
-  transform: translateX(-50%);
-  pointer-events: auto;
-}
-.topbar-hover-menu-hit-bridge.is-positioned {
-  left: var(--topbar-menu-left);
-  transform: none;
-}
-.topbar-hover-menu-panel {
-  position: absolute;
-  top: var(--topbar-menu-top, calc(100% + 8px));
-  left: 50%;
-  z-index: 1100;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  width: max-content;
-  min-width: 0;
-  max-width: calc(100vw - 16px);
-  min-height: 0;
-  padding: 0;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  background: var(--bg);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, .05);
-  transform: translateX(-50%);
-}
-.topbar-hover-menu-panel.is-positioned {
-  left: var(--topbar-menu-left);
-  transform: none;
-}
-.topbar-hover-menu-panel-content {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  padding: 12px;
-}
-.topbar-menu-enter-active {
-  transition: opacity var(--topbar-menu-open-duration) cubic-bezier(.77, 0, .175, 1),
-    grid-template-rows var(--topbar-menu-dropdown-duration) cubic-bezier(.77, 0, .175, 1);
-}
-.topbar-menu-leave-active {
-  transition: none;
-}
-.topbar-menu-enter-from,
-.topbar-menu-leave-to {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-.topbar-menu-enter-to,
-.topbar-menu-leave-from {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
+/* 悬浮下拉菜单：触发器为独立命中区域，浮层几何及动效由 FloatingPanel 负责。 */
+.topbar-hover-menu { position: relative; display: inline-flex; align-items: center; }
 .topbar-hover-menu-option {
   display: flex;
   align-items: center;
@@ -1230,7 +1145,6 @@ button.resource-metric { color:inherit; text-align:left; font:inherit; cursor:po
   border-radius: 50% !important;
 }
 /* 顶栏悬浮菜单例外：外框沿用菜单合同的 16px，而不是全局 panel 的 18px 兜底。 */
-.topbar-hover-menu-panel { border-radius: 16px !important; }
 
 /* 侧边栏例外：全局 [class*="-item"] 圆角兜底会匹配 Naive UI 的
    .n-menu-item-content，必须在全局层明确恢复侧栏的 8px 行圆角。 */
@@ -1421,4 +1335,10 @@ button.resource-metric { color:inherit; text-align:left; font:inherit; cursor:po
 .n-result .n-result-icon { margin-inline: auto; }
 @media (prefers-reduced-motion: reduce) {
   :root { --button-hover-duration: 0s; }
+}
+
+/* 下拉菜单：标签、说明与选中项使用正文字重，触发器沿用自身按钮规格。 */
+:is(.kf-floating-menu, .topbar-hover-menu-option, .n-dropdown-menu, .n-base-select-menu),
+:is(.kf-floating-menu, .topbar-hover-menu-option, .n-dropdown-menu, .n-base-select-menu) :not(svg, svg *) {
+  font-weight: var(--text-button-font-weight, 400) !important;
 }

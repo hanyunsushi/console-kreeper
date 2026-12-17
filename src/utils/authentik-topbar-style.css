@@ -1,0 +1,36 @@
+/* 顶栏 / 纯文本按钮：仅安装到 Console 挂载的三个开放 Shadow 边界及其账户/任务触发器。 */
+:is(
+  :host(ak-console-header) ak-nav-buttons > .pf-c-button,
+  :host(ak-nav-buttons) .pf-c-page__header-tools-item > :is(button, a).pf-c-button,
+  :host(ak-user-switcher) #user-switcher-toggle,
+  :host(ak-action-button) #spinner-button
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  transition: var(--console-topbar-ink-transition) !important;
+
+  &:is(:disabled, .pf-m-disabled, [aria-disabled="true"]),
+  &:active:not(:disabled, .pf-m-disabled, [aria-disabled="true"]) {
+    color: var(--console-topbar-hover-ink) !important;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--console-topbar-focus) !important;
+    outline-offset: 2px !important;
+  }
+  &::before,
+  &::after { box-shadow: none !important; border-color: transparent !important; background: transparent !important; }
+  & :is(.ak-c-vector-icon, .pf-c-notification-badge) { color: inherit !important; }
+  & .ak-c-vector-icon { --ak-c-vector-icon--Stroke: currentColor; }
+  @media (hover: hover) {
+    &:hover:not(:disabled, .pf-m-disabled, [aria-disabled="true"]) {
+      color: var(--console-topbar-hover-ink) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+  }
+}
