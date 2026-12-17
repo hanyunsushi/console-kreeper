@@ -57,7 +57,6 @@
   },
   "offsiteVerified": true,
   "tests": {
-    "console": 82,
     "sub2api": 3528,
     "openstock": 331,
     "openstockSkipped": 4,
@@ -66,7 +65,9 @@
     "authentik": 381,
     "qingzhou": 248,
     "qingzhouGo": "passed",
-    "designSystem": 105
+    "designSystem": 105,
+    "consoleCleanArchive": 79,
+    "consoleWorktree": 82
   },
   "verification": {
     "origin": {
@@ -128,7 +129,8 @@
     "authentikFiles": 3518,
     "pendingMigrations": 0,
     "mountsPreserved": true,
-    "unchangedContainersDuringActivation": 7
+    "unchangedContainersDuringActivation": 7,
+    "publicHashesRecheckedAfterCleanup": true
   },
   "retention": {
     "rollbacksPerUnit": 3,
