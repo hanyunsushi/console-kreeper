@@ -108,3 +108,11 @@ test('only the OpenStock portal root opts out of its separate topbar surface', (
   assert.match(shell, /#console-application-topbar > :deep\(\.openstock-topbar-actions\)\s*\{\s*background: transparent/)
   assert.doesNotMatch(shell, /:deep\(\.openstock-topbar-actions\s+[^)]/)
 })
+
+test('the desktop scrollbar observes late content resizes even when the body is fixed', () => {
+  const scrollbar = read('src/components/PageScrollbar.vue')
+  assert.match(scrollbar, /const content = document\.querySelector\('\.layout-content'\) \?\? document\.body/)
+  assert.match(scrollbar, /resizeObserver\.observe\(content\)/)
+  assert.match(scrollbar, /mutationObserver\.observe\(content, \{ childList: true, subtree: true \}\)/)
+  assert.match(scrollbar, /resizeObserver\?\.disconnect\(\)/)
+})

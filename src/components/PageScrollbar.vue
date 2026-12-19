@@ -111,9 +111,11 @@ function startObserving() {
   resizeObserver = new ResizeObserver(scheduleSync)
   resizeObserver.observe(document.documentElement)
   resizeObserver.observe(document.body)
+  // 页面滚动条：body 高度固定时，字体和图像仍可能改变正文高度而不增删节点。
+  const content = document.querySelector('.layout-content') ?? document.body
+  if (content !== document.body) resizeObserver.observe(content)
   mutationObserver = new MutationObserver(scheduleSync)
-  // Modal/teleport resize is covered by ResizeObserver; observe route subtree insertions only.
-  mutationObserver.observe(document.querySelector('.layout-content') ?? document.body, { childList: true, subtree: true })
+  mutationObserver.observe(content, { childList: true, subtree: true })
 }
 
 function stopObserving() {

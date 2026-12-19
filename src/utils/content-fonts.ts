@@ -12,21 +12,24 @@ export async function prepareContentFonts(roots: ParentNode[], signal?: AbortSig
       font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
       styles.set(element, font)
     }
-    const glyphs = requests.get(font) ?? new Set<string>()
+    let glyphs = requests.get(font)
+    if (!glyphs) {
+      glyphs = new Set<string>()
+      requests.set(font, glyphs)
+    }
     for (const character of text) glyphs.add(character)
-    requests.set(font, glyphs)
   }
   const visit = (root: ParentNode) => {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    // 加载反馈：单次遍历收集正文和表单字形，不为全树再分配一份节点列表。
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {
       const node = walker.currentNode
-      if (node.parentElement) collect(node.parentElement, node.textContent ?? '')
-    }
-    for (const element of root.querySelectorAll('*')) {
-      if (element.shadowRoot) visit(element.shadowRoot)
-      if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
-        collect(element, element.value + element.placeholder)
-      }
+      if (node instanceof Element) {
+        if (node.shadowRoot) visit(node.shadowRoot)
+        if (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) {
+          collect(node, node.value + node.placeholder)
+        }
+      } else if (node.parentElement) collect(node.parentElement, node.textContent ?? '')
     }
   }
   roots.forEach(visit)

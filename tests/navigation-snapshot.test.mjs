@@ -71,3 +71,31 @@ test('detail selection survives a safe snapshot and rejects foreign ownership', 
   saveNavigationSnapshot(saved, 'authentik', {authenticated:false, items:[{...items[0], public:true, activePath:'/authentik/if/admin/identity/users/42'}]})
   assert.equal(restoreNavigationSnapshot(saved, 'authentik').items[0].activePath, undefined)
 })
+
+test('repeated sidebar SVGs reuse a bounded, sanitized result without sharing different inputs', async t => {
+  const { normalizeNavigationSvg } = await import('../src/apps/navigation-icon.ts')
+  let parses = 0
+  const original = globalThis.DOMParser
+  t.after(() => {
+    if (original) globalThis.DOMParser = original
+    else delete globalThis.DOMParser
+  })
+  globalThis.DOMParser = class {
+    parseFromString() {
+      parses++
+      const attributes = [{ name: 'onclick', value: 'unsafe' }]
+      return { documentElement: {
+        localName: 'svg', namespaceURI: 'http://www.w3.org/2000/svg', attributes,
+        querySelectorAll: () => [], removeAttribute: () => attributes.pop(), setAttribute() {},
+        get outerHTML() { return attributes.length ? 'unsafe' : '<svg/>' },
+      } }
+    }
+  }
+  const first = '<svg onclick="unsafe"/>'
+  assert.equal(normalizeNavigationSvg(first), '<svg/>')
+  assert.equal(normalizeNavigationSvg(first), '<svg/>')
+  assert.equal(parses, 1)
+  for (let i = 0; i < 128; i++) normalizeNavigationSvg('<svg width="' + i + '"/>')
+  normalizeNavigationSvg(first)
+  assert.equal(parses, 130)
+})
