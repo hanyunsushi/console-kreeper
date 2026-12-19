@@ -1,6 +1,6 @@
 ---
 title: Route and Shell Contract
-updated: 2026-11-22
+updated: 2026-12-19
 ---
 
 # Routes and lifecycle
@@ -262,3 +262,7 @@ OpenStock 的正文切屏由子应用共享的 `PageTransition` 负责：保留�
 `ConsoleNavigationItem.activePath` optionally associates a current native detail route with its list entry. `navigationForHost` prefixes the application namespace and accepts it only with an authenticated valid route; it does not replace `path`. `sidebarMenuOptions` exposes it as `sidebarActivePath`, and Motion checks the owning project when selecting that row. Safe per-tab snapshots preserve it only within the same project; anonymous publication and logout remove it. This is navigation presentation metadata, never an authorization grant.
 
 Authentik publishes it using its native Admin route-name associations. User navigation uses the same feature/capability/license helper as its native portal; account settings remain in its original topbar. Its existing sidebar/topbar SVGs remain application-owned. Shared project disclosure keeps the original stagger/exit variants, including the late-menu terminal-state behavior; no new animation timing or generic group ancestor is introduced.
+
+## 导航图形、字体与滚动高度
+
+`src/apps/navigation-icon.ts` 只缓存经过原白名单过滤的 SVG 结果，按输入精确匹配。单项输入和输出最多 8192 个字符，最多保留 128 项。更大图形仍走原校验流程。`src/utils/content-fonts.ts` 用同一棵 DOM 遍历收集文本、输入框和 Shadow DOM 字形。`PageScrollbar.vue` 观察正文的实际尺寸，避免固定高度的 body 漏掉异步内容增高或缩回。

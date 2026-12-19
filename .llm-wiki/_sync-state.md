@@ -1,8 +1,12 @@
 ---
 title: Current Documentation Sync State
-updated: 2026-12-17
-baseline_commit: d124cd5971134d1fc7273af841bd41f3de67ea24
+updated: 2026-12-19
+baseline_commit: b61502a187d27afa8921ed28eafe95a35ecd6ade
 ---
+
+## 2026-12-19 优化与生产核验
+
+重建宿主和五个子应用。1,246 个清单文件、1,207 个源站资源和 19 个公网资源核验通过，两端各 8 条路由正常。保留文件 4,159 个，跨版本引用 484 条。上一版为 console-20261217-loading-a。 源码 `b61502a187`。 Console 版本 `console-20261219-optimize-a`。 [实现说明](architecture/route-and-shell-contract.md) [发布回执](guides/console-20261219-optimize-a-release.json)
 
 ## 页面加载、占位图与菜单文字
 

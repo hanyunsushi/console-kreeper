@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-19",
+  "release": {
+    "id": "console-20261219-optimize-a",
+    "base": "console-20261217-loading-a",
+    "files": 1246,
+    "manifestSha256": "fc076f9a5bb30173ec44aded6157b05ac9a2707972973b234d98f455e1851fad"
+  },
+  "applicationCommits": {
+    "host": "b61502a187d27afa8921ed28eafe95a35ecd6ade",
+    "kreeproxy": "2aa275e6bda6c0cdb109633760b9f9cbe0113d41",
+    "kreepai": "6aa6d91e7ea780922b80d54b8ca1a350a2298696",
+    "marketing": "f3e7803ac1c4173455110dd0e865d92df867ee50",
+    "authentik": "84a795ff2b991652de2a98e58fe7c498fc62b4b3",
+    "openstock": "64263965b58ddfee3e0309df3507d7ae00fa0abd"
+  },
+  "openstockStandalone": "ae585d90324e24e0592d7f0bdbd0f4a42603bad1",
+  "verified": {
+    "origin": {
+      "phase": "origin",
+      "release": "console-20261219-optimize-a",
+      "assets": 1207,
+      "routes": 8,
+      "missingAsset": 404
+    },
+    "public": {
+      "release": "console-20261219-optimize-a",
+      "assets": 19,
+      "routes": 8
+    },
+    "anonymousHttpChecks": 112,
+    "aiRetainedAssets": 1237,
+    "authentikFiles": 3518
+  },
+  "retention": {
+    "free": 56100413440,
+    "delta": 12111638528,
+    "active": true,
+    "rollback": 3,
+    "verified": 21,
+    "containers": 12,
+    "dangling": 0,
+    "retained": {
+      "files": 4159,
+      "aliases": {
+        "console-20261113-frosted-a": 430,
+        "console-20261123-route-a": 11,
+        "console-20261124-white-home-b": 20,
+        "console-20261202-kreepai-neutral-a": 0,
+        "console-20261202-hoa-quota-a": 0,
+        "console-20261213-kreepai-v029-a": 0,
+        "console-20261213-kreeproxy-ui-a": 9,
+        "console-20261216-kreepai-type-a": 0
+      },
+      "urls": 470,
+      "crossReleaseUrls": 484
+    },
+    "warnings": [
+      "/openstock-market-adapter-1:unbounded-log",
+      "/openstock-mongodb:unbounded-log",
+      "/openstock-mongodb:log-over-100MiB",
+      "/authentik-oci-postgresql-1:unbounded-log",
+      "/sub2api-postgres:unbounded-log",
+      "/sub2api-redis:unbounded-log"
+    ]
+  },
+  "limits": [
+    "Anonymous sessions and synthetic fixtures only. No physical iOS or full restore.",
+    "First concurrent desktop run timed out on Proxy and Marketing. Both loaded on individual reruns."
+  ]
+}
